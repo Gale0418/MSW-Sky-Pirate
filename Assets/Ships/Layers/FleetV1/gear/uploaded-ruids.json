@@ -1,0 +1,47 @@
+{
+  "id": "gear",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "009a25d0a1fe4b9fa366b081d8f2090a"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "bcac555455024b619032eda4ce35265a"
+    },
+    {
+      "file": "front.png",
+      "ruid": "7561cd2448314732bcb3429a10ffd98b"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "bc81e315a9a4461e8084d91e86c625f1"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "fbd67cab78924a2bb2d38b7afba1c543"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "6a7b518956ce480c9cbad604d6f5a7eb"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "299a27450cac4a9c94640eee2b82ee19"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "446c1615a77c4071a1232bd545acfb0a"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "3d3d047543e5411983d70af02240c449"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "7aab878b9b414369b481a2ba68040cc4"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

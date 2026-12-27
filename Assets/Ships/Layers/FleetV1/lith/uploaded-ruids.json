@@ -1,0 +1,68 @@
+{
+  "id": "lith",
+  "status": "native_verified",
+  "files": [
+    {
+      "id": "lith",
+      "file": "rear-f0.png",
+      "ruid": "5a668b20f50c457cb414dd6e69c2372f"
+    },
+    {
+      "id": "lith",
+      "file": "rear-f1.png",
+      "ruid": "662b7bd5cdb2443aa993eaeb9b6280cf"
+    },
+    {
+      "id": "lith",
+      "file": "rear-f2.png",
+      "ruid": "d57607d8289e4522bae7e8dbf71405ac"
+    },
+    {
+      "id": "lith",
+      "file": "rear-f3.png",
+      "ruid": "f07d1ebb4d2d4db091b7df724022782b"
+    },
+    {
+      "id": "lith",
+      "file": "mast-f0.png",
+      "ruid": "0a872b63069f48f6807065ff9a9e7da5"
+    },
+    {
+      "id": "lith",
+      "file": "mast-f1.png",
+      "ruid": "753ed7168e4d4658995ea5e56e187f6f"
+    },
+    {
+      "id": "lith",
+      "file": "mast-f2.png",
+      "ruid": "17c4a017c02a4d2ba0ad6b32978e58f4"
+    },
+    {
+      "id": "lith",
+      "file": "mast-f3.png",
+      "ruid": "85c9baeeeb784f32abf3ca38ab724a8a"
+    },
+    {
+      "id": "lith",
+      "file": "front.png",
+      "ruid": "c41248b6120940fbb54e2304d002e03b",
+      "sha256": "556740534b947bb21347e31ca437f6f1b65590623e3353e4679cd41c128ea8c2",
+      "bytes": 421132
+    },
+    {
+      "id": "lith",
+      "file": "thumbnail.png",
+      "ruid": "bf314398dd9645dcab7175e892453f0a"
+    }
+  ],
+  "retiredFiles": [
+    {
+      "file": "front.png",
+      "ruid": "02c2da717dde414fb3321e4875b02ca7",
+      "sha256": "556740534b947bb21347e31ca437f6f1b65590623e3353e4679cd41c128ea8c2",
+      "bytes": 421132,
+      "reason": "replaced by cross-QA-approved narrow front shell"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

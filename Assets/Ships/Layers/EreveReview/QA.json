@@ -1,0 +1,27 @@
+{
+  "reviewOnly": true,
+  "latestAssets": [
+    "rear-body-v3.png",
+    "mast-sail-v2.png",
+    "front-shell-v2.png"
+  ],
+  "platform": "全封閉墊高平台，前側無船殼；左側接入船頭",
+  "qa": "已委派 Luna 目視審查；前殼外擴已修回，桅帆大致對齊，仍需實際圖層錨點校正",
+  "dimensions": {
+    "rear-body-v3.png": {
+      "width": 1608,
+      "height": 978,
+      "colorType": 6
+    },
+    "mast-sail-v2.png": {
+      "width": 1610,
+      "height": 977,
+      "colorType": 6
+    },
+    "front-shell-v2.png": {
+      "width": 1572,
+      "height": 1001,
+      "colorType": 6
+    }
+  }
+}

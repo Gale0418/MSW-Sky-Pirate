@@ -1,0 +1,235 @@
+@Logic
+script GVBattleTestMenu extends Logic
+
+	property ButtonComponent entryButton = "1389f180-cbd1-48c8-8cac-832f47b18f05"
+	property ButtonComponent restartButton = "38db77ae-aaf8-43dd-85c4-c7388ba0182c"
+	property ButtonComponent exitButton = "cc3ecab0-aa35-4b4d-b8d9-2ee4fa5cce89"
+	property TextGUIRendererComponent entryStatusText = "e4da4401-beb4-4816-84f8-fd823493b4bc"
+	property Entity menuRoot = "5e8a4f33-d41e-4389-8253-4b1acf456473"
+	property ButtonComponent previousShipButton = "a7b47f46-0527-401d-b2b1-fc225f6e9d7f"
+	property ButtonComponent nextShipButton = "e27f248b-d8ca-473e-a47e-eaca3cc72b40"
+	property TextGUIRendererComponent shipNameText = "0ae5321c-a0d1-42eb-8872-c44bae10bbf2"
+	property TextGUIRendererComponent shipIndexText = "612e996b-e7da-4c15-b596-ae2e8bb157a0"
+	property SpriteGUIRendererComponent shipPreview = "bd9a72cd-dc43-4a50-8ecb-404f8085d3af"
+	property ButtonComponent minusButton = "53f83fbb-953f-4b8d-bb60-ada5b0c050d9"
+	property ButtonComponent plusButton = "644d3a71-c7d7-4e8a-91a4-00f60dfcc751"
+	property ButtonComponent quickOneButton = "fbc12b39-7249-4084-9578-d7a54d22e8df"
+	property ButtonComponent quickFourButton = "1aa18392-85e4-4cda-a7ce-5cdf7179f9cd"
+	property ButtonComponent quickEightButton = "4b4639d9-5247-4e23-b5d1-7ea727b78b00"
+	property ButtonComponent quickSixteenButton = "7f8d9b73-273c-482b-a051-16ac591783b9"
+	property TextGUIRendererComponent enemyCountText = "7d535d5a-95a1-42ab-90ae-98a9cd085a84"
+	property ButtonComponent startButton = "699ddb8e-e08b-4e87-b0b2-efbb3371ceff"
+	property ButtonComponent closeButton = "ac7ffbd6-6ad7-464f-b29a-c7d58e04e821"
+	property table eventLinks = {}
+	property integer selectedShipIndex = 1
+	property integer enemyCount = 4
+	property number statusElapsed = 0
+	property number statusHold = 0
+	property boolean testing = false
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 初始化獨立測試選單與所有 UI 按鈕事件。
+		log("[VRF] battle test UI boot")
+		self.eventLinks = {}
+		if isvalid(self.menuRoot) then self.menuRoot.Enable = false end
+		if isvalid(self.entryButton) then self.entryButton.Entity.Enable = true end
+		if isvalid(self.restartButton) then self.restartButton.Entity.Enable = false end
+		if isvalid(self.exitButton) then self.exitButton.Entity.Enable = false end
+		if isvalid(self.entryStatusText) then
+			self.entryStatusText.Text = ""
+			self.entryStatusText.Entity.Enable = false
+		end
+		self:BindButton(self.entryButton, "open")
+		self:BindButton(self.restartButton, "restart")
+		self:BindButton(self.exitButton, "exit")
+		self:BindButton(self.previousShipButton, "previous")
+		self:BindButton(self.nextShipButton, "next")
+		self:BindButton(self.minusButton, "minus")
+		self:BindButton(self.plusButton, "plus")
+		self:BindButton(self.quickOneButton, "count_1")
+		self:BindButton(self.quickFourButton, "count_4")
+		self:BindButton(self.quickEightButton, "count_8")
+		self:BindButton(self.quickSixteenButton, "count_16")
+		self:BindButton(self.startButton, "start")
+		self:BindButton(self.closeButton, "close")
+		self:UpdateSelection()
+		self:UpdateCount()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- 低頻同步測試狀態，避免每幀呼叫狀態查詢。
+		local service = _GVBattleTestService
+		if service == nil then return end
+		local inTest = service.active or service.loading
+		if inTest ~= self.testing then
+			if self.testing and not inTest then self.statusHold = 2.5 end
+			self.testing = inTest
+			self.statusElapsed = 0
+			if isvalid(self.entryButton) then self.entryButton.Entity.Enable = not inTest end
+			if isvalid(self.restartButton) then self.restartButton.Entity.Enable = inTest end
+			if isvalid(self.exitButton) then self.exitButton.Entity.Enable = inTest end
+		end
+		self.statusElapsed = math.max(0, self.statusElapsed - delta)
+		if inTest and self.statusElapsed <= 0 then
+			self:RefreshStatus()
+			self.statusElapsed = 0.35
+		elseif not inTest and self.statusHold > 0 then
+			self:RefreshStatus()
+			self.statusHold = math.max(0, self.statusHold - delta)
+		elseif not inTest and isvalid(self.entryStatusText) then
+			self.entryStatusText.Text = ""
+			self.entryStatusText.Entity.Enable = false
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void BindButton(ButtonComponent targetButton, string action)
+		-- 將 UI 點擊集中交給一個 action router，並保存 handler 以供卸載時解除。
+		if not isvalid(targetButton) or not isvalid(targetButton.Entity) then return end
+		local targetEntity = targetButton.Entity
+		local token = targetEntity:ConnectEvent(ButtonClickEvent, function()
+			self:HandleAction(action)
+		end)
+		table.insert(self.eventLinks, {entity=targetEntity, token=token})
+	end
+
+	@ExecSpace("ClientOnly")
+	method void HandleAction(string action)
+		-- 執行選船、數量調整與測試服務操作。
+		if action == "open" then
+			local service = _GVBattleTestService
+			if service == nil or service.active or service.loading then return end
+			if _GreatVoyageAdventureController ~= nil then
+				_GreatVoyageAdventureController:CloseShipPanel()
+			end
+			self:UpdateSelection()
+			self:UpdateCount()
+			self.menuRoot.Enable = true
+			log("[VRF] battle test menu opened")
+		elseif action == "close" then
+			self.menuRoot.Enable = false
+		elseif action == "previous" then
+			self.selectedShipIndex = self.selectedShipIndex - 1
+			self:UpdateSelection()
+		elseif action == "next" then
+			self.selectedShipIndex = self.selectedShipIndex + 1
+			self:UpdateSelection()
+		elseif action == "minus" then
+			self.enemyCount = math.max(1, self.enemyCount - 1)
+			self:UpdateCount()
+		elseif action == "plus" then
+			self.enemyCount = math.min(16, self.enemyCount + 1)
+			self:UpdateCount()
+		elseif action == "count_1" then
+			self.enemyCount = 1
+			self:UpdateCount()
+		elseif action == "count_4" then
+			self.enemyCount = 4
+			self:UpdateCount()
+		elseif action == "count_8" then
+			self.enemyCount = 8
+			self:UpdateCount()
+		elseif action == "count_16" then
+			self.enemyCount = 16
+			self:UpdateCount()
+		elseif action == "start" then
+			self:StartTest()
+		elseif action == "restart" then
+			self:RestartTest()
+		elseif action == "exit" then
+			self:ExitTest()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void UpdateSelection()
+		-- 以目錄中的正式船型名稱與船身 RUID 更新預覽。
+		local ids = _GVCannonShipCatalog:GetShipIds()
+		if ids == nil or #ids == 0 then
+			self.shipNameText.Text = "目前沒有可選船型"
+			self.shipIndexText.Text = "0 / 0"
+			self.shipPreview.Entity.Enable = false
+			return
+		end
+		self.selectedShipIndex = ((self.selectedShipIndex - 1) % #ids) + 1
+		local shipId = ids[self.selectedShipIndex]
+		local spec = _GVCannonShipCatalog:Get(shipId)
+		if spec == nil then return end
+		self.shipNameText.Text = spec.name or shipId
+		self.shipIndexText.Text = tostring(self.selectedShipIndex) .. " / " .. tostring(#ids)
+		if spec.hullRuid ~= nil and spec.hullRuid ~= "" then
+			self.shipPreview.ImageRUID = DataRef(spec.hullRuid)
+			self.shipPreview.Type = ImageType.Simple
+			self.shipPreview.PreserveSprite = PreserveSpriteType.AspectOnly
+			self.shipPreview.Color = Color(1, 1, 1, 1)
+			self.shipPreview.Entity.Enable = true
+		else
+			self.shipPreview.Entity.Enable = false
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void UpdateCount()
+		-- 將怪物數量限制在測試服務接受的 1 到 16。
+		self.enemyCount = math.max(1, math.min(16, self.enemyCount))
+		self.enemyCountText.Text = "怪物數量　" .. tostring(self.enemyCount)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void StartTest()
+		-- 送出目前選擇並立即收起選單，測試狀態由服務回報。
+		local service = _GVBattleTestService
+		if service == nil or service.active or service.loading then return end
+		local ids = _GVCannonShipCatalog:GetShipIds()
+		if ids == nil or #ids == 0 then return end
+		local shipId = ids[self.selectedShipIndex]
+		if shipId == nil then return end
+		self.menuRoot.Enable = false
+		log("[VRF] battle test start ship=" .. shipId .. " enemies=" .. tostring(self.enemyCount))
+		service:Start(shipId, self.enemyCount)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RestartTest()
+		-- 只在測試場已啟動且未載入時，要求服務重開目前戰鬥。
+		local service = _GVBattleTestService
+		if service == nil or service.loading or not service.active then return end
+		service:Restart()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ExitTest()
+		-- 關閉測試選單並要求服務返回原本航行位置。
+		local service = _GVBattleTestService
+		if service == nil or (not service.active and not service.loading) then return end
+		self.menuRoot.Enable = false
+		service:Exit()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshStatus()
+		-- 只顯示服務提供的玩家提示，不輸出測試內部資訊。
+		if not isvalid(self.entryStatusText) then return end
+		local service = _GVBattleTestService
+		if service == nil then return end
+		local status = service:GetDisplayStatus()
+		if status == nil or status == "" then
+			if self.testing then status = "空戰測試進行中" else status = "已離開空戰測試場。" end
+		end
+		self.entryStatusText.Text = status
+		self.entryStatusText.Entity.Enable = status ~= ""
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 解除 OnBeginPlay 註冊的所有按鈕事件，避免重複觸發。
+		for _, link in ipairs(self.eventLinks) do
+			if isvalid(link.entity) and link.token ~= nil then
+				link.entity:DisconnectEvent(ButtonClickEvent, link.token)
+			end
+		end
+		self.eventLinks = {}
+	end
+end

@@ -1,0 +1,38 @@
+{
+  "shipId": "gear",
+  "status": "uploaded_needs_registration_calibration",
+  "source": "Assets/Ships/gear-unarmed-v2.png",
+  "frames": [
+    "gear-f0.png",
+    "gear-f1.png",
+    "gear-f2.png",
+    "gear-f3.png"
+  ],
+  "frameRuid": [
+    "34309dbf19c741b4b17fd62b0958dae1",
+    "d5d20d1beca2428b97c17cbafc987e7c",
+    "1b9f8552d15d490eae7e893f7f27385b",
+    "40edd695f18b4d718675d9a6b49759b2"
+  ],
+  "actualFrameSize": {
+    "width": 1717,
+    "height": 916
+  },
+  "nominalCanvas": null,
+  "frameScale": null,
+  "frameOffset": null,
+  "needsCalibration": true,
+  "renderer": {
+    "filterMode": "Bilinear",
+    "wrapMode": "Clamp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "generation": {
+    "tool": "built-in image_gen",
+    "transparentBackground": true,
+    "phase0Prompt": "Use case: precise-object-edit. Asset type: full-ship animation sprite frame 0 for a MapleStory Worlds game. Input images: Image 1 is the gear ship source; preserve its dark wood, gold gears, red gear pennant, lantern, mechanical engine, and visual identity. Image 2 is the approved whole-ship construction and composition reference: match its broad deck, low bow gun platform geometry, matching near/far hull profile, upright central mast and transparent sprite presentation. Image 3 is the official engine flame appearance reference: use a horizontal right-facing propulsion stream with a broken white-hot core, soft cyan-blue glow and tiny trailing light flecks. Primary request: create one complete unarmed gear ship sprite, with all ship hardware and animation content integrated into this single image. Keep the source silhouette/theme, but use the approved reference full-ship construction: broad solid deck, low compact raised platform only slightly visible above the hull, not a large box, central deck planks, and consistent near/far rail profile. Include a fixed metal nozzle at the right end and a restrained continuous blue-white exhaust stream extending about 1.5–2 nozzle diameters to the right, with only small local flow detail, not two pointed tongues or a round fireball. Keep enough transparent canvas on the right for the exhaust. Frame 0 gear phase: visible gears at a neutral phase. Style: polished illustrated game sprite matching the references, crisp edges, transparent background, same light direction. Composition: complete ship centered, pointing left with engine exhaust flowing horizontally right; keep hardware positions fixed. Constraints: preserve a transparent PNG; keep the whole sprite in frame with consistent scale and baseline; no cannon or turret; do not crop, resize, duplicate, reposition, or alter the ship theme; no background, checkerboard, cast shadow, text, watermark, or added objects; no glow beyond the exhaust."
+  }
+}

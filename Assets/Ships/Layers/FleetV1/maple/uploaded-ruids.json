@@ -1,0 +1,47 @@
+{
+  "id": "maple",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "cfff7751875c4a04a7c704c2e0f7e1a0"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "a23abf267a4c44bd909f1ca4c10c138f"
+    },
+    {
+      "file": "front.png",
+      "ruid": "6fc22558ca694dc8bd6ef7bc964ba212"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "73cb53924a1c4e69a19da1f193891663"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "55b93c5c533b4035a417ba556f357b1e"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "84ea3ef97deb4ea894ca6072825e9b6c"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "1b3852819806443981ed4f318f62f9dc"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "00e87784a6a746fda12ddf852d21eddb"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "6ec1dae83d2c4d70a5844543298924a8"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "3444386722724483be11aa276de665bc"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

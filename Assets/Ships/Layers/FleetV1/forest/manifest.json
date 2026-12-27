@@ -1,0 +1,98 @@
+{
+  "shipId": "forest",
+  "shipName": "森芽號",
+  "status": "native_verified",
+  "referenceTemplates": {
+    "rear": "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "mast": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "front": "Assets/Ships/Layers/EreveReview/front-shell-v2.png"
+  },
+  "assets": {
+    "rear-f0.png": {
+      "source": "generated_images/exec-b5a22c39-2887-4be1-84a2-2c752ce90b47.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Strictly use approved rear/body geometry and registration. Forest T1 ship; retain exact left bow/right engine placement, open deck, small solid raised bow platform with support integrated into hull, straight aft body, single fixed right engine nozzle with inner gold mechanics and leaf-like fins. Restrained leaves/vines, small mushroom motif. Rear/body only; no mast/front shell/people/guns/text. True transparency; 1608x978 uncropped landscape full canvas. Only plume is animated in later frames."
+    },
+    "front.png": {
+      "source": "generated_images/exec-fb933578-aaa0-4e83-8e87-861caea15124.png",
+      "size": [
+        1572,
+        1001
+      ],
+      "prompt": "Strict exact-geometry recolor and decoration edit of Image 1 only. Keep its canvas exactly 1572x1001 and preserve the original shell rail curve, silhouette, position and scale. The foreground shell content must occupy x≈30..1085 only; the entire right third x≈1090..1572 stays empty transparent. Keep that right-side negative space empty; do not extend any part of the shell into it. Theme: Forest/Morya forest ship, warm wood with subtle green moss and leaf-vine details, small mushroom/leaf emblem, restrained brass. Change material colors and small surface decoration only; preserve exact original shape and geometry. This is a lower foreground shell layer only. Transparent background. No mast, deck, engine, plume, people, gun, text, crop, recenter, or widening.",
+      "notes": "Replaced overwide previous front. Template-only generation; new source intentionally constrains right-side transparent negative space."
+    },
+    "mast-f0.png": {
+      "source": "generated_images/exec-d70fdf7a-5f8c-4d5b-bc0e-5f9ea99c497e.png",
+      "size": [
+        1609,
+        978
+      ],
+      "prompt": "Strictly use approved mast/sail arrangement and registration. Forest mast/sail layer with tall central mast and short forward pole left; fixed ropes/poles/fittings, cream-white sail with restrained green vine motif; transparent full canvas. Cloth is only animated in later frames.",
+      "notes": "Generated width is 1609, one pixel wider than requested 1608; preserved raw output without resizing."
+    },
+    "rear-f2.png": {
+      "source": "generated_images/exec-954f32aa-704a-480a-b1e8-27834da16145.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Use generated frame 0 as exact edit and registration reference. Change only blue-cyan plume: broader curved glow, broken white-hot wisps and shifted tiny particles; all rear ship rigid geometry exactly fixed. Preserve true transparency, full canvas, scale and position. Avoid all other edits, cropping, zooming, recentering, text, character, cannon or watermark."
+    },
+    "rear-f3.png": {
+      "source": "generated_images/exec-6245c8ad-7f29-4b11-ad14-5d02bcce7394.png",
+      "size": [
+        1607,
+        979
+      ],
+      "prompt": "Use generated frame 0 as exact edit and registration reference. Change only blue-cyan plume: compact fade/recoil phase, slightly narrower, separated white-hot sparks and shifted fine particles; all hull/deck/platform/engine details fixed. Preserve true transparency, full canvas, scale and position. Avoid all other edits, cropping, zooming, recentering, text, character, cannon or watermark."
+    },
+    "mast-f1.png": {
+      "source": "generated_images/exec-a6c54034-4a32-4e31-93b3-f583dc3a6e90.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Use generated frame 0 as exact edit and registration reference. Change only cream fabric: gentle outward billow and slight flag flick; poles, caps, rigging, ropes and fittings fixed. Preserve true transparency, full canvas, scale and position. Avoid all other edits, cropping, zooming, recentering, text, character, cannon or watermark."
+    },
+    "mast-f2.png": {
+      "source": "generated_images/exec-ea33b8c1-790c-474d-9398-69e74252fc35.png",
+      "size": [
+        1607,
+        979
+      ],
+      "prompt": "Use generated frame 0 as exact edit and registration reference. Change only cream fabric: fullest soft billow and a small flag flutter; poles, ropes, fittings and registration fixed. Preserve true transparency, full canvas, scale and position. Avoid all other edits, cropping, zooming, recentering, text, character, cannon or watermark."
+    },
+    "mast-f3.png": {
+      "source": "generated_images/exec-b13e8367-13ad-4fff-9d24-7d3254787984.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Use generated frame 0 as exact edit and registration reference. Change only cream fabric toward slight inward ripple; preserve motif/trim and keep masts, ropes, fittings fixed. Preserve true transparency, full canvas, scale and position. Avoid all other edits, cropping, zooming, recentering, text, character, cannon or watermark."
+    },
+    "thumbnail.png": {
+      "source": "generated_images/exec-de60faa6-e996-4700-b2f6-f6188faa4911.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Create one complete left-facing static Forest/Morya ship thumbnail from rear-f0, mast-f0, and front. Faithfully preserve approved registration, scale, open deck, engine, hull and theme. Short forward pole on low main deck immediately right of raised bow platform, shaft to low deck behind front shell, foot not atop platform; tall mast central. Full uncropped transparent landscape canvas, static plume. No people, gun, cannon, extra sails, text or watermark.",
+      "notes": "New thumbnail generated using the replacement template-geometry front. Visual inspection: short pole foot is at low deck immediately right of platform; composition preserved. Pending root QA."
+    },
+    "rear-f1.png": {
+      "source": "generated_images/exec-4c263305-ece8-4e06-a526-e79d04883642.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Edit rear-f0 only in the blue-cyan engine plume: gentle contour flick, shifted broken white-hot core wisps and a few fine bright particles. Preserve full ship, hull, open deck, raised platform, forest trim, nozzle, placement and scale. Transparent full 1608x978 canvas; no unrelated changes."
+    }
+  },
+  "generationTool": "built-in image_gen",
+  "lastUpdated": "2026-10-19T19:36:18.324Z",
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/forest.png"
+}

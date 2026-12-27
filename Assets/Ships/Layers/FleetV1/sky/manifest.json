@@ -1,0 +1,96 @@
+{
+  "shipId": "sky",
+  "status": "native_verified",
+  "generationTool": "built-in image_gen",
+  "referenceTemplates": {
+    "rear": "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "mast": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "front": "Assets/Ships/Layers/EreveReview/front-shell-v2.png"
+  },
+  "assets": {
+    "rear-f0.png": {
+      "source": "generated_images/exec-b6f23f60-53a2-4ad9-b8ee-256bae0c02d1.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Strict approved rear geometry template only; T1 open deck, far-side rail, integrated raised left platform, no near-side shell/front shell; pearl white/blue/gold celestial star-spirit accents; single right engine with cyan white-core exhaust; transparent, no mast/person/guns/text."
+    },
+    "mast-f0.png": {
+      "source": "generated_images/exec-ae6a7b21-84cc-4b2e-a4b4-41ee8d540eaf.png",
+      "size": [
+        1610,
+        977
+      ],
+      "prompt": "Approved mast template only; exact pole spacing/height, rope paths, attachments, registration immutable. Re-theme sail cloth only to pearl white/navy/gold stars and astrolabe/cloud motif; transparent."
+    },
+    "front.png": {
+      "source": "generated_images/exec-a1202758-823f-4b10-9321-f741283efd95.png",
+      "size": [
+        1571,
+        1001
+      ],
+      "prompt": "Strict exact-geometry recolor and decoration edit of Image 1 only. Keep its canvas exactly 1572x1001 and preserve the original shell rail curve, silhouette, position and scale. The foreground shell content must occupy x≈30..1085 only; the entire right third x≈1090..1572 stays empty transparent. Keep that right-side negative space empty; do not extend any part of the shell into it. Theme: Sky Sail / star-navigation ship, midnight navy and pearl-white lacquered wood, restrained gold, delicate star fragments, small astrolabe and cloud-scroll engraving accents. Change material colors and small surface decoration only; preserve exact original shape and geometry. This is a lower foreground shell layer only. Transparent background. No mast, deck, engine, plume, people, gun, text, crop, recenter, or widening.",
+      "notes": "Replaced overwide previous front with template-only geometry; right-side transparent negative space constrained explicitly."
+    },
+    "rear-f1.png": {
+      "source": "generated_images/exec-34eabcdc-6dd7-430c-b56f-c86470adea8f.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Isolated sky rear-f0; preserve open deck, platform, engine/nozzle, scale and registration. Add one small blue-white star glint drifting slightly upward in cyan exhaust and subtly vary plume edge; broken white core remains, transparent."
+    },
+    "rear-f2.png": {
+      "source": "generated_images/exec-fe64a4c4-530c-45be-83cc-6805a735bc77.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Sky rear-f0 isolated; fixed ship parts/registration, slight downward bend to cyan exhaust with broken white core, fine sparks, and one small bright blue-white star glint below plume centerline; transparent."
+    },
+    "rear-f3.png": {
+      "source": "generated_images/exec-65fe4724-8143-4572-9ca4-c4287290f544.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Sky rear-f0 isolated; preserve hull/deck/platform/engine/registration. Slight inward cyan exhaust curl with white core/fine particles and one bright blue-white star glint near upper-middle plume; transparent."
+    },
+    "mast-f1.png": {
+      "source": "generated_images/exec-e0fb7e06-84a6-42ca-9c3c-172c31505452.png",
+      "size": [
+        1609,
+        977
+      ],
+      "prompt": "Isolated Sky mast-f0; keep poles/spacing/ropes/fittings/astrolabe/stars and registration exactly fixed. Only subtle upward breeze ripple in pearl/navy cloth, opaque and attached; transparent."
+    },
+    "mast-f2.png": {
+      "source": "generated_images/exec-5a5cafb7-f9d5-4bd0-b4e0-6707ef3be3e6.png",
+      "size": [
+        1610,
+        977
+      ],
+      "prompt": "Isolated Sky mast-f0; exact poles/spacing/ropes/fittings/astrolabe/registration fixed. Only pearl/navy cloth changes to gentle downward wave with soft billow, attached and opaque; transparent."
+    },
+    "mast-f3.png": {
+      "source": "generated_images/exec-b7279195-34a4-40d8-8201-c8a8d1e3be3e.png",
+      "size": [
+        1609,
+        977
+      ],
+      "prompt": "Isolated Sky mast-f0; pole/rope/fitting/astrolabe/star motif and registration fixed; only gentle sideways flutter and small lower cloth wave; continuous opaque fabric; transparent."
+    },
+    "thumbnail.png": {
+      "source": "generated_images/exec-4abe8f40-0980-49f3-b4e2-8c29a44a5f31.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Create a single complete left-facing static ship thumbnail using rear-f0, mast-f0, and front references. Faithfully preserve relative position, scale, hull silhouette, open central deck, right engine, two mast positions and theme. Raised solid bow platform at far left. Short forward mast pole on low open main deck just right of the platform edge, shaft to deck level behind front shell; foot must not terminate on raised platform. Keep full uncropped transparent landscape canvas; static engine plume. No people, guns, cannons, lettering, watermark, crop, zoom or recenter.",
+      "notes": "Candidate 2 visually places short mast foot on low deck just right of raised platform; preserves transparent full-canvas composition. generated_pending_QA."
+    }
+  },
+  "lastUpdated": "2026-10-19T19:35:28.025Z",
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/sky.png"
+}

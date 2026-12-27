@@ -1,0 +1,273 @@
+{
+  "id": "sky",
+  "version": "FleetV2",
+  "sourceFiles": {
+    "stern": "FleetV1/sky/rear-f0.png",
+    "mast": "FleetV1/sky/mast-f0.png",
+    "bow": "FleetV1/sky/front.png"
+  },
+  "assetDimensions": {
+    "stern.png": {
+      "width": 1608,
+      "height": 978,
+      "bytes": 895485
+    },
+    "mast.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 376715
+    },
+    "sail-f0.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 929024
+    },
+    "sail-f1.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 950482
+    },
+    "sail-f2.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 920697
+    },
+    "sail-f3.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 1000358
+    },
+    "bow.png": {
+      "width": 1571,
+      "height": 1001,
+      "bytes": 474607
+    }
+  },
+  "assets": {
+    "stern": {
+      "source": "FleetV1/sky/rear-f0.png",
+      "prompt": "固定 sky 船尾：保留白藍甲板、金軌、左前平臺、星形裝飾與藍晶引擎殼；去除藍色焰尾與光點；補成實心短艉並維持透視弧線；保留少量天體導航裝飾。",
+      "qa": "焰尾已清除，平臺和引擎殼保持，船體底緣連續弧形。"
+    },
+    "mast": {
+      "source": "FleetV1/sky/mast-f0.png",
+      "prompt": "去除深藍白星圖帆布，保留白石桅杆、金帽環、索具與所有金色配件；帆區透明，無霧影，原畫布位置。",
+      "qa": "目視桅杆和索具完整，帆布清除。"
+    },
+    "bow": {
+      "source": "FleetV1/sky/front.png",
+      "method": "byte-copy, unchanged."
+    },
+    "sailFrames": [
+      {
+        "file": "sail-f0.png",
+        "source": "FleetV1/sky/mast-f0.png",
+        "prompt": "分離原有帆布並移除桅杆、金配件與索具，生成珠白與午夜藍三瓣帆，附星座路徑、金色星點、羅盤玫瑰及雲紋刺繡。",
+        "qa": "星圖羅盤與午夜藍白帆具明確 sky 導航主題；各幀布褶不同，附件角保持同構圖。"
+      },
+      {
+        "file": "sail-f1.png",
+        "source": "sail-f0.png",
+        "prompt": "保持圖樣與帆角，微風鼓起上層和中央布面，星圖留在布面。",
+        "qa": "星圖羅盤與午夜藍白帆具明確 sky 導航主題；各幀布褶不同，附件角保持同構圖。"
+      },
+      {
+        "file": "sail-f2.png",
+        "source": "sail-f0.png",
+        "prompt": "保持圖樣與帆角，中央內收、尾瓣微下垂，星圖留在布面。",
+        "qa": "星圖羅盤與午夜藍白帆具明確 sky 導航主題；各幀布褶不同，附件角保持同構圖。"
+      },
+      {
+        "file": "sail-f3.png",
+        "source": "sail-f0.png",
+        "prompt": "保持圖樣與帆角，強風拉緊上層、下尾微向上翻，星圖留在布面。",
+        "qa": "星圖羅盤與午夜藍白帆具明確 sky 導航主題；各幀布褶不同，附件角保持同構圖。"
+      }
+    ]
+  },
+  "landmarksApprox": {
+    "coordinateSpace": "source sky rear/mast canvas approx 1608x978",
+    "platformTopCenter": [
+      322,
+      590
+    ],
+    "engineExitCenter": [
+      1195,
+      636
+    ],
+    "mastBottom": [
+      856,
+      840
+    ],
+    "sailAttachments": {
+      "upperLeft": [
+        875,
+        232
+      ],
+      "lowerLeft": [
+        890,
+        535
+      ],
+      "trailingUpper": [
+        1080,
+        300
+      ],
+      "trailingMid": [
+        1260,
+        393
+      ],
+      "trailingLower": [
+        1352,
+        462
+      ]
+    }
+  },
+  "registration": {
+    "stern": "check assetDimensions for actual size; visual engine/hull placement follows original.",
+    "mast": "check dimensions; near original frame.",
+    "sails": "generated silhouette exceeds original sail envelope and lies left/up; estimated affine sx≈.53,sy≈.50,tx≈+550,ty≈+155. Needs parent verification against the source attachment points."
+  },
+  "qaIssues": [
+    "Gold decorative outlines are part of generated fabric design; verify that the user wants gold stitched fabric detail despite no separate metallic frame."
+  ],
+  "thumbnailPrompt": "Create one complete polished game asset thumbnail of the assembled Sky-city region sampan. Reference roles: V1 thumbnail only for original transparent full canvas, composition and overall scale; FleetV2 sky stern for the new curved rear hull and solid compact deck; FleetV2 sky bow for the near/front shell; FleetV2 sky mast for static rigging; FleetV2 sky sail-f0 for the regional sail design. Preserve the V2 hull's curved stern and flat solid platform. Sky-city identity: celestial elf navigation craft with pale moon-silver and midnight-blue wood, starlight inlays, tiny crystal lamps, constellations and star-map markings, delicate elven filigree, a compact compass rose integrated into the bow ornament. Make the sail a distinct tall, slender crescent-shaped navigation kite with a scalloped lower edge, pointed star-like tip and constellation thread patterns, clearly different in silhouette from a plain triangle. Keep a small blue-white engine flame attached at the same stern outlet and scale as the V1 thumbnail. Preserve original full transparent canvas, ship location, orientation and visual scale; no crop, no resize, no reposition, no background. Show only the complete ship, no people, no cannons or turrets, no text, no frame. Integrate the layers without doubling sail or mast.",
+  "thumbnailSourceFilename": "generated_images/exec-cb432b05-1a5e-4656-84a0-aecbce4a88a4.png",
+  "thumbnailDimensions": {
+    "width": 1608,
+    "height": 978
+  },
+  "thumbnailTransparencyEditPrompt": "Edit this existing Sky-city elf navigation sampan thumbnail only to make its background truly transparent. Preserve the complete ship, crescent-shaped constellation sail, compass rose, star patterns, silver-blue hull, small engine glow, colors, linework, position, orientation and scale as faithfully as possible. Remove the opaque gray checkerboard completely to real alpha transparency. Do not leave checker pattern, gray, white fringe, matte, or any background; keep the ship and blue flame opaque with clean edges. Do not crop, resize, shift or redesign the ship; add nothing. Output a PNG with actual transparency.",
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1571,
+      "height": 1001,
+      "sha256": "ff50a48b2db429c83aff1d2b2ac008ba10bd9377f92225aeb70a50af0a4cdbd7"
+    },
+    {
+      "file": "mast.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "55d3698fdfa125ca571432e77981f3d9e64793b81b7dea6de36b9d1a6d9431b6"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "abcdc36c811d62c50ab8c0e04501b27b6d0059636a4eabf8e0ce89df6c02cfbd"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "e7b14de26b57d9cb82ec0b10394da011f2d48af5451f6dd120255bc1f8e61190"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "2df15d8bf72cbc749d4f75423d1adb386b575c6522c42622249518ba433faab4"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "885b17b5cc76d5d9cee8f2cd9991b9abac0340b4c6f92bcebe245ba070c889a8"
+    },
+    {
+      "file": "thumbnail.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "8ee33fc9a844d93727ab800631ea6d0b9dd456b53b95dc2fd8064004f580432e"
+    },
+    {
+      "file": "../../SharedHullV3/sky/rear.png",
+      "width": 1607,
+      "height": 979,
+      "sha256": "8bab43e69b173bb7a5291073a3097fdde21781430d5cd7f71c0ce01a1f8a4f4e"
+    }
+  ],
+  "currentStern": {
+    "file": "../../SharedHullV3/sky/rear.png",
+    "ruid": "3068b6a06fcb4b72bc46e7adcaceb4b9",
+    "width": 1607,
+    "height": 979,
+    "sha256": "8bab43e69b173bb7a5291073a3097fdde21781430d5cd7f71c0ce01a1f8a4f4e",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  },
+  "currentMast": {
+    "file": "mast-v4.png",
+    "ruid": "c63fa88589914ab9a34149fbf95de69c",
+    "width": 1608,
+    "height": 978,
+    "sha256": "3ceb8acf26cd6b82ca6650324dbd4791eb4993d78840a8f549fa794fc1e6d531",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only",
+    "provenance": "generated-a.json"
+  },
+  "currentSails": [
+    {
+      "file": "sail-v3-f0.png",
+      "ruid": "71c89858113d4acbb285c039a53272e8",
+      "width": 1610,
+      "height": 977,
+      "sha256": "219e50769bb6f2f1b4d050d8cc252c9bc6a5a2312185e3b911f31c9e69b37010",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f1.png",
+      "ruid": "a3d564af6db14115b0f9baf38e29716b",
+      "width": 1610,
+      "height": 977,
+      "sha256": "f5d0a9540d7b1f1adbcece82dcfe7e476d799941d20836fd2d2303df11990136",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f2.png",
+      "ruid": "0215b880ec4e435caa04f7bcac09441d",
+      "width": 1610,
+      "height": 977,
+      "sha256": "bb9c53a452c66a8d6ea57be8cbc6fc7de8490ddc4435e824218469681662f16d",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f3.png",
+      "ruid": "6c9ce39a38db4dd591771a6d9b39ef85",
+      "width": 1609,
+      "height": 977,
+      "sha256": "b2c9fb011e4f4dc37b5499400c1920d07d9c000c34a8817eb3d4013ca2c9fc05",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 1,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 51.158
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "files": {
+    "stern": {
+      "path": "../../SharedHullV3/sky/rear.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    }
+  }
+}

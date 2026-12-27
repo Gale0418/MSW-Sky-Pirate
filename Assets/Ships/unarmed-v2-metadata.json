@@ -1,0 +1,47 @@
+[
+  {
+    "id": "small_sampan",
+    "key": "starter",
+    "name": "小風帆",
+    "hullRuid": "a1a7c69e35dd47e19312b877a3407e3a",
+    "x": 340,
+    "y": 556,
+    "front": "90ab86820946481da03cf9880f8c216b"
+  },
+  {
+    "id": "forest",
+    "key": "forest",
+    "name": "森芽號",
+    "hullRuid": "b5f6db5e931247ae8dda2998d88b22c7",
+    "x": 330,
+    "y": 611,
+    "front": "114e37b9d4ce4c44943cec46abf47a2e"
+  },
+  {
+    "id": "red",
+    "key": "red",
+    "name": "赤帆號",
+    "hullRuid": "812ae5f8d061475686b530b4221758b2",
+    "x": 385,
+    "y": 586,
+    "front": "86838173f97140d1911c35bac0cd9b4a"
+  },
+  {
+    "id": "gear",
+    "key": "gear",
+    "name": "齒輪號",
+    "hullRuid": "e3f9ed78cf9843eb8a89644917ab61f9",
+    "x": 340,
+    "y": 611,
+    "front": "4bbf5312bf874748b374af1598be7e5f"
+  },
+  {
+    "id": "merchant",
+    "key": "merchant",
+    "name": "行商號",
+    "hullRuid": "57c58a69edda4cbcb0a4d37d54343ba4",
+    "x": 300,
+    "y": 631,
+    "front": "7ee37e4f9ded46799b17416bd1c9867c"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "id": "merchant",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "24d1ebdf2e2d4e6e9beb2cd908a3c52f"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "9ce1ae368bf84775ad6a61e00f629398"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "0f07be1c0f9a4a45bef6cf0916ceaaed"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "c92e28d3eb3e465a8840a397e5b6ba26"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "80e1af5af0b440dc8bd438fb7e336bfb"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "dfe7bf7295324e17b6b6a045bfc60d9a"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "ccc4bbbe584f440f96b6228aaeabb0a4"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "0d8c4c3e1def45988503182be107e28c"
+    },
+    {
+      "file": "front.png",
+      "ruid": "af9c195204b9454ba87b0f8e5a84604c",
+      "sha256": "a3222a8d923eb6857a27088ead83b1a73537faedbe56672126d15454cb680c12",
+      "bytes": 502987
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "c080c51081f74357b9bfca7a1ddbc064",
+      "sha256": "ddae70fd8ababcbfd235cfd0a959614844a40547ddd9b749efbd7815d12296ce",
+      "bytes": 1245860
+    }
+  ],
+  "retiredFiles": [
+    {
+      "file": "front.png",
+      "ruid": "f837d00b56ab47dfb6431d1db1a3cf48",
+      "sha256": "8d66ef23b74539672458559da360d2d171208b0806a3a4edb8d5355addd7261b",
+      "bytes": 626575,
+      "reason": "replaced by root-approved template-geometry final front"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "e8ea50089adc440abb7a60b375e68d3e",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by root-reviewed composite using final front; prior PNG was overwritten before byte hash capture"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

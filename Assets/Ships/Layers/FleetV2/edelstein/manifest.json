@@ -1,0 +1,161 @@
+{
+  "schema": "fleet-v2-static-dynamic",
+  "shipId": "edelstein",
+  "status": "awaiting-native-registration-and-runtime-QA",
+  "imageProcessing": "Original imagegen bytes copied without pixel editing; bow reused byte-for-byte",
+  "files": [
+    {
+      "file": "bow.png",
+      "width": 1571,
+      "height": 1001,
+      "sha256": "82b1fc7be6d2e4b46f592f90f871685f2bdae90475dfeedebd7b7847bb7b57c4",
+      "source": "FleetV1/edelstein/front.png"
+    },
+    {
+      "file": "mast.png",
+      "width": 1609,
+      "height": 978,
+      "sha256": "9948f3682b848afc468d325e87c18c5f227fac306b2f6374d5fb00870f6b305a",
+      "source": "generated_images/exec-91030162-d563-497d-90f7-73a89f0244d5.png"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1607,
+      "height": 979,
+      "sha256": "4fb2f2846d8257561ce44b72f66ff08f08893a31b3b703e3d8a5bf8b57d75d5e",
+      "source": "generated_images/exec-e373acd4-6052-453e-a30d-4a8416019378.png"
+    },
+    {
+      "file": "stern.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "7f61df59e1f5a43eb7fd835ca910ce7a4e48d4e7b1ddb7a8d0aab3a71b9279e7",
+      "source": "generated_images/exec-c2acf291-a600-4c00-b6dd-8cc5cd9dfd9e.png"
+    }
+  ],
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1571,
+      "height": 1001,
+      "sha256": "82b1fc7be6d2e4b46f592f90f871685f2bdae90475dfeedebd7b7847bb7b57c4"
+    },
+    {
+      "file": "mast.png",
+      "width": 1609,
+      "height": 978,
+      "sha256": "9948f3682b848afc468d325e87c18c5f227fac306b2f6374d5fb00870f6b305a"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1607,
+      "height": 979,
+      "sha256": "4fb2f2846d8257561ce44b72f66ff08f08893a31b3b703e3d8a5bf8b57d75d5e"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1606,
+      "height": 979,
+      "sha256": "c5ce2fdaef3a86aabcc42edc89e123c95166c639143187a9158c81473c300f9a"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1607,
+      "height": 979,
+      "sha256": "fec1b35fb5cf3edc3d7aff05432b161f9e519e782efea018a348ded86bb8efa5"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1607,
+      "height": 979,
+      "sha256": "57dedf1104c92c4ce3ed9714775f9862136dc1d5a75cdf5f7114681d79b67503"
+    },
+    {
+      "file": "thumbnail.png",
+      "width": 1609,
+      "height": 978,
+      "sha256": "9409663e586b5a673583b2fb96df3aead71d54e5025465ca268ad7e2cf15a0c9"
+    },
+    {
+      "file": "../../SharedHullV3/edelstein/rear.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "539af1bc6519e315f05751fc7c2b030c7c33780a25a2385581ebe0fa577689e8"
+    }
+  ],
+  "currentMast": {
+    "file": "mast.png",
+    "ruid": "6ffcd15e846b4329a2bcdaa5e0cb0875",
+    "width": 1609,
+    "height": 978,
+    "sha256": "9948f3682b848afc468d325e87c18c5f227fac306b2f6374d5fb00870f6b305a",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only"
+  },
+  "currentSails": [
+    {
+      "file": "sail-f0.png",
+      "ruid": "ba900d9b4c754cc0ab758a0a1f771a6c",
+      "width": 1607,
+      "height": 979,
+      "sha256": "4fb2f2846d8257561ce44b72f66ff08f08893a31b3b703e3d8a5bf8b57d75d5e",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f1.png",
+      "ruid": "7eabee9ac3d8427c8533d380b72bb016",
+      "width": 1606,
+      "height": 979,
+      "sha256": "c5ce2fdaef3a86aabcc42edc89e123c95166c639143187a9158c81473c300f9a",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f2.png",
+      "ruid": "a0982bfa49834178a85508a613089d67",
+      "width": 1607,
+      "height": 979,
+      "sha256": "fec1b35fb5cf3edc3d7aff05432b161f9e519e782efea018a348ded86bb8efa5",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f3.png",
+      "ruid": "c2e7e3f8d15244669fc9b61b547911eb",
+      "width": 1607,
+      "height": 979,
+      "sha256": "57dedf1104c92c4ce3ed9714775f9862136dc1d5a75cdf5f7114681d79b67503",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 0.65,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 21.983
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "currentStern": {
+    "file": "../../SharedHullV3/edelstein/rear.png",
+    "ruid": "8d0f10ba4cb34f4bb16f4e66be83ee9b",
+    "width": 1608,
+    "height": 978,
+    "sha256": "539af1bc6519e315f05751fc7c2b030c7c33780a25a2385581ebe0fa577689e8",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  }
+}

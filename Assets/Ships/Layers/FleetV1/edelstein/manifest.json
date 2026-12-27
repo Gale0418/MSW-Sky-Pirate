@@ -1,0 +1,220 @@
+{
+  "shipId": "edelstein",
+  "shipName": "Edelstein Magnetic Core patrol ship",
+  "status": "native_verified",
+  "outputDirectory": "Assets/Ships/Layers/FleetV1/edelstein",
+  "rawGenerationSource": "Builtin image_gen returned inline data:image/png;base64 results with no filesystem raw-output path; final files saved byte-for-byte from returned PNG data URLs. No pixel processing.",
+  "references": [
+    "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+    "Assets/Ships/edelstein-unarmed-v2.png"
+  ],
+  "qaNotes": [
+    "Four rear frames preserve body/deck/platform/engine position; exhaust is the animated region.",
+    "Mast frame f1 was regenerated after an unwanted translucent halo; accepted file mast-f1.png is the clean replacement.",
+    "Thumbnail and layer overlap remain subject to independent cross-QA."
+  ],
+  "assets": [
+    {
+      "file": "rear-f0.png",
+      "prompt": "精確修改Edelstein rear-f0：移除近側完整抬高欄杆與立柱，只留開放低甲板沿；保留原畫布透明邊界、船體、實心左船頭平台、遠側直牆、右引擎及藍青焰尾，銅木與青綠金屬風格。",
+      "width": 1608,
+      "height": 978,
+      "bytes": 864143,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-e8aa6ed6-2543-4c03-a07b-fc30218379d2.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "812acde2fa9d033c4805a5f704a8499e827b1771e51cd1e9009c6335d45a793f",
+      "previousAsset": {
+        "file": "rear-f0.png",
+        "bytes": 878267,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "rear-f1.png",
+      "prompt": "以新的rear-f0為剛體母幀，只改焰尾相位和少量粒子；船體、平台、甲板、引擎與噴嘴固定。",
+      "width": 1608,
+      "height": 978,
+      "bytes": 829754,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-687efaec-31f2-4c8b-b6a0-55159e6ac829.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "298b5963d0a3012edeb33d9177f5d85ce15a46abc7a45b1a2aa390d0ef47e134",
+      "previousAsset": {
+        "file": "rear-f1.png",
+        "bytes": 831499,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "rear-f2.png",
+      "prompt": "以新的rear-f0為剛體母幀，只改焰尾相位和少量粒子；船體、平台、甲板、引擎與噴嘴固定。",
+      "width": 1608,
+      "height": 978,
+      "bytes": 819794,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-fb392fc1-50cc-434c-ae13-33dc8e97ff6b.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "75934e46bc4bfb238b66b2df1a25e0786528be8858b4624f6a1d8c5e34c025e0",
+      "previousAsset": {
+        "file": "rear-f2.png",
+        "bytes": 821733,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "rear-f3.png",
+      "prompt": "以新的rear-f0為剛體母幀，只改焰尾相位和少量粒子；船體、平台、甲板、引擎與噴嘴固定。",
+      "width": 1608,
+      "height": 978,
+      "bytes": 850566,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-ad0857b5-8b48-4702-b209-255223f9255c.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "8844c8c694b35a378984c1a613da75d880408daf467eefe83a8e8cd5830f1368",
+      "previousAsset": {
+        "file": "rear-f3.png",
+        "bytes": 820312,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "mast-f0.png",
+      "prompt": "Edelstein two-mast industrial sail layer: teal workshop fabric with riveted/gear motifs, fixed masts and rigging, transparent, no hull.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 648462,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f1.png",
+      "prompt": "Rejected first mast-f1 had an unwanted large translucent halo; this accepted replacement preserves masts/rigging and subtly varies only teal sail fabric. Transparent.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 617755,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f2.png",
+      "prompt": "Mast frame f2: fixed poles/rigging/knots; subtle sail cloth flutter only, same composition and transparent background.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 625656,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f3.png",
+      "prompt": "Mast frame f3: fixed poles/rigging/knots; subtle sail cloth flutter only, same composition and transparent background.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 635499,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "thumbnail.png",
+      "prompt": "Imagegen composite of Edelstein rear-f0, mast-f0, front: complete left-pointing ship with forward short mast embedded in low central deck behind/right of raised bow platform; no character, cannon, or text.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 1374256,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "front.png",
+      "prompt": "Use case: stylized-concept. Asset type: isolated transparent game-ship front-shell layer. Input image: Image 1 is the sole exact geometry/layout reference; keep the exact near-side hull silhouette, camera angle, scale, placement and proportions. Recolor/redecorate only for Edelstein magnetic-core patrol vessel: charcoal steel and cool grey hull plates, orderly brass rivets, blue-cyan magnetic conduits and a few small workshop-machine panel details, polished hand-built machinery. Canvas 1572x1001. Hull object approximately x=30..1085 only; x=1090 through right edge completely transparent for separate engine. Do not enlarge, recenter, crop, stretch, extend or fill canvas. Transparent background. Front near-side hull shell only; no deck, mast, sail, rigging, engine, exhaust, cannon, robot, people, text, shadow, scenery or watermark.",
+      "width": 1571,
+      "height": 1001,
+      "bytes": 466803,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-bd7e2ee1-b500-4fdb-ae47-248d9c09da0c.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "geometryReference": "Assets/Ships/Layers/EreveReview/front-shell-v2.png (sole image reference)",
+      "replaces": "front.png",
+      "previousAsset": {
+        "file": "front.png",
+        "prompt": "Edelstein near-side front hull shell only: teal iron-and-wood plating with workshop rivets; no deck, mast, engine or text. Transparent.",
+        "width": 1572,
+        "height": 1001,
+        "bytes": 734184,
+        "status": "superseded_by_authorized_redraw",
+        "reason": "Overwide hull content risked covering the dedicated right-side engine region; original was replaced per parent authorization."
+      },
+      "qa": {
+        "alpha128BoundsX": [
+          27,
+          1088
+        ],
+        "alphaRightEdge": 0,
+        "nonzeroAlphaPixelsAtX1090Plus": 130,
+        "maxAlphaAtX1090Plus": 2,
+        "visualReview": "Clean isolated near-side hull shell; engine-side canvas kept visually empty. Very-low-alpha edge residue may occur beyond x=1090 and is recorded without pixel editing."
+      },
+      "sha256": "82b1fc7be6d2e4b46f592f90f871685f2bdae90475dfeedebd7b7847bb7b57c4"
+    }
+  ],
+  "rejectedAssets": [
+    {
+      "file": "mast-f1-rejected-halo.png",
+      "reason": "Rejected: large translucent halo/shadow around sail layer.",
+      "width": 1610,
+      "height": 977,
+      "bytes": 904209
+    }
+  ],
+  "updatedAt": "2026-10-20",
+  "frontLayerStatus": "redrawn_generated_pending_QA",
+  "frontLayerRetirementNote": "Previous front.png replacement authorized by parent; pending re-upload of new front to update four-slot front reference. Previous front RUID is for parent cleanup.",
+  "revisions": [
+    {
+      "date": "2026-10-20",
+      "scope": "rear-f0..rear-f3 replacement",
+      "reason": "Remove confirmed P1 near-side raised railing/posts from rear layer while retaining open low deck edge and rigid hull/platform/far-wall/engine geometry.",
+      "status": "generated_pending_QA",
+      "sources": [
+        {
+          "file": "rear-f0.png",
+          "source": "generated_images/exec-e8aa6ed6-2543-4c03-a07b-fc30218379d2.png",
+          "width": 1608,
+          "height": 978,
+          "bytes": 864143,
+          "sha256": "812acde2fa9d033c4805a5f704a8499e827b1771e51cd1e9009c6335d45a793f",
+          "prompt": "精確修改Edelstein rear-f0：移除近側完整抬高欄杆與立柱，只留開放低甲板沿；保留原畫布透明邊界、船體、實心左船頭平台、遠側直牆、右引擎及藍青焰尾，銅木與青綠金屬風格。"
+        },
+        {
+          "file": "rear-f1.png",
+          "source": "generated_images/exec-687efaec-31f2-4c8b-b6a0-55159e6ac829.png",
+          "width": 1608,
+          "height": 978,
+          "bytes": 829754,
+          "sha256": "298b5963d0a3012edeb33d9177f5d85ce15a46abc7a45b1a2aa390d0ef47e134",
+          "prompt": "以新的rear-f0為剛體母幀，只改焰尾相位和少量粒子；船體、平台、甲板、引擎與噴嘴固定。"
+        },
+        {
+          "file": "rear-f2.png",
+          "source": "generated_images/exec-fb392fc1-50cc-434c-ae13-33dc8e97ff6b.png",
+          "width": 1608,
+          "height": 978,
+          "bytes": 819794,
+          "sha256": "75934e46bc4bfb238b66b2df1a25e0786528be8858b4624f6a1d8c5e34c025e0",
+          "prompt": "以新的rear-f0為剛體母幀，只改焰尾相位和少量粒子；船體、平台、甲板、引擎與噴嘴固定。"
+        },
+        {
+          "file": "rear-f3.png",
+          "source": "generated_images/exec-ad0857b5-8b48-4702-b209-255223f9255c.png",
+          "width": 1608,
+          "height": 978,
+          "bytes": 850566,
+          "sha256": "8844c8c694b35a378984c1a613da75d880408daf467eefe83a8e8cd5830f1368",
+          "prompt": "以新的rear-f0為剛體母幀，只改焰尾相位和少量粒子；船體、平台、甲板、引擎與噴嘴固定。"
+        }
+      ]
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/edelstein.png"
+}

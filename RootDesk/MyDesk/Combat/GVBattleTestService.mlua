@@ -1,0 +1,346 @@
+@Logic
+script GVBattleTestService extends Logic
+
+	property boolean active = false
+	property boolean loading = false
+	property table clientShip = {}
+	property table clientAirBattle = {}
+	property table clientWave = {}
+	property string clientStatus = ""
+
+	method void OnBeginPlay()
+		-- Keep authoritative sessions server-local and clear client projection for this world session.
+		self._T.sessions = {}
+		self._T.pendingByPlayer = {}
+		self._T.projectionSerial = 0
+		self._T.nextBattleSequence = 0
+		self.active = false
+		self.loading = false
+		self.clientShip = {}
+		self.clientAirBattle = {}
+		self.clientWave = {}
+		self.clientStatus = ""
+		log("[VRF] battle test service ready")
+	end
+
+	method void OnEndPlay()
+		-- Restore players and unpause voyages before the service is removed.
+		if self:IsServer() then self:CleanupAllSessions(false) end
+		self.active = false
+		self.loading = false
+		self.clientShip = {}
+		self.clientAirBattle = {}
+		self.clientWave = {}
+		self.clientStatus = ""
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnUpdate(number delta)
+		-- Advance only detached test states and expire failed map transfers.
+		local now = _UtilLogic.ServerElapsedSeconds
+		for playerId, session in pairs(self._T.sessions or {}) do
+			local player = _UserService:GetUserEntityByUserId(playerId)
+			if player == nil then
+				self:CleanupSession(playerId, false)
+			elseif player.CurrentMapName == "map_battle_test" then
+				session.entered = true
+				if session.state.status == "testing" and session.state.airBattle ~= nil then
+					_GreatVoyageVoyageState:AdvanceAirBattle(playerId, session.state, now)
+				end
+			elseif session.entered == true then
+				self:CleanupSession(playerId, false)
+			elseif now - session.createdAt > 5 then
+				self:CleanupSession(playerId, true)
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Start(string shipId, integer count)
+		-- Request a bounded private sandbox session from the server.
+		self.loading = true
+		self.clientStatus = "正在準備空戰測試場…"
+		self:RequestStart(shipId, count)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Exit()
+		-- Ask the server to end the detached session and restore the recorded map position.
+		self.loading = true
+		self.clientStatus = "正在離開測試場…"
+		self:RequestExit()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Restart()
+		-- Restart with the current local preview selection.
+		if self.clientShip == nil or self.clientShip.id == nil or self.clientWave == nil or self.clientWave.total == nil then return end
+		self.loading = true
+		self.clientStatus = "正在重設測試戰鬥…"
+		self:RequestRestart()
+	end
+
+	@ExecSpace("ClientOnly")
+	method string GetDisplayStatus()
+		-- Return only the local player's most recent sandbox status text.
+		return self.clientStatus
+	end
+
+	@ExecSpace("Server")
+	method void RequestStart(string shipId, integer count)
+		-- Authenticate, validate selection and reserve one bounded session per player.
+		local playerId = senderUserId
+		if playerId == nil or playerId == "" then return end
+		local player = _UserService:GetUserEntityByUserId(playerId)
+		if not isvalid(player) or player.PlayerComponent == nil or player.TransformComponent == nil then
+			self:SendStatus(playerId, false, false, {}, {}, {}, "找不到玩家位置，無法進入測試場。")
+			return
+		end
+		local ids = _GVCannonShipCatalog:GetShipIds()
+		local allowed = false
+		for _, id in ipairs(ids) do if id == shipId then allowed = true break end end
+		if allowed == false or _GreatVoyageVoyageData:GetShipById(shipId) == nil then
+			self:SendStatus(playerId, false, false, {}, {}, {}, "船型無效，請重新選擇。")
+			return
+		end
+		if type(count) ~= "number" or count ~= count then count = 1 end
+		count = math.max(1, math.min(16, math.floor(count)))
+		local existing = self._T.sessions[playerId]
+		if existing ~= nil then
+			-- A duplicate Start must preserve and resend the current test projection.
+			self:PublishBattleSnapshot(playerId, existing.state)
+			return
+		end
+		if self._T.pendingByPlayer[playerId] == true then
+			self:SendStatus(playerId, false, true, {}, {}, {}, "測試場正在準備中。")
+			return
+		end
+		if self:CountSessions() >= 4 then
+			self:SendStatus(playerId, false, false, {}, {}, {}, "測試場目前忙碌，請稍後再試。")
+			return
+		end
+		self._T.pendingByPlayer[playerId] = true
+		self:CreateSession(playerId, shipId, count, player, false)
+		self._T.pendingByPlayer[playerId] = nil
+	end
+
+	@ExecSpace("Server")
+	method void RequestExit()
+		-- End only the authenticated caller's session.
+		local playerId = senderUserId
+		if playerId == nil or playerId == "" then return end
+		if self._T.sessions[playerId] == nil then
+			self:SendStatus(playerId, false, false, {}, {}, {}, "目前沒有進行中的測試戰鬥。")
+			return
+		end
+		self:CleanupSession(playerId, true)
+	end
+
+	@ExecSpace("Server")
+	method void RequestRestart()
+		-- Rebuild only the caller's detached state while keeping the original return point.
+		local playerId = senderUserId
+		if playerId == nil or playerId == "" then return end
+		local session = self._T.sessions[playerId]
+		local player = _UserService:GetUserEntityByUserId(playerId)
+		if session == nil then
+			self:SendStatus(playerId, false, false, {}, {}, {}, "目前沒有可重設的測試戰鬥。")
+			return
+		end
+		if not isvalid(player) or player.CurrentMapName ~= "map_battle_test" then
+			self:CleanupSession(playerId, false)
+			return
+		end
+		local now = _UtilLogic.ServerElapsedSeconds
+		if session.lastRestartAt ~= nil and now - session.lastRestartAt < 1.5 then
+			self:PublishBattleSnapshot(playerId, session.state)
+			return
+		end
+		session.lastRestartAt = now
+		self:BuildBattle(playerId, session, player)
+	end
+
+	@ExecSpace("ServerOnly")
+	method integer CountSessions()
+		-- Count a finite number of active sessions to bound server work.
+		local count = 0
+		local counted = {}
+		for playerId in pairs(self._T.sessions or {}) do counted[playerId] = true end
+		for playerId, pending in pairs(self._T.pendingByPlayer or {}) do
+			if pending == true then counted[playerId] = true end
+		end
+		for _ in pairs(counted) do count = count + 1 end
+		return count
+	end
+
+	@ExecSpace("ServerOnly")
+	method boolean CreateSession(string playerId, string shipId, integer count, Entity player, boolean restart)
+		-- Save the caller's source map and world position, pause its formal voyage, then enter the test map.
+		local transform = player.TransformComponent
+		if transform == nil then return false end
+		local voyage = _GreatVoyageVoyageState
+		local formalState = voyage ~= nil and voyage.voyageByPlayer[playerId] or nil
+		if restart == false and formalState ~= nil and formalState.status == "sailing" then
+			if formalState.battleTestPaused == true or (formalState.airBattle ~= nil and formalState.airBattle.phase == "active") then
+				self:SendStatus(playerId, false, false, {}, {}, {}, "正式空戰進行中，請結束後再開測試。")
+				return false
+			end
+			formalState.battleTestPaused = true
+			formalState.lastAdvanceAt = _UtilLogic.ServerElapsedSeconds
+		end
+		local position = transform.WorldPosition
+		local session = {
+			playerId = playerId, shipId = shipId, enemyCount = count,
+				previousMapName = player.CurrentMapName,
+				previousPosition = Vector2(position.x, position.y),
+				pausedVoyage = formalState, state = nil,
+				createdAt = _UtilLogic.ServerElapsedSeconds, entered = player.CurrentMapName == "map_battle_test"
+			}
+		self._T.sessions[playerId] = session
+		if session.entered == false then player.PlayerComponent:MoveToMapPosition("map_battle_test", Vector2(-1.98, -1.30)) end
+		self:BuildBattle(playerId, session, player)
+		log("[VRF] sandbox start player=" .. playerId .. " ship=" .. shipId .. " count=" .. tostring(count))
+		return true
+	end
+
+	@ExecSpace("ServerOnly")
+	method void BuildBattle(string playerId, table session, Entity player)
+		-- Build a disposable ship and fixed-size wave, then call the production battle initializer.
+		local definition = _GreatVoyageVoyageData:GetShipById(session.shipId)
+		if definition == nil then self:CleanupSession(playerId, true) return end
+		local voyage = _GreatVoyageVoyageState
+		local ship = voyage:CreateOwnedShip(definition)
+		local upgrades = voyage:CalculateShipUpgrades(session.shipId, ship.slots)
+		if upgrades == nil then self:CleanupSession(playerId, true) return end
+		voyage:ApplyShipUpgrades(ship, upgrades)
+		local tier = ship.tier or definition.tier or 0
+		local prepared = _GreatVoyageEncounterData:Prepare("open_sea", tier, 0, 0, ship.stats or {}, false)
+		prepared.countMin = session.enemyCount
+		prepared.countMax = session.enemyCount
+		local state = {
+			playerId = playerId, testMode = true, status = "testing", ship = ship,
+				shipRevision = 0, hullDamage = 0, pendingBounty = 0, bountyCredit = 0,
+				money = 0, economyRevision = 0, voyageSequence = 1,
+				airBattleCount = 0, preparedEncounter = prepared,
+				encounterCargoValue = 0, cargo = {id="", quantity=0, buyPrice=0, lots={}}
+			}
+		self._T.nextBattleSequence = self._T.nextBattleSequence + 1
+		state.voyageSequence = self._T.nextBattleSequence
+		session.state = state
+		-- 測試場預留 3 秒進場準備時間；核心會以此 now 排定雙方第一輪攻擊。
+		_GreatVoyageVoyageState:BeginAirBattle(playerId, state, {airspaceId="open_sea", shortName="測試空域"}, 0, _UtilLogic.ServerElapsedSeconds + 3)
+		if player.CurrentMapName == "map_battle_test" then session.entered = true end
+	end
+
+	@ExecSpace("ServerOnly")
+	method void PublishBattleSnapshot(string playerId, any state)
+		-- Project formal battle fields into the sandbox service without touching the voyage HUD.
+		local session = self._T.sessions[playerId]
+		if session == nil or session.state ~= state or state.testMode ~= true then return end
+		local battle = state.airBattle
+		if battle == nil then return end
+		local now = _UtilLogic.ServerElapsedSeconds
+		local playerShotElapsed = battle.lastPlayerShotAt ~= nil and math.max(0, now - battle.lastPlayerShotAt) or 1
+		local enemyShotElapsed = battle.lastEnemyShotAt ~= nil and math.max(0, now - battle.lastEnemyShotAt) or 1
+		local active = {}
+		for _, enemy in ipairs(battle.enemies or {}) do
+			if enemy.active and enemy.hp > 0 then
+				table.insert(active, {uid=enemy.uid, id=enemy.id, name=enemy.name, hp=enemy.hp, maxHp=enemy.maxHp, animationRuid=enemy.animationRuid, bounty=0})
+			end
+		end
+		local shotTarget = battle.lastPlayerShotTarget
+		if shotTarget ~= nil then
+			active.playerShot = {sequence=battle.playerShotSequence or 0, targetUid=shotTarget.uid, targetId=shotTarget.id,
+				animationRuid=shotTarget.animationRuid, elapsed=playerShotElapsed, flightSeconds=battle.flightSeconds,
+				hit=battle.lastPlayerShotHit ~= false, hitChance=battle.lastPlayerShotHitChance or 1,
+				critical=battle.lastPlayerShotCritical == true, damage=battle.lastPlayerShotDamage or battle.playerDamage}
+		end
+		local shotSource = battle.lastEnemyShotSource
+		if shotSource ~= nil then
+			active.enemyShot = {sequence=battle.enemyShotSequence or 0, sourceUid=shotSource.uid, animationRuid=shotSource.animationRuid,
+				elapsed=enemyShotElapsed, flightSeconds=battle.flightSeconds}
+		end
+		self._T.projectionSerial = self._T.projectionSerial + 1
+		active.projection = {serial=self._T.projectionSerial, id=battle.id, phase=battle.phase, airspaceId=battle.airspaceId,
+			enemyId=battle.enemyId or "", enemyName=battle.enemyName or "", enemyHp=battle.enemyHp or 0, enemyMaxHp=battle.enemyMaxHp or 0,
+			playerHp=state.ship.hull, playerMaxHp=state.ship.maxHull, remainingSeconds=0, outcome=battle.outcome or "",
+			playerShotSequence=battle.playerShotSequence or 0, enemyShotSequence=battle.enemyShotSequence or 0,
+			playerShotElapsed=playerShotElapsed, enemyShotElapsed=enemyShotElapsed}
+		local shipProjection = {id=state.ship.id, name=state.ship.name, tier=state.ship.tier,
+			hull=state.ship.hull, maxHull=state.ship.maxHull, shield=state.ship.shield, maxShield=state.ship.maxShield,
+			armor=state.ship.armor, maxArmor=state.ship.maxArmor, cannonMultiplier=state.ship.cannonMultiplier,
+			stats=state.ship.stats or {}}
+		local battleProjection = {id=battle.id, phase=battle.phase, airspaceId=battle.airspaceId,
+			enemyId=battle.enemyId or "", enemyName=battle.enemyName or "", enemyHp=battle.enemyHp or 0, enemyMaxHp=battle.enemyMaxHp or 0,
+			playerHp=state.ship.hull, playerMaxHp=state.ship.maxHull, remainingSeconds=0, outcome=battle.outcome or "",
+			playerShotSequence=battle.playerShotSequence or 0, enemyShotSequence=battle.enemyShotSequence or 0,
+			playerShotElapsed=playerShotElapsed, enemyShotElapsed=enemyShotElapsed}
+		local waveProjection = {id=battle.id, enemies=active, remaining=#battle.enemies-battle.kills,
+			total=#battle.enemies, kills=battle.kills, bounty=0, credit=0}
+		local status = "測試中｜船艦 " .. tostring(state.ship.hull) .. "/" .. tostring(state.ship.maxHull)
+		status = status .. "｜擊破 " .. tostring(battle.kills) .. "/" .. tostring(#battle.enemies)
+		if battle.phase == "won" then status = "勝利｜" .. status
+		elseif battle.phase == "sunk" then status = "船艦受損｜" .. status end
+		self:SendStatus(playerId, true, false, shipProjection, battleProjection, waveProjection, status)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void SendStatus(string playerId, boolean isActive, boolean isLoading, table ship, table battle, table wave, string message)
+		-- Send one owner-targeted snapshot; test projections are private per player.
+		self:ReceiveSnapshot(isActive, isLoading, ship, battle, wave, message, playerId, playerId)
+	end
+
+	@ExecSpace("Client")
+	method void ReceiveSnapshot(boolean isActive, boolean isLoading, table ship, table battle, table wave, string message, string snapshotPlayerId)
+		-- Accept a server projection only when it belongs to this local player.
+		local player = _UserService.LocalPlayer
+		if not isvalid(player) or player.PlayerComponent == nil or player.PlayerComponent.UserId ~= snapshotPlayerId then return end
+		self.active = isActive
+		self.loading = isLoading
+		self.clientShip = ship or {}
+		self.clientAirBattle = battle or {}
+		self.clientWave = wave or {}
+		if self.clientWave.total ~= nil then self.clientWave.receivedAt = _UtilLogic.ElapsedSeconds end
+		self.clientStatus = message or ""
+	end
+
+	@ExecSpace("ServerOnly")
+	method void CleanupSession(string playerId, boolean restorePosition)
+		-- Release one session, unpause its official voyage and optionally restore the original location.
+		local session = self._T.sessions[playerId]
+		if session == nil then return end
+		self._T.sessions[playerId] = nil
+		local formalState = session.pausedVoyage
+		if formalState ~= nil and _GreatVoyageVoyageState.voyageByPlayer[playerId] == formalState then
+			formalState.battleTestPaused = false
+			formalState.lastAdvanceAt = _UtilLogic.ServerElapsedSeconds
+		end
+		local player = _UserService:GetUserEntityByUserId(playerId)
+		if restorePosition and isvalid(player) and player.CurrentMapName == "map_battle_test" and session.previousMapName ~= "" then
+			player.PlayerComponent:MoveToMapPosition(session.previousMapName, session.previousPosition)
+		end
+		self:SendStatus(playerId, false, false, {}, {}, {}, "已離開空戰測試場。")
+		log("[VRF] sandbox exit player=" .. playerId .. " restored=" .. tostring(restorePosition))
+	end
+
+	@ExecSpace("ServerOnly")
+	method void CleanupAllSessions(boolean restorePosition)
+		-- Release all server sessions during world teardown.
+		local playerIds = {}
+		for playerId in pairs(self._T.sessions or {}) do table.insert(playerIds, playerId) end
+		if restorePosition == false then
+			-- Teardown must not access or RPC players while their map/camera components disable.
+			for _, playerId in ipairs(playerIds) do
+				local session = self._T.sessions[playerId]
+				local formalState = session ~= nil and session.pausedVoyage or nil
+				if formalState ~= nil and _GreatVoyageVoyageState.voyageByPlayer[playerId] == formalState then
+					formalState.battleTestPaused = false
+					formalState.lastAdvanceAt = _UtilLogic.ServerElapsedSeconds
+				end
+				self._T.sessions[playerId] = nil
+			end
+			return
+		end
+		for _, playerId in ipairs(playerIds) do self:CleanupSession(playerId, true) end
+	end
+end

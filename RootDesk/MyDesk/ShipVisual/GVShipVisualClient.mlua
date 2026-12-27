@@ -2,8 +2,11 @@
 script GVShipVisualClient extends Component
 
 	property Entity localHullView = nil
+	property Entity localHullFrameView = nil
+	property Entity localRearView = nil
 	property Entity localEngineView = nil
 	property Entity localForegroundView = nil
+	property Entity localCannonTurret = nil
 	property boolean localViewsActive = false
 	property boolean snapshotRequestedForMap = false
 	property string appliedShipId = ""
@@ -14,7 +17,7 @@ script GVShipVisualClient extends Component
 	property string appliedBattleId = ""
 	property number battleVisualElapsed = 0
 	property number shotElapsed = 1
-	property number shotFlightSeconds = 0.6
+	property number shotFlightSeconds = 0
 	property integer lastPlayerShotSequence = 0
 	property integer lastEnemyShotSequence = 0
 	property number enemyHitFlashRemaining = 0
@@ -28,12 +31,8 @@ script GVShipVisualClient extends Component
 	property string cannonAnimationRuid = "971a992dfd0a446bb4f0efb69fa591d7"
 
 	property string overlayModelId = "gvshipvisualoverlay"
+	property string battleOverlayModelId = "3a1e998f-713b-41ef-903c-eebe898e3e2f"
 	property string engineAnimationRuid = "0b374aeaf9284ab0ae0b6e6ea1be57c8"
-	property string starterFrontRuid = "90ab86820946481da03cf9880f8c216b"
-	property string forestFrontRuid = "114e37b9d4ce4c44943cec46abf47a2e"
-	property string gearFrontRuid = "4bbf5312bf874748b374af1598be7e5f"
-	property string redFrontRuid = "86838173f97140d1911c35bac0cd9b4a"
-	property string merchantFrontRuid = "7ee37e4f9ded46799b17416bd1c9867c"
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
@@ -49,12 +48,17 @@ script GVShipVisualClient extends Component
 		self:UpdateBattleDamageNumbers()
 		self:UpdateBattleVisuals(delta)
 		self.refreshElapsed = self.refreshElapsed + delta
-		if self.refreshElapsed < 0.2 then return end
-		self.refreshElapsed = 0
-		self:RefreshLocalMapState()
+		if self.refreshElapsed >= 0.2 then
+			self.refreshElapsed = 0
+			self:RefreshLocalMapState()
+			self:SyncLocalAvatarSorting()
+			if self.localViewsActive then
+				self:SyncOverlayTransforms()
+				self:ApplySelectedShip()
+			end
+		end
 		if self.localViewsActive == false then return end
-		self:SyncOverlayTransforms()
-		self:ApplySelectedShip()
+		self:SyncCannonTurret(delta)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -88,32 +92,376 @@ script GVShipVisualClient extends Component
 		local hullView = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalShipHull", spawnPosition, map)
 		local engineView = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalShipEngine", spawnPosition, map)
 		local foregroundView = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalShipForeground", spawnPosition, map)
-		if hullView == nil or engineView == nil or foregroundView == nil or isvalid(hullView) == false or isvalid(engineView) == false or isvalid(foregroundView) == false then
+		local frameView = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalShipHullFrames", spawnPosition, map)
+		local rearView = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalShipRear", spawnPosition, map)
+		if hullView == nil or engineView == nil or foregroundView == nil or frameView == nil or rearView == nil or isvalid(hullView) == false or isvalid(engineView) == false or isvalid(foregroundView) == false or isvalid(frameView) == false or isvalid(rearView) == false then
 			if hullView ~= nil and isvalid(hullView) then hullView:Destroy() end
 			if engineView ~= nil and isvalid(engineView) then engineView:Destroy() end
 			if foregroundView ~= nil and isvalid(foregroundView) then foregroundView:Destroy() end
+			if frameView ~= nil and isvalid(frameView) then frameView:Destroy() end
+			if rearView ~= nil and isvalid(rearView) then rearView:Destroy() end
 			log_warning("[GVShipVisual] local overlay spawn failed; will retry")
 			return false
 		end
+		hullView:AttachChild(frameView)
+		hullView:AttachChild(rearView)
+		hullView:AttachChild(foregroundView)
+		if frameView.Parent ~= hullView or rearView.Parent ~= hullView or foregroundView.Parent ~= hullView then
+			hullView:Destroy()
+			engineView:Destroy()
+			foregroundView:Destroy()
+			frameView:Destroy()
+			rearView:Destroy()
+			log_warning("[GVShipVisual] full-hull frame child attach failed; will retry")
+			return false
+		end
 		self.localHullView = hullView
+		self.localHullFrameView = frameView
+		self.localRearView = rearView
 		self.localEngineView = engineView
 		self.localForegroundView = foregroundView
 		local hullTransform = hullView.TransformComponent
 		local hullRenderer = hullView.SpriteRendererComponent
+		local frameTransform = frameView.TransformComponent
+		local frameRenderer = frameView.SpriteRendererComponent
+		local rearRenderer = rearView.SpriteRendererComponent
 		local engineTransform = engineView.TransformComponent
 		local engineRenderer = engineView.SpriteRendererComponent
 		local foregroundTransform = foregroundView.TransformComponent
 		local foregroundRenderer = foregroundView.SpriteRendererComponent
-		if hullTransform == nil or hullRenderer == nil or engineTransform == nil or engineRenderer == nil or foregroundTransform == nil or foregroundRenderer == nil then
+		if hullTransform == nil or hullRenderer == nil or frameTransform == nil or frameRenderer == nil or rearRenderer == nil or engineTransform == nil or engineRenderer == nil or foregroundTransform == nil or foregroundRenderer == nil then
 			self:ReleaseLocalViews()
 			log_warning("[GVShipVisual] local overlay components not ready; will retry")
 			return false
 		end
+		hullView:AddComponent("GVShipHullAnimation")
+		self._T.hullAnimation = hullView:GetComponent("script.GVShipHullAnimation")
+		if self._T.hullAnimation == nil then
+			self:ReleaseLocalViews()
+			log_warning("[GVShipVisual] full-hull animation component missing; will retry")
+			return false
+		end
 		hullRenderer.Enable = false
+		frameRenderer.Enable = false
+		rearRenderer.Enable = false
 		engineRenderer.Enable = false
 		foregroundRenderer.Enable = false
 		self.appliedShipId = ""
 		return true
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncLocalAvatarSorting()
+		-- Only the local player on the airship deck is layered with this ship.
+		local player = _UserService.LocalPlayer
+		local aboard = isvalid(player) and player.CurrentMap == self.Entity.CurrentMap and self:IsBattleDeckMap() and self.localViewsActive
+		if not aboard then self:RestoreLocalAvatarSorting() return end
+		local avatarRenderer = player.AvatarRendererComponent
+		if not isvalid(avatarRenderer) then return end
+		if self._T.avatarSortingSaved ~= true or self._T.avatarSortingRenderer ~= avatarRenderer then
+			self:RestoreLocalAvatarSorting()
+			self._T.avatarSortingRenderer = avatarRenderer
+			self._T.avatarSortingLayer = avatarRenderer.SortingLayer
+			self._T.avatarSortingOrder = avatarRenderer.OrderInLayer
+			self._T.avatarIgnoreMapLayerCheck = avatarRenderer.IgnoreMapLayerCheck
+			self._T.avatarSortingSaved = true
+		end
+		-- IgnoreMapLayerCheck preserves the host's exact MapLayer when assigning it.
+		avatarRenderer.IgnoreMapLayerCheck = true
+		avatarRenderer.SortingLayer = self:GetMapSortingLayer()
+		avatarRenderer.OrderInLayer = 4
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RestoreLocalAvatarSorting()
+		local renderer = self._T.avatarSortingRenderer
+		if self._T.avatarSortingSaved == true and isvalid(renderer) then
+			renderer.SortingLayer = self._T.avatarSortingLayer
+			renderer.OrderInLayer = self._T.avatarSortingOrder
+			renderer.IgnoreMapLayerCheck = self._T.avatarIgnoreMapLayerCheck
+		end
+		self._T.avatarSortingRenderer = nil
+		self._T.avatarSortingLayer = nil
+		self._T.avatarSortingOrder = nil
+		self._T.avatarIgnoreMapLayerCheck = nil
+		self._T.avatarSortingSaved = false
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ReleaseShipDetails()
+		-- Destroy only details owned by this local visual host; child callbacks reject invalid entities.
+		for _, view in ipairs(self._T.detailViews or {}) do
+			if isvalid(view) then view:Destroy() end
+		end
+		self._T.detailViews = {}
+		self._T.detailViewsInitialized = false
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ReleaseShipLayerViews()
+		for _, view in pairs(self._T.layerViews or {}) do if isvalid(view) then view:Destroy() end end
+		self._T.layerViews = {}
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean CreateShipLayerViews(table items)
+		-- Named layers are map children attached to the canonical hull so their transforms share its pivot.
+		local map = self.Entity.CurrentMap
+		if not isvalid(map) or not isvalid(self.localHullView) or items == nil then return false end
+		self._T.layerViews = {}
+		for _, item in ipairs(items) do
+			local role = item.role
+			if type(role) ~= "string" or role == "" then self:ReleaseShipLayerViews() return false end
+			local view = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalShipLayer_" .. role, self.localHullView.TransformComponent.WorldPosition, map)
+			if not isvalid(view) or view.SpriteRendererComponent == nil then if isvalid(view) then view:Destroy() end self:ReleaseShipDetails() return false end
+			self.localHullView:AttachChild(view)
+			if view.Parent ~= self.localHullView then self:ReleaseShipDetails() return false end
+			view.SpriteRendererComponent.Enable = false
+			view.SpriteRendererComponent.SpriteRUID = item.ruid or (item.frames ~= nil and item.frames[1] or "")
+			self._T.layerViews[role] = view
+		end
+		return true
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsFullHullAnimationReady(table definition)
+		-- Only switch away from all legacy visuals after valid four-frame animation data is ready.
+		if self:GetHullFramesSignature(definition) == "" and self:GetLayersSignature(definition) == "" then return false end
+		local animation = self._T.hullAnimation
+		return animation ~= nil and animation.ready == true
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncLegacyShipDetails(table definition)
+		local animation = self._T.hullAnimation
+		local hasLayerSpec = definition ~= nil and definition.layers ~= nil
+		local engineRenderer = isvalid(self.localEngineView) and self.localEngineView.SpriteRendererComponent or nil
+		if hasLayerSpec then
+			-- FleetV1 layers and the canonical thumbnail fallback both include the
+			-- engine plume; never stack legacy engine/detail sprites over either.
+			if engineRenderer ~= nil then engineRenderer.Enable = false end
+			self:ReleaseShipDetails()
+			return
+		end
+		local fullHullReady = self:IsFullHullAnimationReady(definition)
+		local layered = false
+		if fullHullReady then
+			if engineRenderer ~= nil then engineRenderer.Enable = false end
+			self:ReleaseShipDetails()
+			return
+		end
+		local animations = definition ~= nil and definition.animations or nil
+		local hasLegacyExhaust = false
+		local layeredExhaust = false
+		local exhaustAnimation = animations ~= nil and animations[1] or nil
+		if layered and definition.layers.rear ~= nil and definition.layers.rear.frames ~= nil then
+			local rearFrames = definition.layers.rear.frames
+			for i = 2, #rearFrames do if rearFrames[i] ~= rearFrames[1] then layeredExhaust = true end end
+		end
+		if exhaustAnimation ~= nil and exhaustAnimation.frames ~= nil and #exhaustAnimation.frames == 4 then
+			if not layered or not layeredExhaust then hasLegacyExhaust = true end
+			for i = 1, 4 do if type(exhaustAnimation.frames[i]) ~= "string" or exhaustAnimation.frames[i] == "" then hasLegacyExhaust = false end end
+		end
+		if layered and layeredExhaust then hasLegacyExhaust = true end
+		if engineRenderer ~= nil then engineRenderer.Enable = not hasLegacyExhaust end
+		if self._T.detailViewsInitialized ~= true then
+			self._T.detailViewsInitialized = true
+			local detailAnimations = animations
+			if layered and layeredExhaust and animations ~= nil then
+				detailAnimations = {}
+				for index=2,#animations do table.insert(detailAnimations, animations[index]) end
+			end
+			local rearScale = layered and animation._T.layers.rear.frameScales[1] or nil
+			self:SpawnShipDetails(self.localHullView, detailAnimations, self._T.shipVisualGeneration or 0, layered and definition.layers.canvasPixels or nil, rearScale ~= nil and rearScale.x or 1, rearScale ~= nil and rearScale.y or 1)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SpawnShipDetails(Entity hull, table animations, integer generation, Vector2 canvasPixels, number canvasScaleX, number canvasScaleY)
+		-- Preserve the catalog exhaust and rotating gear as fallback until full-hull animation is ready.
+		if not isvalid(hull) or animations == nil then return end
+		local map = self.Entity.CurrentMap
+		if not isvalid(map) then return end
+		if self._T.detailViews == nil then self._T.detailViews = {} end
+		for index, definition in ipairs(animations) do
+			local position = hull.TransformComponent ~= nil and hull.TransformComponent.WorldPosition or self.Entity.TransformComponent.WorldPosition
+			local view = _SpawnService:SpawnByModelId(self.overlayModelId, "GVShipDetail" .. tostring(index), position, map)
+			if isvalid(view) then
+				view:AddComponent("GVShipDetailAnimation")
+				local animator = view:GetComponent("script.GVShipDetailAnimation")
+				if animator ~= nil then
+					table.insert(self._T.detailViews, view)
+					local configured = definition
+					if canvasPixels ~= nil then configured = {frames=definition.frames, socket=definition.socket, widthPixels=definition.widthPixels, frameSeconds=definition.frameSeconds, order=definition.order, mirrorWithHull=definition.mirrorWithHull, rotationSpeed=definition.rotationSpeed, canvasPixels=canvasPixels, canvasScaleX=canvasScaleX, canvasScaleY=canvasScaleY} end
+					animator:Configure(hull, configured)
+				else view:Destroy() end
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void EnsureCannonTurret()
+		-- Each client owns one local turret visual; the map remains its non-nil parent.
+		local map = self.Entity.CurrentMap
+		if not isvalid(map) or self.appliedShipId == "" then return end
+		if isvalid(self.localCannonTurret) then return end
+		if self._T.cannonSpawnRetry > 0 then return end
+		local sourceTransform = self.localHullView and self.localHullView.TransformComponent or nil
+		local position = sourceTransform and sourceTransform.WorldPosition or self.Entity.TransformComponent.WorldPosition
+		local turret = _SpawnService:SpawnByModelId("gvcannons", "GVLocalShipCannon", position, map)
+		if not isvalid(turret) then
+			self._T.cannonSpawnRetry = 1
+			log_warning("[GVShipVisual] cannon turret spawn failed; will retry")
+			return
+		end
+		self.localCannonTurret = turret
+		turret:AddComponent("GVCannonTurret")
+		---@type GVCannonTurret
+		local controller = turret:GetComponent("script.GVCannonTurret")
+		if controller ~= nil then
+			controller.mountSize = "S"
+			controller.barrelSize = "S"
+		end
+		local base = turret:GetChildByName("Base")
+		local rear = turret:GetChildByName("RearBase")
+		local barrel = turret:GetChildByName("Barrel", true)
+		if isvalid(rear) and rear.SpriteRendererComponent ~= nil then rear.SpriteRendererComponent.Enable = false end
+		if isvalid(base) and base.SpriteRendererComponent ~= nil then base.SpriteRendererComponent.Enable = false end
+		if isvalid(barrel) and barrel.SpriteRendererComponent ~= nil then barrel.SpriteRendererComponent.Enable = false end
+		self._T.cannonSpawnRetry = 0
+		log("[VRF] ship cannon spawned size=S layers=rear1-barrel2-front3")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncCannonTurret(number delta)
+		if self.appliedShipId == "" or not isvalid(self.localHullView) then return end
+		self._T.cannonSpawnRetry = math.max(0, (self._T.cannonSpawnRetry or 0) - math.max(0, delta))
+		self:EnsureCannonTurret()
+		local turret = self.localCannonTurret
+		if not isvalid(turret) then return end
+		local hullTransform = self.localHullView.TransformComponent
+		local cannonTransform = turret.TransformComponent
+		local map = self.Entity.CurrentMap
+		if hullTransform == nil or cannonTransform == nil or not isvalid(map) then return end
+		local definition = self._T.cannonDefinition
+		local animation = self._T.hullAnimation
+		local controller = turret:GetComponent("script.GVCannonTurret")
+		local namedLayers = definition ~= nil and definition.layers ~= nil and definition.layers.items ~= nil
+		local deckContact = definition ~= nil and definition.deckContactPx ~= nil
+		local layered = animation ~= nil and animation._T ~= nil and animation._T.layerMode == true and animation.ready == true
+		local socketReady = false
+		if controller ~= nil then
+			local mountFacing = self:GetMapFlipX() and 1 or -1
+			if controller.mountFacing ~= mountFacing then controller:SetMountFacing(mountFacing) end
+		end
+		if deckContact then
+			local footLocal = controller ~= nil and controller.baseFootLocal or Vector3(0, -3.73, 0)
+			local localRoot = _GVCannonShipCatalog:GetTurretRootLocalPosition(definition, footLocal, self:GetMapFlipX())
+			if localRoot ~= nil then
+				local worldRoot = hullTransform:ToWorldPoint(localRoot)
+				local mapTransform = map.TransformComponent
+				cannonTransform.Position = mapTransform ~= nil and mapTransform:ToLocalPoint(worldRoot) or worldRoot
+				socketReady = true
+			end
+		else
+			local sprite = self._T.shipHullSprite
+			if layered and animation._T.layers ~= nil and animation._T.layers.rear ~= nil then sprite = animation._T.layers.rear.sprites[animation.frameIndex] end
+			if not layered and animation ~= nil and animation._T ~= nil and animation._T.fallbackSprite ~= nil then sprite = animation._T.fallbackSprite end
+			local socket = definition ~= nil and definition.socket or nil
+			local ppu = sprite ~= nil and sprite.PixelPerUnit or 0
+			local layerSocketReady = definition == nil or definition.layers == nil or layered or (animation ~= nil and animation._T ~= nil and animation._T.layerFailed == true and animation._T.fallbackSprite ~= nil)
+			socketReady = socket ~= nil and sprite ~= nil and sprite.IsLoadComplete and ppu > 0 and layerSocketReady
+			if socketReady then
+				local pixelX, pivotX, pivotY = socket.x, sprite.PivotPixel.x, sprite.PivotPixel.y
+				if layered then local canvas=animation._T.canvasPixels pivotX=canvas.x*0.5 pivotY=canvas.y*0.5 end
+				if self:GetMapFlipX() then pixelX=2*pivotX-pixelX end
+				local localSocket
+				if layered then localSocket=Vector3((pixelX-pivotX)/100,(socket.y-pivotY)/100,0) else localSocket=Vector3((pixelX-pivotX)/ppu,(socket.y-pivotY)/ppu,0) end
+				local worldSocket=hullTransform:ToWorldPoint(localSocket)
+				local mapTransform=map.TransformComponent
+				cannonTransform.Position=mapTransform ~= nil and mapTransform:ToLocalPoint(worldSocket) or worldSocket
+			end
+		end
+		local hullScale = hullTransform.Scale
+		local turretScale = definition ~= nil and definition.turretScale or 0.30
+		cannonTransform.Scale = Vector3(hullScale.x*turretScale, hullScale.y*turretScale, hullScale.z)
+		cannonTransform.Rotation = hullTransform.WorldRotation
+		local layer = self:GetMapSortingLayer()
+		local base = turret:GetChildByName("Base")
+		local rear = turret:GetChildByName("RearBase")
+		local barrel = turret:GetChildByName("Barrel", true)
+		local ready = socketReady and controller ~= nil and controller.ready
+		local rearOrder, barrelOrder, baseOrder = 1, 2, 3
+		if namedLayers then rearOrder, barrelOrder, baseOrder = -1, 0, 1 end
+		if isvalid(rear) and rear.SpriteRendererComponent ~= nil then rear.SpriteRendererComponent.SortingLayer=layer rear.SpriteRendererComponent.OrderInLayer=rearOrder rear.SpriteRendererComponent.Enable=ready end
+		if isvalid(base) and base.SpriteRendererComponent ~= nil then base.SpriteRendererComponent.SortingLayer=layer base.SpriteRendererComponent.OrderInLayer=baseOrder base.SpriteRendererComponent.Enable=ready end
+		if isvalid(barrel) and barrel.SpriteRendererComponent ~= nil then barrel.SpriteRendererComponent.SortingLayer=layer barrel.SpriteRendererComponent.OrderInLayer=barrelOrder barrel.SpriteRendererComponent.Enable=ready end
+		if controller ~= nil and controller.ready then controller:AimAt(self:GetCannonAimTarget(), delta, false) end
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsBattleTestMap()
+		-- 測試場只讀獨立沙盒投影，不取正式航程快照。
+		local map = self.Entity.CurrentMap
+		return isvalid(map) and map.Name == "map_battle_test"
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsBattleDeckMap()
+		-- 正式甲板與測試甲板共用船、人物及空戰視覺。
+		local map = self.Entity.CurrentMap
+		return isvalid(map) and (map.Name == "map_airship_deck" or map.Name == "map_battle_test")
+	end
+
+	@ExecSpace("ClientOnly")
+	method table GetBattleSnapshot()
+		-- 依宿主地圖選擇來源；不覆寫正式 HUD 的戰鬥資料。
+		if self:IsBattleTestMap() then return _GVBattleTestService.clientAirBattle end
+		local controller = _GreatVoyageAdventureController
+		return controller and controller.clientAirBattle or nil
+	end
+
+	@ExecSpace("ClientOnly")
+	method table GetBattleWave()
+		-- 砲口、怪物 UID、命中姿勢與飛彈全使用同一份來源。
+		if self:IsBattleTestMap() then return _GVBattleTestService.clientWave end
+		local controller = _GreatVoyageAdventureController
+		return controller and controller._T.airWave or nil
+	end
+
+	@ExecSpace("ClientOnly")
+	method Vector3 GetCannonAimTarget()
+		-- 等測試鏡頭鎖定前，砲台維持船艏 idle，避免瞄準時提早快取錯誤邊界。
+		local transform = self.localCannonTurret and self.localCannonTurret.TransformComponent or nil
+		local idleTarget = nil
+		if transform ~= nil then
+			local direction = self:GetMapFlipX() and 1 or -1
+			idleTarget = transform:ToWorldPoint(Vector3(direction * 10, 0, 0))
+		else
+			idleTarget = self:GetBattleMuzzlePosition() + Vector3(self:GetMapFlipX() and 10 or -10, 0, 0)
+		end
+		local battle = self:GetBattleSnapshot()
+		if self:IsBattleTestMap() and (self._T.roamBounds == nil or battle == nil or self.appliedBattleId ~= battle.id) then return idleTarget end
+		local wave = self:GetBattleWave()
+		if battle ~= nil and (battle.phase == "active" or battle.phase == "won") and wave ~= nil and wave.id == battle.id then
+			for _, enemy in ipairs(wave.enemies or {}) do
+				if enemy.hp ~= nil and enemy.hp > 0 then
+					return self:GetBattleTargetCenter(enemy.uid, enemy.animationRuid or "", self.battleVisualElapsed)
+				end
+			end
+		end
+		return idleTarget
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ReleaseCannonTurret()
+		-- Invalidate pending hull-resource callbacks before destroying local visuals.
+		self._T.shipVisualGeneration = (self._T.shipVisualGeneration or 0) + 1
+		self._T.shipHullSprite = nil
+		self._T.cannonDefinition = nil
+		self._T.cannonSocketReady = false
+		if isvalid(self.localCannonTurret) then self.localCannonTurret:Destroy() end
+		self.localCannonTurret = nil
 	end
 
 	@ExecSpace("ClientOnly")
@@ -170,7 +518,8 @@ script GVShipVisualClient extends Component
 				engineRenderer.FlipX = false
 			end
 		end
-		if self.localForegroundView ~= nil and isvalid(self.localForegroundView) then
+		local layered = self._T.hullAnimation ~= nil and self._T.hullAnimation._T ~= nil and self._T.hullAnimation._T.layerMode == true
+		if not layered and self.localForegroundView ~= nil and isvalid(self.localForegroundView) then
 			local foregroundTransform = self.localForegroundView.TransformComponent
 			local foregroundRenderer = self.localForegroundView.SpriteRendererComponent
 			if foregroundTransform ~= nil then
@@ -180,7 +529,7 @@ script GVShipVisualClient extends Component
 				if shipId == "small_sampan" and isvalid(self.localHullView) then
 					foregroundPosition = self.localHullView.TransformComponent:ToWorldPoint(Vector3(0, 0.25, 0))
 				end
-				if map.Name == "map_airship_deck" then foregroundPosition = Vector3(foregroundPosition.x, foregroundPosition.y, -0.1) end
+				if self:IsBattleDeckMap() then foregroundPosition = Vector3(foregroundPosition.x, foregroundPosition.y, -0.1) end
 				if mapTransform ~= nil then foregroundPosition = mapTransform:ToLocalPoint(foregroundPosition) end
 				foregroundTransform.Position = foregroundPosition
 				local foregroundScale = scale
@@ -202,9 +551,12 @@ script GVShipVisualClient extends Component
 			local engineRenderer = self.localEngineView.SpriteRendererComponent
 			local foregroundRenderer = self.localForegroundView.SpriteRendererComponent
 			if hullRenderer ~= nil and engineRenderer ~= nil and foregroundRenderer ~= nil then
-				hullRenderer.Enable = true
-				engineRenderer.Enable = true
-				foregroundRenderer.Enable = true
+				local hullAnimation = self._T.hullAnimation
+				local layered = hullAnimation ~= nil and hullAnimation._T ~= nil and hullAnimation._T.layerMode == true
+				if hullAnimation ~= nil then hullAnimation:SetVisible(true) else hullRenderer.Enable = true end
+				-- Layer fallback/loading owns front visibility atomically; only legacy hulls force it on here.
+				if not layered then foregroundRenderer.Enable = true end
+				self:SyncLegacyShipDetails(self._T.cannonDefinition)
 			end
 		end
 		return true
@@ -212,13 +564,15 @@ script GVShipVisualClient extends Component
 
 	@ExecSpace("ClientOnly")
 	method void ApplySelectedShip()
+		-- Prefer the current cannon catalog's cannon-free hull and mount calibration.
 		if self.localHullView == nil or isvalid(self.localHullView) == false then return end
 		local state = _GreatVoyageVoyageState
 		local data = _GreatVoyageVoyageData
 		if state == nil or data == nil then return end
 		local ship = state.clientShip
+		if self:IsBattleTestMap() then ship = _GVBattleTestService.clientShip end
 		if ship == nil or ship.id == nil then
-			if self.snapshotRequestedForMap == false and state.RequestShipSnapshot ~= nil then
+			if not self:IsBattleTestMap() and self.snapshotRequestedForMap == false and state.RequestShipSnapshot ~= nil then
 				self.snapshotRequestedForMap = true
 				state:RequestShipSnapshot()
 				log("[GVShipVisual] requested ship snapshot on map entry")
@@ -231,30 +585,170 @@ script GVShipVisualClient extends Component
 			log_warning("[GVShipVisual] catalog entry missing sprite ship=" .. tostring(shipId))
 			return
 		end
-		if shipId == self.appliedShipId then return end
+		local cannonDefinition = nil
+		if _GVCannonShipCatalog ~= nil then cannonDefinition = _GVCannonShipCatalog:Get(shipId) end
+		local hullRuid = definition.spriteRuid
+		if cannonDefinition ~= nil and cannonDefinition.hullRuid ~= nil and cannonDefinition.hullRuid ~= "" then hullRuid = cannonDefinition.hullRuid end
+		local socketKey = ""
+		local turretScaleKey = ""
+		if cannonDefinition ~= nil then
+			if cannonDefinition.socket ~= nil then socketKey = tostring(cannonDefinition.socket.x) .. "," .. tostring(cannonDefinition.socket.y) end
+			if cannonDefinition.turretScale ~= nil then turretScaleKey = tostring(cannonDefinition.turretScale) end
+		end
+		local frameKey = self:GetHullFramesSignature(cannonDefinition)
+		local layerKey = self:GetLayersSignature(cannonDefinition)
+		local signature = shipId .. "|" .. hullRuid .. "|" .. socketKey .. "|" .. turretScaleKey .. "|" .. frameKey .. "|" .. layerKey
+		if signature == self._T.shipVisualSignature then return end
+		self:ReleaseShipDetails()
+		self:ReleaseShipLayerViews()
+		if cannonDefinition ~= nil and cannonDefinition.layers ~= nil and cannonDefinition.layers.items ~= nil then
+			if not self:CreateShipLayerViews(cannonDefinition.layers.items) then log_warning("[GVShipVisual] named ship layer creation failed ship=" .. tostring(shipId)) return end
+		end
 		local hullRenderer = self.localHullView.SpriteRendererComponent
 		if hullRenderer == nil then return end
-		hullRenderer.SpriteRUID = definition.spriteRuid
+		self._T.shipVisualGeneration = (self._T.shipVisualGeneration or 0) + 1
+		local generation = self._T.shipVisualGeneration
+		self._T.shipVisualSignature = signature
+		self._T.cannonDefinition = cannonDefinition
+		self._T.shipHullSprite = nil
+		self._T.cannonSocketReady = false
+		if isvalid(self.localHullFrameView) and self.localHullFrameView.SpriteRendererComponent ~= nil then
+			self.localHullFrameView.SpriteRendererComponent.Enable = false
+		end
+		hullRenderer.Enable = true
+		hullRenderer.SpriteRUID = hullRuid
 		if self.localEngineView ~= nil and isvalid(self.localEngineView) and self.localEngineView.SpriteRendererComponent ~= nil then
 			self.localEngineView.SpriteRendererComponent.SpriteRUID = self.engineAnimationRuid
 		end
 		if self.localForegroundView ~= nil and isvalid(self.localForegroundView) and self.localForegroundView.SpriteRendererComponent ~= nil then
 			local foregroundRenderer = self.localForegroundView.SpriteRendererComponent
-			foregroundRenderer.SpriteRUID = self:GetForegroundRuid(shipId)
+			local foregroundRuid = cannonDefinition ~= nil and cannonDefinition.foregroundRuid or nil
+			if foregroundRuid == nil or foregroundRuid == "" then foregroundRuid = self:GetForegroundRuid(shipId) end
+			foregroundRenderer.SpriteRUID = foregroundRuid
 			foregroundRenderer.Enable = false
 		end
+		self:ConfigureHullAnimation(cannonDefinition)
 		self.appliedShipId = shipId
+		local metadataRuid = hullRuid
+		if cannonDefinition ~= nil and cannonDefinition.layers ~= nil then
+			if cannonDefinition.layers.items ~= nil then local first = cannonDefinition.layers.items[1] metadataRuid = first ~= nil and (first.ruid or (first.frames ~= nil and first.frames[1])) or hullRuid
+			else metadataRuid = cannonDefinition.layers.rear.frames[1] end
+		end
+		if cannonDefinition ~= nil and metadataRuid ~= "" and (cannonDefinition.socket ~= nil or cannonDefinition.animations ~= nil) then
+			_ResourceService:PreloadAsync({metadataRuid}, function(results)
+				if not isvalid(self.Entity) or generation ~= self._T.shipVisualGeneration or self.appliedShipId ~= shipId or not isvalid(self.localHullView) then return end
+				local sprite = _ResourceService:LoadSpriteAndWait(metadataRuid)
+				if not isvalid(self) or not isvalid(self.Entity) or generation ~= self._T.shipVisualGeneration or self.appliedShipId ~= shipId or not isvalid(self.localHullView) then return end
+				local hullRenderer = self.localHullView.SpriteRendererComponent
+				if hullRenderer == nil or (cannonDefinition.layers == nil and hullRenderer.SpriteRUID ~= hullRuid) then return end
+				if sprite == nil or not sprite.IsLoadComplete or sprite.PixelPerUnit <= 0 then
+					log_warning("[GVShipVisual] ship hull sprite metadata unavailable ship=" .. shipId .. " hull=" .. hullRuid)
+					return
+				end
+				self._T.shipHullSprite = sprite
+				if cannonDefinition.socket ~= nil then
+					self._T.cannonSocketReady = true
+					self:SyncCannonTurret(0)
+				end
+
+				log("[VRF] ship hull ready ship=" .. shipId .. " sprite=" .. tostring(sprite.Width) .. "x" .. tostring(sprite.Height) .. " pivot=" .. tostring(sprite.PivotPixel) .. " ppu=" .. tostring(sprite.PixelPerUnit))
+			end)
+		end
 		self:SyncOverlayTransforms()
 		log("[GVShipVisual] local ship applied id=" .. shipId .. " engineFrames=11 visualConfirmed=false")
 	end
 
 	@ExecSpace("ClientOnly")
+	method string GetHullFramesSignature(table definition)
+		-- Include the four frame resources and layout in the ship cache key.
+		if definition == nil or definition.hullFrames == nil or #definition.hullFrames ~= 4 then return "" end
+		local frames = definition.hullFrames
+		for i = 1, 4 do if type(frames[i]) ~= "string" or frames[i] == "" then return "" end end
+		local offset = definition.hullFrameOffset or Vector2(0, 0)
+		return table.concat(frames, ",") .. "|" .. tostring(definition.hullFrameScale or 1) .. "|" .. tostring(offset.x) .. "," .. tostring(offset.y) .. "|" .. tostring(definition.hullFrameSeconds or 0.15)
+	end
+
+	@ExecSpace("ClientOnly")
+	method string GetLayersSignature(table definition)
+		local layers = definition ~= nil and definition.layers or nil
+		if layers == nil or layers.canvasPixels == nil then return "" end
+		local sourceCanvas = layers.sourceCanvasPixels or layers.canvasPixels
+		local values = {tostring(layers.canvasPixels.x) .. "x" .. tostring(layers.canvasPixels.y), tostring(sourceCanvas.x) .. "x" .. tostring(sourceCanvas.y), tostring(layers.frameSeconds or 0.15)}
+		if layers.items ~= nil then
+			for _, layer in ipairs(layers.items) do
+				if layer.role == nil or (layer.ruid == nil and layer.frames == nil) then return "" end
+				table.insert(values, tostring(layer.role))
+				if layer.ruid ~= nil then table.insert(values, layer.ruid)
+				elseif #layer.frames == 4 then for i = 1, 4 do if type(layer.frames[i]) ~= "string" or layer.frames[i] == "" then return "" end table.insert(values, layer.frames[i]) end
+				else return "" end
+				for i = 1, 4 do
+					local registration = layer.frameRegistrations ~= nil and layer.frameRegistrations[i] or nil
+					if registration ~= nil then local rs, ro = registration.registrationScale, registration.registrationOffset
+					if rs ~= nil and ro ~= nil then table.insert(values, tostring(rs.x) .. "," .. tostring(rs.y) .. "," .. tostring(ro.x) .. "," .. tostring(ro.y)) end end
+				end
+				local offset = layer.offset or Vector2(0, 0)
+				local rs, ro = layer.registrationScale or Vector2(1,1), layer.registrationOffset or Vector2(0,0)
+				table.insert(values, tostring(rs.x) .. "," .. tostring(rs.y) .. "," .. tostring(ro.x) .. "," .. tostring(ro.y))
+				table.insert(values, tostring(offset.x) .. "," .. tostring(offset.y) .. "," .. tostring(layer.order or 0) .. "," .. tostring(layer.scale or 1))
+			end
+		else
+			if layers.rear == nil or layers.mast == nil or layers.front == nil then return "" end
+			for _, key in ipairs({"rear", "mast", "front"}) do
+				local layer = layers[key]
+				if layer.frames == nil or #layer.frames ~= 4 then return "" end
+				for i = 1, 4 do if type(layer.frames[i]) ~= "string" or layer.frames[i] == "" then return "" end table.insert(values, layer.frames[i]) end
+				local offset = layer.offset or Vector2(0, 0)
+				table.insert(values, tostring(offset.x) .. "," .. tostring(offset.y) .. "," .. tostring(layer.order or 0) .. "," .. tostring(layer.scale or 1))
+			end
+		end
+		return table.concat(values, "|")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ConfigureHullAnimation(table definition)
+		-- Reset the component generation on every ship change, including ships without frame resources.
+		local animation = self._T.hullAnimation
+		if animation == nil or not isvalid(self.localHullView) or not isvalid(self.localHullFrameView) then return end
+		local frameRenderer = self.localHullFrameView.SpriteRendererComponent
+		if frameRenderer ~= nil then frameRenderer.Enable = false end
+		if definition ~= nil and definition.layers ~= nil then
+			if self.localRearView ~= nil and isvalid(self.localRearView) and self.localRearView.SpriteRendererComponent ~= nil then
+				self.localRearView.SpriteRendererComponent.Enable = false
+			end
+			animation:Configure(self.localHullView, self.localHullFrameView, {
+				layers=definition.layers,
+				layerEntities=self._T.layerViews or {},
+				rearEntity=self.localRearView,
+				frontEntity=self.localForegroundView,
+				frameSeconds=definition.layers.frameSeconds or 0.15
+			})
+			animation:SetVisible(true)
+			log("[VRF] ship layers configure ship=" .. tostring(self.appliedShipId) .. " namedLayers=" .. tostring(definition.layers.items ~= nil and #definition.layers.items or 3))
+			return
+		end
+		local frames = {}
+		if definition ~= nil and definition.hullFrames ~= nil and #definition.hullFrames == 4 then
+			local valid = true
+			for i = 1, 4 do
+				if type(definition.hullFrames[i]) ~= "string" or definition.hullFrames[i] == "" then valid = false end
+			end
+			if valid then frames = definition.hullFrames end
+		end
+		local frameOffset = definition ~= nil and definition.hullFrameOffset or nil
+		if frameOffset == nil then frameOffset = Vector2(0, 0) end
+		animation:Configure(self.localHullView, self.localHullFrameView, {frames=frames, frameScale=definition ~= nil and definition.hullFrameScale or 1, frameOffset=frameOffset, frameSeconds=definition ~= nil and definition.hullFrameSeconds or 0.15})
+		animation:SetVisible(true)
+		log("[VRF] full-hull configure ship=" .. tostring(self.appliedShipId) .. " frames=" .. tostring(#frames))
+	end
+
+	@ExecSpace("ClientOnly")
 	method string GetForegroundRuid(string shipId)
-		if shipId == "forest" then return self.forestFrontRuid end
-		if shipId == "gear" then return self.gearFrontRuid end
-		if shipId == "red" then return self.redFrontRuid end
-		if shipId == "merchant" then return self.merchantFrontRuid end
-		return self.starterFrontRuid
+		-- The catalog owns the active front RUID; avoid stale per-ship literals in this renderer.
+		local catalog = _GVCannonShipCatalog
+		if catalog == nil then return "" end
+		local definition = catalog:Get(shipId)
+		if definition == nil or definition.foregroundRuid == nil then return "" end
+		return definition.foregroundRuid
 	end
 
 	@ExecSpace("ClientOnly")
@@ -269,7 +763,12 @@ script GVShipVisualClient extends Component
 
 	@ExecSpace("ClientOnly")
 	method Vector2 GetHullVisualOffset(string shipId)
-		-- 對齊甲板站立高度；前景資產誤差由前舷自身校正，不移動整艘船補償。
+		-- Layered hulls use the approved cannon/hull canonical anchor; keep legacy offsets only for unmigrated specs.
+		local catalog = _GVCannonShipCatalog
+		if catalog ~= nil then
+			local definition = catalog:Get(shipId)
+			if definition ~= nil and definition.layers ~= nil then return Vector2(0, definition.visualDeckLift or 0) end
+		end
 		if shipId == "forest" or shipId == "gear" then return Vector2(0, 0.106) end
 		if shipId == "red" then return Vector2(0, 0.266) end
 		if shipId == "merchant" then return Vector2(0, -0.134) end
@@ -293,23 +792,32 @@ script GVShipVisualClient extends Component
 
 	@ExecSpace("ClientOnly")
 	method integer GetMapFrontOrder()
-		local map = self.Entity.CurrentMap
-		if map ~= nil and map.Name == "map_ludus_port" then return 3 end
+		-- 前舷固定高於常見 Avatar order 3/4；砲台與船身仍分別維持 1/0。
 		return 10
 	end
 
 	@ExecSpace("ClientOnly")
 	method void ReleaseLocalViews()
+		self:RestoreLocalAvatarSorting()
+		self:ReleaseShipDetails()
+		self:ReleaseShipLayerViews()
 		self:ReleaseBattleVisuals()
+		self:ReleaseCannonTurret()
 		for _,entry in ipairs(self._T.damageNumbers or {}) do if isvalid(entry.entity) then entry.entity:Destroy() end end
 		self._T.damageNumbers = {}
+		if isvalid(self.localHullFrameView) then self.localHullFrameView:Destroy() end
+		if self.localRearView ~= nil and isvalid(self.localRearView) then self.localRearView:Destroy() end
+		if self.localForegroundView ~= nil and isvalid(self.localForegroundView) then self.localForegroundView:Destroy() end
 		if self.localHullView ~= nil and isvalid(self.localHullView) then self.localHullView:Destroy() end
 		if self.localEngineView ~= nil and isvalid(self.localEngineView) then self.localEngineView:Destroy() end
-		if self.localForegroundView ~= nil and isvalid(self.localForegroundView) then self.localForegroundView:Destroy() end
 		self.localHullView = nil
+		self.localHullFrameView = nil
+		self.localRearView = nil
+		self._T.hullAnimation = nil
 		self.localEngineView = nil
 		self.localForegroundView = nil
 		self.appliedShipId = ""
+		self._T.shipVisualSignature = nil
 		self.snapshotRequestedForMap = false
 		self.localViewsActive = false
 		log("[GVShipVisual] local views released")
@@ -331,7 +839,19 @@ script GVShipVisualClient extends Component
 
 	@ExecSpace("ClientOnly")
 	method Vector3 GetBattleMuzzlePosition()
-		-- 依各船 PNG 的砲口座標換算世界位置；跟隨船身縮放、旋轉及翻面。
+		-- Keep the existing projectile entry point while preferring the moving turret muzzle.
+		return self:GetCannonMuzzleWorldPosition()
+	end
+
+	@ExecSpace("ClientOnly")
+	method Vector3 GetCannonMuzzleWorldPosition()
+		-- Use the real turret muzzle after its calibrated artwork finishes loading.
+		if isvalid(self.localCannonTurret) then
+			---@type GVCannonTurret
+			local controller = self.localCannonTurret:GetComponent("script.GVCannonTurret")
+			if controller ~= nil and controller.ready then return controller:GetMuzzlePosition() end
+		end
+		-- Legacy fallback keeps shots visible during initial resource loading.
 		local point = Vector3(-6.19, 0.43, 0)
 		if self.appliedShipId == "forest" then point = Vector3(-6.19, 1.13, 0)
 		elseif self.appliedShipId == "gear" then point = Vector3(-5.94, 0.75, 0)
@@ -449,6 +969,7 @@ script GVShipVisualClient extends Component
 		if self._T.enemyCenterCache == nil then self._T.enemyCenterCache = {} end
 		if self._T.enemyCenterReady == nil then self._T.enemyCenterReady = {} end
 		if self._T.enemyMissRadius == nil then self._T.enemyMissRadius = {} end
+		if self._T.enemyRouteRadius == nil then self._T.enemyRouteRadius = {} end
 		if self._T.enemyTopOffsetCache == nil then self._T.enemyTopOffsetCache = {} end
 		if self._T.enemyCenterLoads == nil then self._T.enemyCenterLoads = {} end
 		if self._T.enemyCenterReady[animationRuid] then return end
@@ -481,6 +1002,7 @@ script GVShipVisualClient extends Component
 				self._T.enemyCenterCache[animationRuid] = Vector2(x/count,y/count)
 				local ox,oy = x/count,y/count
 				self._T.enemyMissRadius[animationRuid] = (radius+math.sqrt(ox*ox+oy*oy))*1.5+0.25
+				self._T.enemyRouteRadius[animationRuid] = radius*1.5+0.05
 				self._T.enemyTopOffsetCache[animationRuid] = topOffset*1.5
 				self._T.enemyCenterReady[animationRuid] = true
 				log("[VRF] enemy center ready ruid=" .. animationRuid .. " offset=" .. tostring(self._T.enemyCenterCache[animationRuid]))
@@ -544,18 +1066,25 @@ script GVShipVisualClient extends Component
 		-- UID 獨立飛行；發射前算攔截點，出膛後固定直線與角度，完全不追蹤。
 		local player = _UserService.LocalPlayer
 		local map = self.Entity.CurrentMap
-		local controller = _GreatVoyageAdventureController
-		local battle = controller and controller.clientAirBattle or nil
-		if battle ~= nil and battle.phase == "won" and self._T.completedBattleId == battle.id then return end
-		local renderBattle = battle ~= nil and (battle.phase == "active" or battle.phase == "won")
-		if not isvalid(player) or not isvalid(map) or player.CurrentMap ~= map or map.Name ~= "map_airship_deck" or not renderBattle then
+		local battle = self:GetBattleSnapshot()
+		if battle ~= nil and (battle.phase == "won" or battle.phase == "sunk") and self._T.completedBattleId == battle.id then return end
+		local renderBattle = battle ~= nil and (battle.phase == "active" or battle.phase == "won" or battle.phase == "sunk")
+		if not isvalid(player) or not isvalid(map) or player.CurrentMap ~= map or not self:IsBattleDeckMap() or not renderBattle then
 			if self.appliedBattleId ~= "" then self:ReleaseBattleVisuals() end
 			return
 		end
+		-- 重開測試時先回收上一場視覺，再等待新鏡頭樣本，避免舊怪物停在畫面上。
+		if self:IsBattleTestMap() and self.appliedBattleId ~= "" and self.appliedBattleId ~= battle.id then self:ReleaseBattleVisuals() end
+		local testViewportBounds = nil
+		if self:IsBattleTestMap() and (self.appliedBattleId ~= battle.id or self._T.roamBounds == nil) then
+			testViewportBounds = self:EnsureBattleTestViewport(delta, battle.id)
+			if testViewportBounds == nil then return end
+		end
 		if self.appliedBattleId ~= battle.id then
 			self:ReleaseBattleVisuals()
-			local shot = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalCannonShot", self:GetBattleMuzzlePosition(), map)
-			local enemyShot = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalEnemyShot", self:GetBattleEnemyPosition(), map)
+			if testViewportBounds ~= nil then self._T.roamBounds = testViewportBounds end
+			local shot = _SpawnService:SpawnByModelId(self.battleOverlayModelId, "GVLocalCannonShot", self:GetBattleMuzzlePosition(), map)
+			local enemyShot = _SpawnService:SpawnByModelId(self.battleOverlayModelId, "GVLocalEnemyShot", self:GetBattleEnemyPosition(), map)
 			self.localBattleShot = shot
 			self.localEnemyShot = enemyShot
 			if not isvalid(shot) or not isvalid(enemyShot) or shot.SpriteRendererComponent == nil or enemyShot.SpriteRendererComponent == nil or shot.TransformComponent == nil or enemyShot.TransformComponent == nil then
@@ -574,83 +1103,139 @@ script GVShipVisualClient extends Component
 			enemyShot.SpriteRendererComponent.Color = Color(0.4, 0.8, 1, 1)
 			enemyShot.SpriteRendererComponent.Enable = false
 			enemyShot.TransformComponent.Scale = Vector3(2, 2, 1)
+			self._T.playerShotVisuals = {}
+			self._T.enemyShotVisuals = {}
+			self._T.battleShotViews = {shot, enemyShot}
+			self._T.playerShotViewAvailable = shot
+			self._T.enemyShotViewAvailable = enemyShot
 			_ResourceService:PreloadAsync({self.impactAnimationRuid}, function(results) end)
 			self.appliedBattleId = battle.id
 			log("[VRF] roaming battle created id=" .. battle.id)
+		elseif testViewportBounds ~= nil then
+			self._T.roamBounds = testViewportBounds
 		end
 		if not isvalid(self.localBattleShot) or not isvalid(self.localEnemyShot) then self:ReleaseBattleVisuals() return end
 		self.battleVisualElapsed = self.battleVisualElapsed + delta
-		self.shotElapsed = self.shotElapsed + delta
-		self.enemyShotElapsed = self.enemyShotElapsed + delta
 		self.enemyHitFlashRemaining = math.max(0, self.enemyHitFlashRemaining-delta)
+		local shipBoundsReady = self:GetBattleShipWorldBounds() ~= nil
 		local shot = self:GetBattlePlayerShot(battle)
 		if shot ~= nil and shot.sequence > self.lastPlayerShotSequence then
 			self:LoadBattleEnemyCenter(shot.animationRuid)
 			-- 中心尚未預載完成時等待，不能先瞄腳底、再於飛行途中偷偷修正落點。
-			if self._T.enemyCenterReady ~= nil and self._T.enemyCenterReady[shot.animationRuid] then
-				if self.lastPlayerShotSequence > (self._T.lastImpactSequence or 0) then
-					self:CompletePlayerShotVisual(self._T.playerShotEndPosition)
-				end
-				local wave = controller._T.airWave
-				local age = math.max(0, _UtilLogic.ElapsedSeconds-(wave.receivedAt or _UtilLogic.ElapsedSeconds))
+			if shipBoundsReady and self._T.enemyCenterReady ~= nil and self._T.enemyCenterReady[shot.animationRuid] then
 				self.lastPlayerShotSequence = shot.sequence
-				self.shotElapsed = math.max(0, (shot.elapsed or 0)+age)
-				self.shotFlightSeconds = math.max(0.01, shot.flightSeconds or 0.6)
-				self._T.playerShotTargetUid = shot.targetUid
-				self._T.playerShotTargetRuid = shot.animationRuid
-				self._T.playerShotTargetPackId = shot.targetId
-				self._T.playerShotStartPosition = self:GetBattleMuzzlePosition()
-				self._T.playerShotImpactTime = self.battleVisualElapsed+math.max(0, self.shotFlightSeconds-self.shotElapsed)
-				self._T.playerShotHit = shot.hit ~= false
-				self._T.playerShotDamage = shot.damage
-				self._T.playerShotCritical = shot.critical == true
-				self._T.playerShotEndPosition = self:GetBattleTargetCenter(shot.targetUid, shot.animationRuid, self._T.playerShotImpactTime)
-				if not self._T.playerShotHit then
-					self._T.playerShotEndPosition = self:GetBattleMissEndPosition(self._T.playerShotStartPosition,self._T.playerShotEndPosition,shot.animationRuid,shot.sequence)
+				-- 每發保存獨立幾何與結果；之後快照更新不會改動已離膛彈道。
+				local startPosition = self:GetBattleMuzzlePosition()
+				local hit = shot.hit ~= false
+				local projectedFlight = math.max(0, shot.flightSeconds or 0)
+				local endPosition = self:GetBattleTargetCenter(shot.targetUid, shot.animationRuid, self.battleVisualElapsed+projectedFlight)
+				if not hit then endPosition = self:GetBattleMissEndPosition(startPosition,endPosition,shot.animationRuid,shot.sequence) end
+				for _ = 1, 12 do
+					projectedFlight = _GreatVoyageEncounterData:GetProjectileFlightSeconds(startPosition.x,startPosition.y,endPosition.x,endPosition.y)
+					endPosition = self:GetBattleTargetCenter(shot.targetUid, shot.animationRuid, self.battleVisualElapsed+projectedFlight)
+					if not hit then endPosition = self:GetBattleMissEndPosition(startPosition,endPosition,shot.animationRuid,shot.sequence) end
 				end
-				self._T.playerShotRotation = self:GetProjectileRotation(self._T.playerShotStartPosition, self._T.playerShotEndPosition, self.cannonSpriteFacingOffset)
+				local view = self._T.playerShotViewAvailable
+				self._T.playerShotViewAvailable = nil
+				if not isvalid(view) then view = _SpawnService:SpawnByModelId(self.battleOverlayModelId,"GVLocalCannonShot" .. tostring(shot.sequence),self:BattleWorldToLocal(startPosition),map); if isvalid(view) then table.insert(self._T.battleShotViews,view) end end
+				if isvalid(view) and view.TransformComponent ~= nil and view.SpriteRendererComponent ~= nil then
+					view.TransformComponent.Position = self:BattleWorldToLocal(startPosition)
+					view.SpriteRendererComponent.SpriteRUID = self.cannonAnimationRuid
+					view.SpriteRendererComponent.SortingLayer = self:GetMapSortingLayer()
+					view.SpriteRendererComponent.OrderInLayer = 21
+					view.SpriteRendererComponent.Color = Color(1,1,1,1)
+					view.SpriteRendererComponent.Enable = true
+					view.TransformComponent.Scale = Vector3(1.4,1.4,1)
+				end
+				local visual = {sequence=shot.sequence,targetUid=shot.targetUid,targetRuid=shot.animationRuid,targetPackId=shot.targetId,
+					hit=hit,damage=shot.damage,critical=shot.critical==true,start=startPosition,target=endPosition,elapsed=0,
+					flightSeconds=projectedFlight,impactTime=self.battleVisualElapsed+projectedFlight,
+					rotation=self:GetProjectileRotation(startPosition,endPosition,self.cannonSpriteFacingOffset),view=view,launchedThisFrame=true}
+				if self._T.playerShotVisuals == nil then self._T.playerShotVisuals = {} end
+				table.insert(self._T.playerShotVisuals,visual)
+				self.localBattleShot = view
+				self.shotElapsed = 0
+				self.shotFlightSeconds = projectedFlight
+				self._T.playerShotTargetUid = visual.targetUid
+				self._T.playerShotTargetRuid = visual.targetRuid
+				self._T.playerShotTargetPackId = visual.targetPackId
+				self._T.playerShotStartPosition = visual.start
+				self._T.playerShotEndPosition = visual.target
+				self._T.playerShotHit = visual.hit
+				self._T.playerShotDamage = visual.damage
+				self._T.playerShotCritical = visual.critical
+				self._T.playerShotImpactTime = visual.impactTime
+				self._T.playerShotRotation = visual.rotation
+				if isvalid(self.localCannonTurret) then
+					---@type GVCannonTurret
+					local cannonController = self.localCannonTurret:GetComponent("script.GVCannonTurret")
+					if cannonController ~= nil and cannonController.ready then cannonController:Kick() end
+				end
 				self._T.battleFinishElapsed = nil
-				log("[VRF] cannon launch seq=" .. tostring(shot.sequence) .. " targetUid=" .. tostring(shot.targetUid) .. " muzzle=" .. tostring(self._T.playerShotStartPosition) .. " endpoint=" .. tostring(self._T.playerShotEndPosition) .. " rotation=" .. tostring(self._T.playerShotRotation))
+				log("[VRF] cannon launch seq=" .. tostring(shot.sequence) .. " targetUid=" .. tostring(shot.targetUid) .. " muzzle=" .. tostring(startPosition) .. " endpoint=" .. tostring(endPosition))
 			end
 		end
-		self:UpdateBattleHitPoses(delta, controller._T.airWave)
+		self:UpdateBattleHitPoses(delta, self:GetBattleWave())
 		self:UpdateBattleWaveViews(battle, map)
-		local wave = controller._T.airWave
+		local wave = self:GetBattleWave()
 		local enemyShot = wave and wave.id == battle.id and wave.enemies.enemyShot or nil
-		if enemyShot ~= nil and enemyShot.sequence == (battle.enemyShotSequence or 0) and enemyShot.sequence > self.lastEnemyShotSequence then
+		if shipBoundsReady and enemyShot ~= nil and enemyShot.sequence == (battle.enemyShotSequence or 0) and enemyShot.sequence > self.lastEnemyShotSequence then
 			self.lastEnemyShotSequence = enemyShot.sequence
-			local age = math.max(0, _UtilLogic.ElapsedSeconds-(wave.receivedAt or _UtilLogic.ElapsedSeconds))
-			self.enemyShotElapsed = math.max(0, (enemyShot.elapsed or 0)+age)
-			self._T.enemyShotStartPosition = self:GetBattleTargetCenter(enemyShot.sourceUid, enemyShot.animationRuid, self.battleVisualElapsed)
-			self._T.enemyShotEndPosition = self:GetBattleShipPosition()
-			self._T.enemyShotRotation = self:GetProjectileRotation(self._T.enemyShotStartPosition, self._T.enemyShotEndPosition, self.enemyShotSpriteFacingOffset)
-			self._T.enemyShotFlightSeconds = math.max(0.01, enemyShot.flightSeconds or 0.6)
-		end
-		if self.lastPlayerShotSequence > 0 and self._T.playerShotEndPosition ~= nil then
-			local start = self._T.playerShotStartPosition
-			local target = self._T.playerShotEndPosition
-			local progress = math.min(1, self.shotElapsed/self.shotFlightSeconds)
-			local position = Vector3(start.x+(target.x-start.x)*progress, start.y+(target.y-start.y)*progress, 0)
-			self.localBattleShot.TransformComponent.Position = self:BattleWorldToLocal(position)
-			self.localBattleShot.TransformComponent.Rotation = Vector3(0,0,self._T.playerShotRotation)
-			self.localBattleShot.SpriteRendererComponent.Enable = progress < 1
-			if progress >= 0.45 and progress < 1 and self._T.midShotSequence ~= self.lastPlayerShotSequence then
-				self._T.midShotSequence = self.lastPlayerShotSequence
-				log("[VRF] cannon straight mid seq=" .. tostring(self.lastPlayerShotSequence) .. " progress=" .. tostring(progress) .. " position=" .. tostring(position))
+			-- 敵方彈同樣以本機收到這筆事件時起飛，避免過期快照直接觸發命中回饋。
+			local startPosition = self:GetBattleTargetCenter(enemyShot.sourceUid, enemyShot.animationRuid, self.battleVisualElapsed)
+			local endPosition = self:GetBattleShipPosition()
+			local view = self._T.enemyShotViewAvailable
+			self._T.enemyShotViewAvailable = nil
+			if not isvalid(view) then view = _SpawnService:SpawnByModelId(self.battleOverlayModelId,"GVLocalEnemyShot" .. tostring(enemyShot.sequence),self:BattleWorldToLocal(startPosition),map); if isvalid(view) then table.insert(self._T.battleShotViews,view) end end
+			if isvalid(view) and view.TransformComponent ~= nil and view.SpriteRendererComponent ~= nil then
+				view.TransformComponent.Position = self:BattleWorldToLocal(startPosition)
+				view.SpriteRendererComponent.SpriteRUID = "7543d83767874b968f6871068931bd2e"
+				view.SpriteRendererComponent.SortingLayer = self:GetMapSortingLayer()
+				view.SpriteRendererComponent.OrderInLayer = 21
+				view.SpriteRendererComponent.Color = Color(0.4,0.8,1,1)
+				view.SpriteRendererComponent.Enable = true
+				view.TransformComponent.Scale = Vector3(2,2,1)
 			end
-			if progress >= 1 then self:CompletePlayerShotVisual(target) end
+			local visual = {sequence=enemyShot.sequence,sourceUid=enemyShot.sourceUid,start=startPosition,target=endPosition,elapsed=0,
+				flightSeconds=_GreatVoyageEncounterData:GetProjectileFlightSeconds(startPosition.x,startPosition.y,endPosition.x,endPosition.y),
+				rotation=self:GetProjectileRotation(startPosition,endPosition,self.enemyShotSpriteFacingOffset),view=view,launchedThisFrame=true}
+			if self._T.enemyShotVisuals == nil then self._T.enemyShotVisuals = {} end
+			table.insert(self._T.enemyShotVisuals,visual)
+			self.localEnemyShot = view
+			self._T.enemyShotStartPosition = startPosition
+			self._T.enemyShotEndPosition = endPosition
+			self._T.enemyShotRotation = visual.rotation
+			self._T.enemyShotFlightSeconds = visual.flightSeconds
 		end
-		if self._T.enemyShotStartPosition ~= nil then
-			local start,target = self._T.enemyShotStartPosition,self._T.enemyShotEndPosition
-			local progress = math.min(1,self.enemyShotElapsed/(self._T.enemyShotFlightSeconds or 0.6))
-			self.localEnemyShot.TransformComponent.Position = self:BattleWorldToLocal(Vector3(start.x+(target.x-start.x)*progress,start.y+(target.y-start.y)*progress,0))
-			self.localEnemyShot.TransformComponent.Rotation = Vector3(0,0,self._T.enemyShotRotation)
-			local wasVisible = self.localEnemyShot.SpriteRendererComponent.Enable
-			self.localEnemyShot.SpriteRendererComponent.Enable = progress < 1
-			if wasVisible and progress >= 1 then self:ShowBattleImpact(target) end
+		for index=#(self._T.playerShotVisuals or {}),1,-1 do
+			local visual = self._T.playerShotVisuals[index]
+			if visual.launchedThisFrame then visual.launchedThisFrame=false else visual.elapsed=visual.elapsed+delta end
+			if visual.sequence == self.lastPlayerShotSequence then self.shotElapsed=visual.elapsed end
+			local progress = visual.flightSeconds <= 0 and 1 or math.min(1,visual.elapsed/visual.flightSeconds)
+			local position = Vector3(visual.start.x+(visual.target.x-visual.start.x)*progress,visual.start.y+(visual.target.y-visual.start.y)*progress,0)
+			if isvalid(visual.view) then
+				visual.view.TransformComponent.Position=self:BattleWorldToLocal(position)
+				visual.view.TransformComponent.Rotation=Vector3(0,0,visual.rotation)
+				visual.view.SpriteRendererComponent.Enable=progress<1
+			end
+			if progress>=0.45 and progress<1 and visual.midLogged~=true then visual.midLogged=true; log("[VRF] cannon straight mid seq="..tostring(visual.sequence).." progress="..tostring(progress)) end
+			if progress>=1 then self._T.completingShotVisual=visual; self:CompletePlayerShotVisual(visual.target); self._T.completingShotVisual=nil; table.remove(self._T.playerShotVisuals,index) end
+		end
+		for index=#(self._T.enemyShotVisuals or {}),1,-1 do
+			local visual=self._T.enemyShotVisuals[index]
+			if visual.launchedThisFrame then visual.launchedThisFrame=false else visual.elapsed=visual.elapsed+delta end
+			if visual.sequence == self.lastEnemyShotSequence then self.enemyShotElapsed=visual.elapsed end
+			local progress=visual.flightSeconds<=0 and 1 or math.min(1,visual.elapsed/visual.flightSeconds)
+			local position=Vector3(visual.start.x+(visual.target.x-visual.start.x)*progress,visual.start.y+(visual.target.y-visual.start.y)*progress,0)
+			if isvalid(visual.view) then visual.view.TransformComponent.Position=self:BattleWorldToLocal(position); visual.view.TransformComponent.Rotation=Vector3(0,0,visual.rotation); visual.view.SpriteRendererComponent.Enable=progress<1 end
+			if progress>=1 then self:ShowBattleImpact(visual.target); self._T.lastEnemyShotVisualImpactSequence=math.max(self._T.lastEnemyShotVisualImpactSequence or 0,visual.sequence); table.remove(self._T.enemyShotVisuals,index) end
 		end
 		-- 勝利快照先到仍完成最後一發；保留短暫爆炸時間，避免下一幀就刪掉特效。
-		if battle.phase == "won" and (battle.playerShotSequence or 0) <= (self._T.lastImpactSequence or 0) then
+		if (battle.phase == "won" or battle.phase == "sunk")
+			and #(self._T.playerShotVisuals or {}) == 0 and #(self._T.enemyShotVisuals or {}) == 0
+			and (battle.playerShotSequence or 0) <= (self._T.lastImpactSequence or 0)
+			and (battle.enemyShotSequence or 0) <= (self._T.lastEnemyShotVisualImpactSequence or 0)
+			and next(self._T.hitPoses or {}) == nil then
 			self._T.battleFinishElapsed = (self._T.battleFinishElapsed or 0)+delta
 			if self._T.battleFinishElapsed >= 0.75 then
 				self._T.completedBattleId = battle.id
@@ -666,10 +1251,20 @@ script GVShipVisualClient extends Component
 			self._T.impactSerials = nil
 		end
 		for _, view in pairs(self._T.waveViews or {}) do if isvalid(view) then view:Destroy() end end
+		local destroyedShotViews = {}
+		for _, view in ipairs(self._T.battleShotViews or {}) do if isvalid(view) then view:Destroy(); destroyedShotViews[view]=true end end
+		self._T.battleShotViews = {}
+		self._T.playerShotVisuals = {}
+		self._T.enemyShotVisuals = {}
+		self._T.completedPlayerShotSequences = {}
+		self._T.completingShotVisual = nil
+		self._T.playerShotViewAvailable = nil
+		self._T.enemyShotViewAvailable = nil
 		self._T.waveViews = {}
 		self._T.hitPoses = {}
 		self._T.appliedEnemyRuid = ""
 		self._T.roamBounds = nil
+		self._T.battleTestViewportCandidate = nil
 		self._T.playerShotEndPosition = nil
 		self._T.playerShotHit = nil
 		self._T.playerShotDamage = nil
@@ -681,19 +1276,20 @@ script GVShipVisualClient extends Component
 		self._T.enemyShotRotation = nil
 		self._T.battleFinishElapsed = nil
 		self._T.midShotSequence = nil
-		if isvalid(self.localBattleShot) then self.localBattleShot:Destroy() end
-		if isvalid(self.localEnemyShot) then self.localEnemyShot:Destroy() end
+		if isvalid(self.localBattleShot) and destroyedShotViews[self.localBattleShot] ~= true then self.localBattleShot:Destroy() end
+		if isvalid(self.localEnemyShot) and destroyedShotViews[self.localEnemyShot] ~= true then self.localEnemyShot:Destroy() end
 		if self.appliedBattleId ~= "" then log("[AirBattleVisual] destroyed id=" .. self.appliedBattleId) end
 		self.localBattleEnemy = nil
 		self.localBattleShot = nil
 		self.localEnemyShot = nil
 		self.appliedBattleId = ""
 		self._T.lastImpactSequence = 0
+		self._T.lastEnemyShotVisualImpactSequence = 0
 		self._T.playerShotTargetUid = nil
 		self._T.playerShotTargetRuid = nil
 		self._T.playerShotTargetPackId = nil
 		self._T.playerShotStartPosition = nil
-		self.shotFlightSeconds = 0.6
+		self.shotFlightSeconds = 0
 		self.battleVisualElapsed = 0
 		self.shotElapsed = 1
 		self.lastPlayerShotSequence = 0
@@ -706,14 +1302,20 @@ script GVShipVisualClient extends Component
 
 	method void UpdateBattleWaveViews(table battle, Entity map)
 		-- 每隻怪保留 UID 實體及獨立飛行位置；死亡只刪該隻，不把其他怪搬到主目標槽。
-		local wave = _GreatVoyageAdventureController._T.airWave
+		local wave = self:GetBattleWave()
 		if wave == nil or wave.id ~= battle.id then return end
 		self:PreloadBattleMonsterHitAnimations(wave)
 		if self._T.waveViews == nil then self._T.waveViews = {} end
+		local shipBoundsReady = self:GetBattleShipWorldBounds() ~= nil
 		local wanted = {}
 		for _, enemy in ipairs(wave.enemies) do wanted[enemy.uid] = enemy end
 		local shotUid = self._T.playerShotTargetUid
 		if self._T.hitPoses == nil then self._T.hitPoses = {} end
+		for _, pendingShot in ipairs(self._T.playerShotVisuals or {}) do
+			if pendingShot.hit ~= false and pendingShot.targetUid ~= nil and wanted[pendingShot.targetUid] == nil then
+				wanted[pendingShot.targetUid] = {uid=pendingShot.targetUid,animationRuid=pendingShot.targetRuid}
+			end
+		end
 		if shotUid ~= nil and self.lastPlayerShotSequence > (self._T.lastImpactSequence or 0) and wanted[shotUid] == nil then
 			wanted[shotUid] = {uid=shotUid, animationRuid=self._T.playerShotTargetRuid}
 		end
@@ -723,13 +1325,13 @@ script GVShipVisualClient extends Component
 		for uid, enemy in pairs(wanted) do
 			local pose = self._T.hitPoses[uid]
 			local time = self.battleVisualElapsed
-			if uid == shotUid and self._T.playerShotHit ~= false and self.lastPlayerShotSequence > (self._T.lastImpactSequence or 0) then
-				time = math.min(time, self._T.playerShotImpactTime or time)
+			for _, pendingShot in ipairs(self._T.playerShotVisuals or {}) do
+				if uid == pendingShot.targetUid and pendingShot.hit ~= false then time = math.min(time,pendingShot.impactTime or time) end
 			end
-			local position = self:GetBattleRoamPosition(uid, time)
+			local position = self:GetBattleRoamPosition(uid, time, enemy.animationRuid)
 			local view = self._T.waveViews[uid]
 			if not isvalid(view) then
-				view = _SpawnService:SpawnByModelId(self.overlayModelId, "GVLocalWaveEnemy" .. tostring(uid), position, map)
+				view = _SpawnService:SpawnByModelId(self.battleOverlayModelId, "GVLocalWaveEnemy" .. tostring(uid), position, map)
 				if isvalid(view) then
 					self._T.waveViews[uid] = view
 					log("[VRF] roaming enemy created uid=" .. tostring(uid))
@@ -746,7 +1348,8 @@ script GVShipVisualClient extends Component
 				view.SpriteRendererComponent.SortingLayer = self:GetMapSortingLayer()
 				view.SpriteRendererComponent.OrderInLayer = 20
 				view.SpriteRendererComponent.FlipX = true
-				view.SpriteRendererComponent.Enable = true
+				local centerReady = enemy.animationRuid ~= nil and self._T.enemyCenterReady ~= nil and self._T.enemyCenterReady[enemy.animationRuid] == true
+				view.SpriteRendererComponent.Enable = centerReady and shipBoundsReady
 				view.TransformComponent.Scale = Vector3(1.5,1.5,1)
 				if pose == nil or pose.isDead ~= true then view.TransformComponent.Position = self:BattleWorldToLocal(position) end
 			end
@@ -763,8 +1366,7 @@ script GVShipVisualClient extends Component
 
 	method table GetBattlePlayerShot(table battle)
 		-- 混編雙快照不同幀到達時等待正確序列；不能用最新主目標猜舊炮彈的目標。
-		local controller = _GreatVoyageAdventureController
-		local wave = controller and controller._T.airWave or nil
+		local wave = self:GetBattleWave()
 		if wave ~= nil and wave.id == battle.id then
 			local shot = wave.enemies and wave.enemies.playerShot or nil
 			if shot == nil or shot.sequence ~= (battle.playerShotSequence or 0) then return nil end
@@ -775,55 +1377,284 @@ script GVShipVisualClient extends Component
 	@ExecSpace("ClientOnly")
 
 	method void CompletePlayerShotVisual(Vector3 targetPosition)
-		-- 固定終點只命中一次，保留數值證據；伺服器仍是唯一扣血與發賞來源。
-		local sequence = self.lastPlayerShotSequence
-		if sequence <= (self._T.lastImpactSequence or 0) then return end
-		local uid = self._T.playerShotTargetUid
+		-- 每發只在自己的飛行時鐘抵達時回饋；伺服器仍是唯一扣血與發賞來源。
+		local visual = self._T.completingShotVisual
+		if visual == nil then
+			visual = {sequence=self.lastPlayerShotSequence,targetUid=self._T.playerShotTargetUid,targetRuid=self._T.playerShotTargetRuid,
+				targetPackId=self._T.playerShotTargetPackId,hit=self._T.playerShotHit,damage=self._T.playerShotDamage,
+				critical=self._T.playerShotCritical,impactTime=self._T.playerShotImpactTime,view=self.localBattleShot,target=targetPosition}
+		end
+		if self._T.completedPlayerShotSequences == nil then self._T.completedPlayerShotSequences = {} end
+		if visual.completed == true or self._T.completedPlayerShotSequences[visual.sequence] == true then return end
+		visual.completed = true
+		self._T.completedPlayerShotSequences[visual.sequence] = true
+		local sequence = visual.sequence
+		local uid = visual.targetUid
 		local view = uid and self._T.waveViews and self._T.waveViews[uid] or nil
-		if self._T.playerShotHit ~= false and isvalid(view) then
-			local position = self:GetBattleRoamPosition(uid, self._T.playerShotImpactTime or self.battleVisualElapsed)
+		if visual.hit ~= false and isvalid(view) then
+			local position = self:GetBattleRoamPosition(uid, visual.impactTime or self.battleVisualElapsed, visual.targetRuid or "")
 			view.TransformComponent.Position = self:BattleWorldToLocal(position)
-			self:StartBattleHitPose(uid, self._T.playerShotTargetPackId or "", self._T.playerShotTargetRuid or "")
+			self:StartBattleHitPose(uid, visual.targetPackId or "", visual.targetRuid or "")
 		end
-		self._T.lastImpactSequence = sequence
-		if isvalid(self.localBattleShot) then
-			self.localBattleShot.TransformComponent.Position = self:BattleWorldToLocal(targetPosition)
-			self.localBattleShot.SpriteRendererComponent.Enable = false
+		self._T.lastImpactSequence = math.max(self._T.lastImpactSequence or 0,sequence)
+		if isvalid(visual.view) then
+			visual.view.TransformComponent.Position = self:BattleWorldToLocal(targetPosition)
+			visual.view.SpriteRendererComponent.Enable = false
 		end
-		if self._T.playerShotHit ~= false then self:ShowBattleImpact(targetPosition) end
-		local center = self:GetBattleTargetCenter(uid or 1, self._T.playerShotTargetRuid or "", self._T.playerShotImpactTime or self.battleVisualElapsed)
+		if visual.hit ~= false then self:ShowBattleImpact(targetPosition) end
+		local center = self:GetBattleTargetCenter(uid or 1, visual.targetRuid or "", visual.impactTime or self.battleVisualElapsed)
 		local numberPosition = targetPosition
-		if self._T.playerShotHit == false then
-			numberPosition = self:GetBattleMissTextPosition(uid or 1, self._T.playerShotTargetRuid or "", self._T.playerShotImpactTime or self.battleVisualElapsed)
+		if visual.hit == false then
+			numberPosition = self:GetBattleMissTextPosition(uid or 1, visual.targetRuid or "", visual.impactTime or self.battleVisualElapsed)
 		end
-		self:ShowBattleDamageNumber(numberPosition)
+		self:ShowBattleDamageNumber(numberPosition,visual)
 		local dx,dy = targetPosition.x-center.x, targetPosition.y-center.y
 		local result = "impact"
-		if self._T.playerShotHit == false then result = "miss" end
+		if visual.hit == false then result = "miss" end
 		log("[VRF] cannon " .. result .. " seq=" .. tostring(sequence) .. " targetUid=" .. tostring(uid) .. " endpoint=" .. tostring(targetPosition) .. " bodyCenter=" .. tostring(center) .. " error=" .. tostring(math.sqrt(dx*dx+dy*dy)))
 	end
 
 	@ExecSpace("ClientOnly")
-	method Vector3 GetBattleRoamPosition(integer uid, number elapsed)
-		-- 固定 UID 各走不同平滑路線；世界邊界在交戰開始鎖定，不因主目標或鏡頭改變而瞬移。
+	method table EnsureBattleTestViewport(number delta, string battleId)
+		-- 原生相機轉場目前為 2 秒；轉場後再取樣，避免把入圖中的鏡頭範圍鎖進漫遊區。
+		local controller = _GreatVoyageAdventureController
+		if controller == nil or controller.currentMapName ~= "map_battle_test" then
+			self._T.battleTestViewportCandidate = nil
+			return nil
+		end
+		local low = _UILogic:ScreenToWorldPosition(Vector2(0, 0))
+		local high = _UILogic:ScreenToWorldPosition(Vector2(_UILogic.ScreenWidth, _UILogic.ScreenHeight))
+		if low == nil or high == nil then return nil end
+		local candidate = self._T.battleTestViewportCandidate
+		if candidate == nil or candidate.battleId ~= battleId then
+			self._T.battleTestViewportCandidate = {battleId=battleId, settleElapsed=0}
+			return nil
+		end
+		candidate.settleElapsed = candidate.settleElapsed + math.max(0, delta)
+		local transitionBlendTime = _CameraService ~= nil and _CameraService.TransitionBlendTime or 0
+		transitionBlendTime = math.max(0, transitionBlendTime)
+		if candidate.settleElapsed < transitionBlendTime then return nil end
+		if candidate.lowX == nil then
+			candidate.lowX = low.x
+			candidate.lowY = low.y
+			candidate.highX = high.x
+			candidate.highY = high.y
+			candidate.stableElapsed = 0
+			return nil
+		end
+		candidate.stableElapsed = candidate.stableElapsed + math.max(0, delta)
+		if candidate.stableElapsed < 0.1 then return nil end
+		local stable = math.abs(candidate.lowX-low.x) < 0.01 and math.abs(candidate.lowY-low.y) < 0.01
+			and math.abs(candidate.highX-high.x) < 0.01 and math.abs(candidate.highY-high.y) < 0.01
+		if not stable then
+			candidate.lowX = low.x
+			candidate.lowY = low.y
+			candidate.highX = high.x
+			candidate.highY = high.y
+			candidate.stableElapsed = 0
+			return nil
+		end
+		local bounds = {x=low.x, y=low.y, width=high.x-low.x, height=high.y-low.y}
+		self._T.battleTestViewportCandidate = nil
+		log("[VRF] test viewport ready battle=" .. battleId .. " bounds=" .. tostring(bounds.x) .. "," .. tostring(bounds.y) .. "," .. tostring(bounds.width) .. "," .. tostring(bounds.height))
+		return bounds
+	end
+	@ExecSpace("ClientOnly")
+	method table GetBattleShipWorldBounds()
+		-- 以目前實際可見船殼素材的四角取得世界 AABB；不假設固定船尺寸。
+		local animation = self._T.hullAnimation
+		if animation ~= nil and animation.ready == true and animation._T ~= nil and animation._T.layerMode == true and animation._T.layers ~= nil then
+			-- All FleetV1 frames normalize to one canonical canvas. Derive a stable
+			-- union from the ship anchor and layer offsets, never from a changing
+			-- frame Sprite's native dimensions, PPU, pivot, or child Transform.
+			local rootTransform = isvalid(self.localHullView) and self.localHullView.TransformComponent or nil
+			local rootRenderer = isvalid(self.localHullView) and self.localHullView.SpriteRendererComponent or nil
+			local canvas = animation._T.canvasPixels
+			if rootTransform == nil or rootRenderer == nil or canvas == nil or canvas.x <= 0 or canvas.y <= 0 then return nil end
+			local bounds = nil
+			local signX = rootRenderer.FlipX == true and -1 or 1
+			local signY = rootRenderer.FlipY == true and -1 or 1
+			local halfWidth = canvas.x * 0.005
+			local halfHeight = canvas.y * 0.005
+			for _, key in ipairs({"rear", "mast", "front"}) do
+				local layer = animation._T.layers[key]
+				if layer ~= nil then
+					local offsetX = (layer.offset ~= nil and layer.offset.x or 0) * signX
+					local offsetY = (layer.offset ~= nil and layer.offset.y or 0) * signY
+					local registrationScale = layer.registrationScale or Vector2(1, 1)
+					local registrationOffset = layer.registrationOffset or Vector2(0, 0)
+					local anchorTopOffsetY = canvas.y * 0.005 * (1 - registrationScale.y)
+					local rects = {
+						{offsetX, offsetY, halfWidth, halfHeight},
+						{((layer.offset ~= nil and layer.offset.x or 0) + registrationOffset.x) * signX, ((layer.offset ~= nil and layer.offset.y or 0) + registrationOffset.y + anchorTopOffsetY) * signY, halfWidth * math.abs(registrationScale.x), halfHeight * math.abs(registrationScale.y)}
+					}
+					for _, rect in ipairs(rects) do
+						local left, right = rect[1] - rect[3], rect[1] + rect[3]
+						local bottom, top = rect[2] - rect[4], rect[2] + rect[4]
+						local points = {
+							rootTransform:ToWorldPoint(Vector3(left, bottom, 0)), rootTransform:ToWorldPoint(Vector3(left, top, 0)),
+							rootTransform:ToWorldPoint(Vector3(right, bottom, 0)), rootTransform:ToWorldPoint(Vector3(right, top, 0))
+						}
+						for _, point in ipairs(points) do
+							if bounds == nil then bounds = {minX=point.x, maxX=point.x, minY=point.y, maxY=point.y}
+							else
+								bounds.minX = math.min(bounds.minX, point.x)
+								bounds.maxX = math.max(bounds.maxX, point.x)
+								bounds.minY = math.min(bounds.minY, point.y)
+								bounds.maxY = math.max(bounds.maxY, point.y)
+							end
+						end
+					end
+				end
+			end
+			return bounds
+		end
+		local sprites = nil
+		local transform = nil
+		local renderer = nil
+		if animation ~= nil and animation.ready == true and animation._T ~= nil and animation._T.frameSprites ~= nil
+			and isvalid(self.localHullFrameView) and self.localHullFrameView.TransformComponent ~= nil
+			and self.localHullFrameView.SpriteRendererComponent ~= nil then
+			sprites = animation._T.frameSprites
+			transform = self.localHullFrameView.TransformComponent
+			renderer = self.localHullFrameView.SpriteRendererComponent
+		else
+			if not isvalid(self.localHullView) or self.localHullView.TransformComponent == nil or self.localHullView.SpriteRendererComponent == nil then return nil end
+			transform = self.localHullView.TransformComponent
+			renderer = self.localHullView.SpriteRendererComponent
+			local sprite = self._T.shipHullSprite
+			if (sprite == nil or sprite.IsLoadComplete ~= true) and animation ~= nil and animation._T ~= nil then
+				sprite = animation._T.canonicalSprite
+			end
+			if sprite == nil or sprite.IsLoadComplete ~= true then
+				local ruid = renderer.SpriteRUID
+				if ruid ~= nil and ruid ~= "" and self._T.routeHullMetadataRequestedRuid ~= ruid then
+					self._T.routeHullMetadataRequestedRuid = ruid
+					_ResourceService:PreloadAsync({ruid}, function(results)
+						if not isvalid(self) or not isvalid(self.Entity) or not isvalid(self.localHullView) then return end
+						local currentRenderer = self.localHullView.SpriteRendererComponent
+						if currentRenderer == nil or currentRenderer.SpriteRUID ~= ruid then return end
+						local loaded = _ResourceService:LoadSpriteAndWait(ruid)
+						if loaded ~= nil and loaded.IsLoadComplete == true and loaded.PixelPerUnit > 0 then
+							self._T.shipHullSprite = loaded
+						end
+					end)
+				end
+				return nil
+			end
+			sprites = {sprite}
+		end
+
+		local minX, minY, maxX, maxY = nil, nil, nil, nil
+		for _, sprite in ipairs(sprites) do
+			if sprite ~= nil and sprite.IsLoadComplete == true and sprite.PixelPerUnit > 0 then
+				local left = -sprite.PivotPixel.x / sprite.PixelPerUnit
+				local right = (sprite.Width - sprite.PivotPixel.x) / sprite.PixelPerUnit
+				local bottom = -sprite.PivotPixel.y / sprite.PixelPerUnit
+				local top = (sprite.Height - sprite.PivotPixel.y) / sprite.PixelPerUnit
+				minX = minX == nil and left or math.min(minX, left)
+				maxX = maxX == nil and right or math.max(maxX, right)
+				minY = minY == nil and bottom or math.min(minY, bottom)
+				maxY = maxY == nil and top or math.max(maxY, top)
+			end
+		end
+		if minX == nil then return nil end
+		if renderer.FlipX == true then minX, maxX = -maxX, -minX end
+		if renderer.FlipY == true then minY, maxY = -maxY, -minY end
+		local points = {
+			transform:ToWorldPoint(Vector3(minX, minY, 0)),
+			transform:ToWorldPoint(Vector3(minX, maxY, 0)),
+			transform:ToWorldPoint(Vector3(maxX, minY, 0)),
+			transform:ToWorldPoint(Vector3(maxX, maxY, 0))
+		}
+		local bounds = {minX=points[1].x, maxX=points[1].x, minY=points[1].y, maxY=points[1].y}
+		for index=2,4 do
+			bounds.minX = math.min(bounds.minX, points[index].x)
+			bounds.maxX = math.max(bounds.maxX, points[index].x)
+			bounds.minY = math.min(bounds.minY, points[index].y)
+			bounds.maxY = math.max(bounds.maxY, points[index].y)
+		end
+		return bounds
+	end
+
+	@ExecSpace("ClientOnly")
+	method table GetBattleSafeRoamRect(table viewportBounds, string animationRuid)
+		-- 先侵蝕 viewport，再把船體框向外膨脹怪物最大半徑；以完整矩形走廊保持曲線平滑。
+		local radius = 1
+		if animationRuid ~= nil and self._T.enemyRouteRadius ~= nil and self._T.enemyRouteRadius[animationRuid] ~= nil then
+			radius = self._T.enemyRouteRadius[animationRuid]
+		end
+		local ship = self:GetBattleShipWorldBounds()
+		if ship == nil then return nil end
+		local viewLeft = viewportBounds.x + radius
+		local viewRight = viewportBounds.x + viewportBounds.width - radius
+		local viewBottom = viewportBounds.y + radius
+		local viewTop = viewportBounds.y + viewportBounds.height - radius
+		local minSpan = math.max(0.35, radius * 1.25)
+		local candidates = {}
+		local leftRight = math.min(viewRight, ship.minX - radius)
+		if leftRight - viewLeft >= minSpan and viewTop - viewBottom >= minSpan then
+			table.insert(candidates, {x=viewLeft,y=viewBottom,width=leftRight-viewLeft,height=viewTop-viewBottom,priority=1})
+		end
+		local belowTop = math.min(viewTop, ship.minY - radius)
+		if viewRight - viewLeft >= minSpan and belowTop - viewBottom >= minSpan then
+			table.insert(candidates, {x=viewLeft,y=viewBottom,width=viewRight-viewLeft,height=belowTop-viewBottom,priority=2})
+		end
+		local aboveBottom = math.max(viewBottom, ship.maxY + radius)
+		if viewRight - viewLeft >= minSpan and viewTop - aboveBottom >= minSpan then
+			table.insert(candidates, {x=viewLeft,y=aboveBottom,width=viewRight-viewLeft,height=viewTop-aboveBottom,priority=3})
+		end
+		local rightLeft = math.max(viewLeft, ship.maxX + radius)
+		if viewRight - rightLeft >= minSpan and viewTop - viewBottom >= minSpan then
+			table.insert(candidates, {x=rightLeft,y=viewBottom,width=viewRight-rightLeft,height=viewTop-viewBottom,priority=4})
+		end
+		for _, candidate in ipairs(candidates) do
+			if candidate.priority == 1 then return candidate end
+		end
+		local chosen = nil
+		local chosenArea = -1
+		for _, candidate in ipairs(candidates) do
+			local area = candidate.width * candidate.height
+			if area > chosenArea then chosen = candidate; chosenArea = area end
+		end
+		if chosen ~= nil then return chosen end
+
+		-- 怪物大到沒有 viewport 內走廊時，仍沿船外左側飛行，允許部分離開鏡頭但絕不回落到船體。
+		local width = math.max(minSpan, radius * 2)
+		local height = math.max(minSpan, radius * 2)
+		local centerY = viewportBounds.y + viewportBounds.height * 0.5
+		return {x=ship.minX-radius-width,y=centerY-height*0.5,width=width,height=height,priority=5}
+	end
+
+	@ExecSpace("ClientOnly")
+	method Vector3 GetBattleRoamPosition(integer uid, number elapsed, string animationRuid)
+		-- 固定 UID 的 sin 曲線映射到船外安全矩形；命中預瞄與實體 view 使用同一入口。
 		if self._T.roamBounds == nil then
+			if self:IsBattleTestMap() then return self:GetBattleMuzzlePosition() end
 			local low = _UILogic:ScreenToWorldPosition(Vector2(0, 0))
 			local high = _UILogic:ScreenToWorldPosition(Vector2(_UILogic.ScreenWidth, _UILogic.ScreenHeight))
 			self._T.roamBounds = {x=low.x, y=low.y, width=high.x-low.x, height=high.y-low.y}
 		end
 		local bounds = self._T.roamBounds
+		local route = self:GetBattleSafeRoamRect(bounds, animationRuid)
+		if route == nil then
+			local radius = animationRuid ~= nil and self._T.enemyRouteRadius ~= nil and self._T.enemyRouteRadius[animationRuid] or 1
+			return Vector3(bounds.x + bounds.width + radius, bounds.y + bounds.height * 0.5, 0)
+		end
 		local phase = uid or 1
 		local x = 0.24 + math.sin(elapsed * (0.48 + (phase % 5) * 0.06) + phase * 2.399) * 0.10
 			+ math.sin(elapsed * 1.13 + phase * 0.71) * 0.035
 		local y = 0.50 + math.sin(elapsed * (0.37 + (phase % 7) * 0.04) + phase * 1.618) * 0.17
 			+ math.sin(elapsed * 0.91 + phase * 0.37) * 0.055
-		return Vector3(bounds.x + bounds.width * x, bounds.y + bounds.height * y, 0)
+		local routeX = math.min(1, math.max(0, (x - 0.105) / 0.27))
+		local routeY = math.min(1, math.max(0, (y - 0.275) / 0.45))
+		return Vector3(route.x + route.width * routeX, route.y + route.height * routeY, 0)
 	end
 
 	@ExecSpace("ClientOnly")
 	method Vector3 GetBattleTargetCenter(integer uid, string animationRuid, number elapsed)
 		-- 所有怪物以相同比例渲染，預判落點與實際 UID 身體中心共用同一條路線。
-		return self:GetBattleEnemyCenter(self:GetBattleRoamPosition(uid, elapsed), animationRuid)
+		return self:GetBattleEnemyCenter(self:GetBattleRoamPosition(uid, elapsed, animationRuid), animationRuid)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -834,7 +1665,7 @@ script GVShipVisualClient extends Component
 		if isvalid(view) and view.TransformComponent ~= nil then
 			position = view.TransformComponent.WorldPosition
 		else
-			position = self:GetBattleRoamPosition(uid or 1, elapsed)
+			position = self:GetBattleRoamPosition(uid or 1, elapsed, animationRuid)
 		end
 		local bodyCenter = self:GetBattleEnemyCenter(position, animationRuid)
 		local topOffset = 0
@@ -871,15 +1702,21 @@ script GVShipVisualClient extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void ShowBattleDamageNumber(Vector3 position)
+	method void ShowBattleDamageNumber(Vector3 position, table shotVisual)
 		-- 數字與爆擊只讀伺服器該發炮擊結果；MISS 用原生文字皮膚，不假扣血。
 		local hit = self._T.playerShotHit ~= false
 		local damage = self._T.playerShotDamage or 0
+		local critical = self._T.playerShotCritical == true
+		if shotVisual ~= nil then
+			hit = shotVisual.hit ~= false
+			damage = shotVisual.damage or 0
+			critical = shotVisual.critical == true
+		end
 		if hit and damage <= 0 then return end
 		local map = self.Entity.CurrentMap
 		if not isvalid(map) then return end
 		self._T.damageNumberSequence = (self._T.damageNumberSequence or 0)+1
-		local anchor = _SpawnService:SpawnByModelId(self.overlayModelId,"GVLocalDamage" .. tostring(self._T.damageNumberSequence),self:BattleWorldToLocal(position),map)
+		local anchor = _SpawnService:SpawnByModelId(self.battleOverlayModelId,"GVLocalDamage" .. tostring(self._T.damageNumberSequence),self:BattleWorldToLocal(position),map)
 		if not isvalid(anchor) then return end
 		if anchor.SpriteRendererComponent ~= nil then anchor.SpriteRendererComponent.Enable = false end
 		if anchor.DamageSkinComponent == nil then anchor:AddComponent("DamageSkinComponent") end
@@ -891,11 +1728,11 @@ script GVShipVisualClient extends Component
 		end
 		table.insert(self._T.damageNumbers,{entity=anchor,expiresAt=_UtilLogic.ElapsedSeconds+1.2})
 		if hit then
-			_DamageSkinService:Play(anchor,"3271c3e79bf04ecba9a107d55495970d",0,{damage},DamageSkinTweenType.Default,self._T.playerShotCritical == true,Vector2(0,0.4),Vector2(1,1),1,1,LitMode.Default)
+			_DamageSkinService:Play(anchor,"3271c3e79bf04ecba9a107d55495970d",0,{damage},DamageSkinTweenType.Default,critical,Vector2(0,0.4),Vector2(1,1),1,1,LitMode.Default)
 		else
 			_DamageSkinService:PlayTextDamage(anchor,"3271c3e79bf04ecba9a107d55495970d",DamageSkinTextType.Miss,DamageSkinTweenType.Default,Vector2(0,0),Vector2(1,1),1,1,LitMode.Default)
 		end
-		log("[VRF] damage number seq=" .. tostring(self.lastPlayerShotSequence) .. " damage=" .. tostring(damage) .. " critical=" .. tostring(self._T.playerShotCritical == true) .. " hit=" .. tostring(hit))
+		log("[VRF] damage number seq=" .. tostring(shotVisual ~= nil and shotVisual.sequence or self.lastPlayerShotSequence) .. " damage=" .. tostring(damage) .. " critical=" .. tostring(critical) .. " hit=" .. tostring(hit))
 	end
 
 end

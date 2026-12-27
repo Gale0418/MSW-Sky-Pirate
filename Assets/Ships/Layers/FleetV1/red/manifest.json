@@ -1,0 +1,164 @@
+{
+  "shipId": "red",
+  "status": "native_verified",
+  "generationTool": "built-in image_gen",
+  "referenceTemplates": {
+    "rear": "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "mast": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "front": "Assets/Ships/Layers/EreveReview/front-shell-v2.png"
+  },
+  "assets": {
+    "rear-f0.png": {
+      "source": "generated_images/exec-b4b82c76-33e0-480c-a125-79a6cd5e369f.png",
+      "prompt": "Precise recolor of rear-body-v4 only: red/navy metal craft, all geometry and margins fixed, open near deck edge, no mast/cannon/front wall",
+      "generationTool": "built-in image_gen",
+      "size": [
+        1608,
+        978
+      ]
+    },
+    "mast-f0.png": {
+      "source": "generated_images/exec-74c9ebb3-93b4-4500-a8fa-3ec3849c634d.png",
+      "size": [
+        1610,
+        977
+      ],
+      "prompt": "Reference only approved EreveReview/mast-sail-v2.png. Recolor the isolated template to a crimson/gold Red Sail theme. Preserve exact template canvas, object position, scale, both mast centers, poles, ropes and silhouette. Red cloth texture only. No hull, ship body, engine, cannon, person, text, crop or recenter.",
+      "notes": "Replaced contaminated whole-ship f0 with isolated mast layer; generated directly from approved master template."
+    },
+    "front.png": {
+      "source": "generated_images/exec-2b514da3-2a8a-4e4f-810e-e30d28594384.png",
+      "size": [
+        1572,
+        1001
+      ],
+      "prompt": "Strict exact-geometry recolor and decoration edit of Image 1 only. Keep its canvas exactly 1572x1001 and preserve the original shell rail curve, silhouette, position and scale. The foreground shell content must occupy x≈30..1085 only; the entire right third x≈1090..1572 stays empty transparent. Keep that right-side negative space empty; do not extend any part of the shell into it. Theme: Red Sail / Dragon Rider dock-craft, warm dark red lacquered wood, restrained gold and steel, small red shield-plank and dragon-scale engraving details inspired by dock craftsmanship, no recognizable boss or borrowed character imagery. Change material colors and small surface decoration only; preserve exact original shape and geometry. This is a lower foreground shell layer only. Transparent background. No mast, deck, engine, plume, people, gun, text, crop, recenter, or widening.",
+      "notes": "Replaced overwide previous front with template-only geometry; right-side transparent negative space constrained explicitly."
+    },
+    "rear-f1.png": {
+      "source": "generated_images/exec-637f9ddc-e9b2-4580-868a-616edbcf37dc.png",
+      "prompt": "Keep rear-f0 rigid pixels and canvas; only blue spark exhaust changes phase 2",
+      "generationTool": "built-in image_gen",
+      "size": [
+        1608,
+        978
+      ]
+    },
+    "rear-f2.png": {
+      "source": "generated_images/exec-1d4c16fd-f73f-42a3-a483-9b82f6387c70.png",
+      "prompt": "Keep rear-f0 rigid pixels and canvas; only blue spark exhaust changes phase 3",
+      "generationTool": "built-in image_gen",
+      "size": [
+        1608,
+        978
+      ]
+    },
+    "rear-f3.png": {
+      "source": "generated_images/exec-0e4661bb-d703-4256-8d44-a22d6f861cc1.png",
+      "prompt": "Keep rear-f0 rigid pixels and canvas; only blue spark exhaust changes phase 4",
+      "generationTool": "built-in image_gen",
+      "size": [
+        1608,
+        978
+      ]
+    },
+    "mast-f1.png": {
+      "source": "generated_images/exec-5d85c476-de81-4e94-8dc5-ec48115b4473.png",
+      "size": [
+        1610,
+        977
+      ],
+      "prompt": "Edit the replacement isolated red mast-f0 only. Preserve the exact full transparent canvas, registration, scale, both pole centers, masts, stays, ropes and fittings. Wind phase 1: gentle trailing-edge fabric ripple. Change cloth only. No hull/body/engine/cannon/person/text/crop/recenter/zoom/stretch/redesign."
+    },
+    "mast-f2.png": {
+      "source": "generated_images/exec-db43abe1-0ff9-4d75-830f-beb0f4f0d4e5.png",
+      "size": [
+        1609,
+        977
+      ],
+      "prompt": "Edit the replacement isolated red mast-f0 only. Preserve the exact full transparent canvas, registration, scale, both pole centers, masts, stays, ropes and fittings. Wind phase 2: fuller outward cloth billow and shallow lower-edge wave. Change cloth only. No hull/body/engine/cannon/person/text/crop/recenter/zoom/stretch/redesign."
+    },
+    "mast-f3.png": {
+      "source": "generated_images/exec-a6846a64-70f8-438b-8fa1-7834893c24d5.png",
+      "size": [
+        1610,
+        977
+      ],
+      "prompt": "Edit the replacement isolated red mast-f0 only. Preserve the exact full transparent canvas, registration, scale, both pole centers, masts, stays, ropes and fittings. Wind phase 3: subtle inward lower-edge ripple and upper-fabric flutter. Change cloth only. No hull/body/engine/cannon/person/text/crop/recenter/zoom/stretch/redesign."
+    },
+    "thumbnail.png": {
+      "source": "generated_images/exec-515968ae-5ece-47f1-80fa-080c3571c2c7.png",
+      "generationTool": "built-in image_gen",
+      "prompt": "Compose final rear/mast/front without extra wall, preserve engine and near shell masking",
+      "size": [
+        1608,
+        978
+      ]
+    }
+  },
+  "lastUpdated": "2026-10-19T20:08:38.340Z",
+  "revisions": [
+    {
+      "file": "rear-f0.png",
+      "previous": {
+        "source": "generated_images/exec-3cb8b7e2-4d16-44d3-981d-b212a11392da.png",
+        "size": [
+          1608,
+          978
+        ],
+        "prompt": "Strict approved template geometry/registration; red and deep navy dragon-knight dock craft with brass bands and steel bracing. Rear: straight T1 hull, raised integrated bow platform, open deck, one right nozzle, blue-cyan spark exhaust. Mast: central main mast plus short forward pole, red fabric, fixed lines. Front: shallow curved independent bow shell with navy/cream/red/gold. Transparent full canvas, no character/turret/cannon/text."
+      },
+      "reason": "Native QA confirmed unwanted raised near wall; image tool re-created strict open-deck template"
+    },
+    {
+      "file": "rear-f1.png",
+      "previous": {
+        "source": "generated_images/exec-831ab0df-e353-483d-b175-f3f8c773f8bf.png",
+        "size": [
+          1608,
+          978
+        ],
+        "prompt": "Use rear-f0 as exact registration reference. Preserve every hull/deck/platform/bracing/gold engine shape; change only cyan-blue exhaust contour and broken white core/spark positions to plume phase 1. Isolated rear/body only, transparent, no mast/front/person/cannon/text."
+      },
+      "reason": "Replace raised near-wall rear with open-deck registered frame"
+    },
+    {
+      "file": "rear-f2.png",
+      "previous": {
+        "source": "generated_images/exec-49f57666-f036-4b16-8e9e-ee478d3b5387.png",
+        "size": [
+          1607,
+          979
+        ],
+        "prompt": "Edit Red rear-f0: preserve all rigid hull/deck/platform/engine details; only change blue-cyan exhaust to slightly fuller phase 2 with varied white-hot wisps and fine spark placement. Transparent isolated rear/body."
+      },
+      "reason": "Replace raised near-wall rear with open-deck registered frame"
+    },
+    {
+      "file": "rear-f3.png",
+      "previous": {
+        "source": "generated_images/exec-26844e72-81e6-44e9-87de-4b400b8ef989.png",
+        "size": [
+          1608,
+          978
+        ],
+        "prompt": "Edit Red rear-f0 only in exhaust plume: compact fade/recoil, slightly narrowed blue-cyan outer glow and separated white-hot core wisps/sparks. Preserve rigid ship, full transparency and registration."
+      },
+      "reason": "Replace raised near-wall rear with open-deck registered frame"
+    },
+    {
+      "file": "thumbnail.png",
+      "previous": {
+        "source": "generated_images/exec-0ca64fd6-8ea1-47f8-9946-39261ffaf80c.png",
+        "size": [
+          1608,
+          978
+        ],
+        "prompt": "Create complete left-facing static Red Sail / Dragon Rider dock-craft thumbnail from rear-f0, mast-f0, front. Faithfully preserve registration, scale, open deck, engine, hull and red/gold/steel theme. Short forward pole on low main deck just right of raised platform; shaft continues down behind front shell to low deck and foot not on platform. Tall mast central. Full uncropped transparent landscape, static plume. No people, boss imagery, weapons, extra sails, text or watermark.",
+        "notes": "Generated from replacement front. Visual: pole remains at raised platform edge with foot aligned at deck/rail level; no obvious truncation atop platform; ask root for cross-QA."
+      },
+      "reason": "Recompose final new open-deck rear and isolated mast"
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/red.png"
+}

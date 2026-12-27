@@ -1,0 +1,326 @@
+{
+  "coordinateSpace": "Point coordinates are native PNG pixels. Runtime should normalize each full canvas to stern dimensions first, then apply the listed affine.",
+  "formula": "x'=a*x+b; y'=c*y+d. Coefficients map each frame's two listed landmarks to that ship's f0 landmarks.",
+  "review": "Viewed all 4 frames for both ships and maple mast with view_image; decoded PNG RGBA read-only. No pixels changed.",
+  "uncertainty": "Visual landmark estimates ±2-4 px after semantic identification. Every listed sample point has alpha > 0; RGBA values included as proof. Geometry was checked against the visible gold attachment/edge, not chosen from alpha bbox.",
+  "ships": {
+    "lith": {
+      "mastSize": [
+        1619,
+        971
+      ],
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "size": [
+            1620,
+            971
+          ],
+          "upperLeftMount": [
+            762,
+            112
+          ],
+          "lowerLeftHemLandmark": [
+            741,
+            665
+          ],
+          "rgba": {
+            "upper": [
+              253,
+              204,
+              20,
+              253
+            ],
+            "lower": [
+              163,
+              108,
+              10,
+              165
+            ]
+          },
+          "toF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f1.png",
+          "size": [
+            1619,
+            971
+          ],
+          "upperLeftMount": [
+            762,
+            112
+          ],
+          "lowerLeftHemLandmark": [
+            709,
+            641
+          ],
+          "rgba": {
+            "upper": [
+              255,
+              194,
+              12,
+              253
+            ],
+            "lower": [
+              162,
+              91,
+              10,
+              140
+            ]
+          },
+          "toF0": [
+            0.3962,
+            460.0755,
+            1.0454,
+            -5.0813
+          ]
+        },
+        {
+          "file": "sail-f2.png",
+          "size": [
+            1620,
+            971
+          ],
+          "upperLeftMount": [
+            762,
+            112
+          ],
+          "lowerLeftHemLandmark": [
+            709,
+            643
+          ],
+          "rgba": {
+            "upper": [
+              253,
+              198,
+              11,
+              253
+            ],
+            "lower": [
+              163,
+              87,
+              4,
+              255
+            ]
+          },
+          "toF0": [
+            0.3962,
+            460.0755,
+            1.0414,
+            -4.6403
+          ]
+        },
+        {
+          "file": "sail-f3.png",
+          "size": [
+            1619,
+            971
+          ],
+          "upperLeftMount": [
+            762,
+            113
+          ],
+          "lowerLeftHemLandmark": [
+            744,
+            664
+          ],
+          "rgba": {
+            "upper": [
+              253,
+              186,
+              12,
+              253
+            ],
+            "lower": [
+              255,
+              174,
+              2,
+              252
+            ]
+          },
+          "toF0": [
+            1.1667,
+            -127,
+            1.0036,
+            -1.4102
+          ]
+        }
+      ],
+      "f0Targets": {
+        "upperLeftMount": [
+          762,
+          112
+        ],
+        "lowerLeftHemLandmark": [
+          741,
+          665
+        ]
+      },
+      "note": "Upper-left gold ball is a true hardware mount and stays within about 1 px across frames. The lower-left point is the gold-trimmed hem corner, not a separate clasp; it visibly migrates in f1/f2. Two-point affine listed aligns both, but requires severe frame1/2 X compression (~0.396) and frame3 expansion (~1.167), which will distort the sail. For visual quality, prefer lock only the real upper mount (frame1/2 identity with at most y-scale/offset near 1; frame3 y'=y-1) unless the mast truly attaches to the lower hem corner."
+    },
+    "maple": {
+      "mastSize": [
+        1608,
+        978
+      ],
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "size": [
+            1620,
+            971
+          ],
+          "upperLeftSleeveCenter": [
+            402,
+            217
+          ],
+          "lowerLeftSleeveCenter": [
+            402,
+            735
+          ],
+          "rgba": {
+            "upper": [
+              105,
+              36,
+              3,
+              253
+            ],
+            "lower": [
+              98,
+              41,
+              5,
+              253
+            ]
+          },
+          "toF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f1.png",
+          "size": [
+            1619,
+            971
+          ],
+          "upperLeftSleeveCenter": [
+            402,
+            217
+          ],
+          "lowerLeftSleeveCenter": [
+            402,
+            735
+          ],
+          "rgba": {
+            "upper": [
+              97,
+              38,
+              0,
+              253
+            ],
+            "lower": [
+              93,
+              34,
+              0,
+              253
+            ]
+          },
+          "toF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f2.png",
+          "size": [
+            1619,
+            971
+          ],
+          "upperLeftSleeveCenter": [
+            402,
+            217
+          ],
+          "lowerLeftSleeveCenter": [
+            402,
+            735
+          ],
+          "rgba": {
+            "upper": [
+              109,
+              44,
+              1,
+              253
+            ],
+            "lower": [
+              98,
+              42,
+              1,
+              253
+            ]
+          },
+          "toF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f3.png",
+          "size": [
+            1619,
+            971
+          ],
+          "upperLeftSleeveCenter": [
+            402,
+            217
+          ],
+          "lowerLeftSleeveCenter": [
+            402,
+            735
+          ],
+          "rgba": {
+            "upper": [
+              103,
+              43,
+              3,
+              253
+            ],
+            "lower": [
+              97,
+              43,
+              3,
+              253
+            ]
+          },
+          "toF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "f0Targets": {
+        "upperLeftSleeveCenter": [
+          402,
+          217
+        ],
+        "lowerLeftSleeveCenter": [
+          402,
+          735
+        ]
+      },
+      "note": "Both sampled sleeve centers are opaque dark interiors of the gold cuffs, not transparent holes. Visual cuff geometry is stable across all four frames; no per-frame offset/scale correction indicated. 1 px canvas-width difference should be handled by the runtime canvas normalization."
+    }
+  }
+}

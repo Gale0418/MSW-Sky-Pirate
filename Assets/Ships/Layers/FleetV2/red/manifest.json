@@ -1,0 +1,273 @@
+{
+  "id": "red",
+  "version": "FleetV2",
+  "sourceFiles": {
+    "stern": "FleetV1/red/rear-f0.png",
+    "mast": "FleetV1/red/mast-f0.png",
+    "bow": "FleetV1/red/front.png"
+  },
+  "assetDimensions": {
+    "stern.png": {
+      "width": 1608,
+      "height": 978,
+      "bytes": 972138
+    },
+    "mast.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 324435
+    },
+    "sail-f0.png": {
+      "width": 1610,
+      "height": 977,
+      "bytes": 550813
+    },
+    "sail-f1.png": {
+      "width": 1610,
+      "height": 977,
+      "bytes": 580621
+    },
+    "sail-f2.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 513086
+    },
+    "sail-f3.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 569809
+    },
+    "bow.png": {
+      "width": 1572,
+      "height": 1001,
+      "bytes": 476875
+    }
+  },
+  "assets": {
+    "stern": {
+      "source": "FleetV1/red/rear-f0.png",
+      "prompt": "固定紅海軍船尾：移除焰尾，保留紅色甲板、鉚釘裝甲船身、左前平臺與引擎外殼，補成緊湊實心延伸船殼及合理透視曲線；常規港口龍騎海軍裝甲風格，不要Boss戰利品；不加桅杆帆。",
+      "qa": "焰尾移除；甲板、引擎外殼、平臺仍在；底部船殼有曲線。"
+    },
+    "mast": {
+      "source": "FleetV1/red/mast-f0.png",
+      "prompt": "保持原尺寸和位置，去除紅帆布，保留兩支淺木桅杆、金帽套環、全部白色索具與紅色小配件；帆區透明，無灰影。",
+      "qa": "目視帆已去除、索具完整；輸出1609x977，來源1609x978，高度差1px。"
+    },
+    "bow": {
+      "source": "FleetV1/red/front.png",
+      "method": "byte-copy, unchanged."
+    },
+    "sailFrames": [
+      {
+        "file": "sail-f0.png",
+        "source": "FleetV1/red/mast-f0.png",
+        "prompt": "從原 mast 完整畫布分離既有紅色帆布，保留紅色布紋與白色羽狀尾端，移除桅杆、金帽、金屬件、索具；添加低調緋龍港紅海軍龍騎徽記，作一般艦隊而非 Boss 裝備。保持原帆位置、剪影與透明背景。",
+        "qa": "帆四幀均為紅色布料與白色羽尖，幀間有布褶變化；工具預覽曾顯示金色龍騎徽記，但實際copy落盤圖的目視版本為純紅布紋，需主代理pixel QA確認帆材是否有足夠區域特色。"
+      },
+      {
+        "file": "sail-f1.png",
+        "source": "sail-f0.png",
+        "prompt": "保持frame0帆剪影、錨點、布紋與白色羽狀尖端，僅中央布面輕微鼓風，尾端略向下彎。",
+        "qa": "帆四幀均為紅色布料與白色羽尖，幀間有布褶變化；工具預覽曾顯示金色龍騎徽記，但實際copy落盤圖的目視版本為純紅布紋，需主代理pixel QA確認帆材是否有足夠區域特色。"
+      },
+      {
+        "file": "sail-f2.png",
+        "source": "sail-f0.png",
+        "prompt": "保持frame0帆剪影、錨點、布紋與白色羽狀尖端，布面微收、尾端略向上捲並加入柔和斜褶。",
+        "qa": "帆四幀均為紅色布料與白色羽尖，幀間有布褶變化；工具預覽曾顯示金色龍騎徽記，但實際copy落盤圖的目視版本為純紅布紋，需主代理pixel QA確認帆材是否有足夠區域特色。"
+      },
+      {
+        "file": "sail-f3.png",
+        "source": "sail-f0.png",
+        "prompt": "保持frame0帆剪影、錨點、布紋與白色羽狀尖端，短陣強風拉緊布面並使尾尖略向上翻，加入淺斜褶。",
+        "qa": "帆四幀均為紅色布料與白色羽尖，幀間有布褶變化；工具預覽曾顯示金色龍騎徽記，但實際copy落盤圖的目視版本為純紅布紋，需主代理pixel QA確認帆材是否有足夠區域特色。"
+      }
+    ]
+  },
+  "landmarksApprox": {
+    "coordinateSpace": "source red rear/mast canvas approx 1608x978",
+    "platformTopCenter": [
+      310,
+      600
+    ],
+    "engineExitCenter": [
+      1205,
+      635
+    ],
+    "mastBottom": [
+      855,
+      838
+    ],
+    "sailAttachments": {
+      "upperLeft": [
+        880,
+        230
+      ],
+      "lowerLeft": [
+        890,
+        530
+      ],
+      "trailingUpper": [
+        1080,
+        300
+      ],
+      "trailingMid": [
+        1260,
+        390
+      ],
+      "trailingLower": [
+        1345,
+        455
+      ]
+    }
+  },
+  "registration": {
+    "stern": "output 1608x978, same as rear",
+    "mast": "1px height difference from source",
+    "sails": "outputs around 1609-1610x977; generated sail silhouette approximately 1.7x source bounds and left/up shifted. Estimate normalize sx=.55, sy=.54, translate x≈+530,y≈+150 to map bounding box; not verified at pixel level."
+  },
+  "qaIssues": [
+    "Tool preview and saved output appear materially different: preview shows large gold dragon-rider crest, copied PNG appears plain woven red cloth. Parent pixel-QA should inspect source bytes and decide if to keep/regenerate motif."
+  ],
+  "thumbnailPrompt": "Create one complete polished game asset thumbnail of the assembled Red-region sampan. Reference roles: V1 thumbnail only as full transparent canvas/composition and overall scale guide; FleetV2 red stern for rear curved hull/deck; FleetV2 red bow for near/front shell; FleetV2 red mast for static rigging; FleetV2 red sail-f0 for the regional sail. Use the new FleetV2 hull and compact solid flat deck platform, retaining the updated curved aft profile. Red Dragon Harbor identity: crimson naval dragon-rider armor details, orderly red navy trim, subtle scale embossing and a small non-boss dragon crest/banner worked into the sail or hull ornament, gold/brass edging, practical rather than legendary/boss loot. Give the sail a distinct angular pennant-like dragon-wing silhouette and visible stitched panel details matching the sail reference. Keep the tiny engine flame at the same aft outlet and scale as the old thumbnail. Preserve canvas, ship placement, orientation, proportions, and sprite-art style; transparent background, no crop, no resize, no repositioning. Only the ship, no people, no cannons or gun turrets, no text or frame. Integrate layers naturally without doubled mast/sail.",
+  "thumbnailSourceFilename": "generated_images/exec-9e489d7b-d56c-4a58-bd8a-081bd0ed433b.png",
+  "thumbnailDimensions": {
+    "width": 1608,
+    "height": 978
+  },
+  "thumbnailTransparencyEditPrompt": "Edit this existing Red Dragon Harbor ship thumbnail only to make the background truly transparent. Preserve the entire sampan artwork including the gold dragon emblem, red dragon-wing pennant sail, curved red hull, deck, small engine flame, colors, details, position, orientation, proportions, and complete full canvas as faithfully as possible. The gray checkerboard is a fake opaque background and must be entirely removed to alpha transparency; no checker pattern, white or red halo, matte, or other background. Keep the ship and blue engine flame opaque with clean antialiased edges. Do not crop, resize, shift, simplify, or redesign. Add no objects, text, people, cannons, or frame. Output a PNG with real transparency.",
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1572,
+      "height": 1001,
+      "sha256": "ac0b8870acd7ffcc35e53d553ce67ee69358aa89b14ba74778e7842d0d4fadc6"
+    },
+    {
+      "file": "mast.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "6bf076b436edb7ed31654f6497fe509c59c159334fab9dc8a759905b1918ed6a"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1610,
+      "height": 977,
+      "sha256": "b6f367d062a665653d503b96c6bfbbd7d738b9f561469f9f42272d1311ecc54e"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1610,
+      "height": 977,
+      "sha256": "0a0e34adb1deb7dda04dc86fd9f755f047f82765981a9f17f08fddbfa7b9b56a"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "55bad2dc5cbdc653b9894b795fb8859844903670aef33f5f83fc7d09a5e39036"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "8cae673645fb84e685edf25d82dd452c6a9da589584179af880e3b8e730a7664"
+    },
+    {
+      "file": "thumbnail.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "bc53d79f701fb4053c6bc19eec1489f721181acee57d68a69c7622025abff72b"
+    },
+    {
+      "file": "../../SharedHullV3/red/rear.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "640e02da276aa7043cfa550cc4df794696103bb3273ad8a7f40ab83007c64526"
+    }
+  ],
+  "currentStern": {
+    "file": "../../SharedHullV3/red/rear.png",
+    "ruid": "2d7b5355ddfc4927ba59075b867acbb4",
+    "width": 1608,
+    "height": 978,
+    "sha256": "640e02da276aa7043cfa550cc4df794696103bb3273ad8a7f40ab83007c64526",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  },
+  "currentMast": {
+    "file": "mast-v3.png",
+    "ruid": "2354ed6e105f4ffaab530904b104852f",
+    "width": 1609,
+    "height": 977,
+    "sha256": "32be09d1c85333bfb7ae91b8704411bc66936206a967813e204c3ecfed6e964f",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only",
+    "provenance": "generated-a.json"
+  },
+  "currentSails": [
+    {
+      "file": "sail-v3-f0.png",
+      "ruid": "9e11be01a6fe481eb0bc382cef319d9b",
+      "width": 1609,
+      "height": 977,
+      "sha256": "8a50051ed748d07514708601642314af013c3f66185dd173e58398c28d3cd75a",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f1.png",
+      "ruid": "1803a047e05f4194b35f4893304db7fc",
+      "width": 1609,
+      "height": 977,
+      "sha256": "f8bcf4e8767919f84a1a19be87f637e4ef713435e91e4e4b6eae65496386208b",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f2.png",
+      "ruid": "a76255c4972340579311de7ca06d611c",
+      "width": 1609,
+      "height": 977,
+      "sha256": "a90fd2e42bb045b458126cb9258a9078078dced97084b744bbf7711e50a0329f",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f3.png",
+      "ruid": "69f350e45d6245e58702d1b7ef1fd5bf",
+      "width": 1610,
+      "height": 977,
+      "sha256": "604ef537c5eb5be2415b321d26868e61ea8debe080d4d224c8134eb77f9e9380",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 1,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 85.483
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "files": {
+    "stern": {
+      "path": "../../SharedHullV3/red/rear.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    }
+  }
+}

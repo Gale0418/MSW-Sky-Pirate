@@ -1,0 +1,42 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: MapleStory Worlds rear ship sprite skin\nInput images: Image 1 is the exact edit target and sole geometry master. Image 2 is color/material inspiration only; do not use its hull or deck geometry.\nPrimary request: Create the red ship skin as a very localized surface edit of Image 1.\nScene/backdrop: preserve the transparent background and original framing.\nAbsolute geometry invariant: Preserve Image 1's composition and every structural boundary. The very large continuous brown wood-plank expanse across the center and lower half, all the way down to the curved bottom outline, is the mother DECK surface and must stay the same warm wooden deck color and shape. Do not turn any part of that broad planked surface into a hull side or red exterior wall. Do not add a near-side outer hull, shell, band, cladding or front wall. Keep the entire deck and curved bottom unchanged.\nOnly allowed visual edits:\n1) recolor the narrow far-side vertical gunwale/wall strip behind the deck (the thin upper band running along the top back edge) to rich ruby red with gold edging and small silver braces, inspired by Image 2; keep its existing shape and position;\n2) recolor existing engine ring/casing surfaces around the core to red, gold and restrained silver while keeping the core's exact center, size, exposed area and joint unchanged;\n3) recolor existing two tail fin surfaces red with ivory tips and gold trim, while keeping their exact outlines and engine attachment.\nStyle: polished MapleStory cartoon sprite, bold dark outline, bright controlled highlights, consistent with Image 2.\nCanvas: preserve transparent 1608x978 canvas and exact source object alignment, scale, orientation, perspective and transparent margins.\nConstraints: change only surface colors/details on the far-side wall strip, engine casing and the two existing fins. Preserve the full mother wooden deck intact.\nAvoid: recoloring, covering, shortening or narrowing any deck plank; any red area on the broad center/lower deck; new hull side or near-side wall; changing the curved bottom; copying Image 2's deck platform, hull, rails or other geometry; added platform, bow, cannon, mast, sail, flame, smoke, characters, water, background, text, logo, watermark; stretch, crop, resize or reposition.",
+  "revision": "geometry-corrected",
+  "image": {
+    "alphaBoundsExclusive": [
+      105,
+      37,
+      1548,
+      960
+    ],
+    "height": 978,
+    "bytes": 718917,
+    "width": 1608,
+    "sha256": "640E02DA276AA7043CFA550CC4DF794696103BB3273AD8A7F40AB83007C64526"
+  },
+  "superseded": {
+    "bytes": 729741,
+    "height": 979,
+    "note": "Initial variant rejected for converting lower deck into a hull wall; replaced by this localized edit.",
+    "width": 1607,
+    "sha256": "61B8B15CBC18B143940D2753AB35F3B660EDA23AD88CE74991DEE2F5418D2468"
+  },
+  "source": {
+    "image1Role": "Only geometry master and edit target",
+    "image2Role": "Palette/style reference from manifest currentStern",
+    "image1": "Assets/Ships/Layers/SharedHullV3/rear-mother.png",
+    "image2": "Assets/Ships/Layers/FleetV2/red/stern-v5.png",
+    "generationPath": "generated_images/exec-b49f50e6-622c-4885-be35-c95632a2da17.png"
+  },
+  "review": "Visual inspection confirms full continuous warm-wood center/lower deck and curved bottom preserved; red treatment is limited to far-side wall, engine casing, and existing fins. Canvas matches mother at 1608x978. No near-side shell, platform, cannon, mast, sail, flame, smoke, or people.",
+  "assetId": "red",
+  "file": "Assets/Ships/Layers/SharedHullV3/red/rear.png",
+  "resource": {
+    "subcategory": "object",
+    "md5": "9d73436201c0e9686612e1bc8e32d0fb",
+    "name": "Red Ship Rear Skin",
+    "category": "sprite",
+    "ruid": "2d7b5355ddfc4927ba59075b867acbb4",
+    "metadataReadbackConfirmed": true,
+    "windowsModBytes": 718996
+  }
+}

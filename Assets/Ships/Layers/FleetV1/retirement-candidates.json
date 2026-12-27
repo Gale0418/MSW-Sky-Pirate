@@ -1,0 +1,1688 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-20",
+  "status": "retired_after_native_validation",
+  "scope": {
+    "included": "All PNG and JSON files under Assets/Ships, except Assets/Ships/Layers/FleetV1/** and the three approved EreveReview master PNGs.",
+    "excluded": [
+      "Assets/Ships/Layers/FleetV1/** (new FleetV1 production-candidate assets and metadata)",
+      "Assets/Ships/Layers/EreveReview/rear-body-v4.png (approved geometry master)",
+      "Assets/Ships/Layers/EreveReview/mast-sail-v2.png (approved geometry master)",
+      "Assets/Ships/Layers/EreveReview/front-shell-v2.png (approved geometry master)"
+    ],
+    "limitations": "This is an asset/tests literal-reference inventory only. Parent/pipeline perform runtime reference audit; do not delete any candidate until those audits and Maker resource references are reconciled."
+  },
+  "candidateCount": 86,
+  "candidateAssets": [
+    {
+      "path": "Assets/Ships/Animations/engine-1.png",
+      "bytes": 50476,
+      "sha256": "f10bf461e429961e37f4e450f75575de1ecd8a1276d2c3b1e0c7a39a3d94df90",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-2.png",
+      "bytes": 105611,
+      "sha256": "f7ed9719ffe62819641948085ed208bc2f2d25f0fd0c1a2e73482bb49ffd3861",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-3.png",
+      "bytes": 131012,
+      "sha256": "492c30bf888960ced5c0572c736b4c459fc2bf03fb9775e9d4be94a38893ba7d",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-4.png",
+      "bytes": 85961,
+      "sha256": "b392a2174ba969bebc1b57304f02c34c707c00e37908c3e0665f5a0f67d38ec4",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-strip-v1.png",
+      "bytes": 532664,
+      "sha256": "ea66600ba22cd793f3adfa363a97189716f94f5e69b0a5ad99b82f3524eb8b2e",
+      "kind": "png",
+      "dimensions": {
+        "width": 2172,
+        "height": 724,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-strip-v2.png",
+      "bytes": 447281,
+      "sha256": "88c46eb0596b81764dda59b3cea9e0da062cd4f971d742129fdf0297a78fa8d5",
+      "kind": "png",
+      "dimensions": {
+        "width": 2172,
+        "height": 724,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-v2-1.png",
+      "bytes": 74599,
+      "sha256": "69b57a160591e8db39bf43be1fc21db5f34b9db7e210713c3103f0b4546e77cc",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-v2-2.png",
+      "bytes": 81350,
+      "sha256": "bfdd9c17d550d821cb2c62a697d3bec66e323f89e9b0176809f6562b2cc03441",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-v2-3.png",
+      "bytes": 84950,
+      "sha256": "29aa76f2135efd3873ee68faed6680ea8e5d54edd23808138f60a5cf70708d30",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/engine-v2-4.png",
+      "bytes": 80471,
+      "sha256": "39a8530436809ad63b81b2102e8700783b6f5d98b74b546f751975cb8dd61f17",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/gear-1.png",
+      "bytes": 221805,
+      "sha256": "7c43766fbed7c596d4c5a30ef4b5288c3a7ef7450fa67ee4cbcc99e8331a90dc",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/gear-2.png",
+      "bytes": 224922,
+      "sha256": "22c3292a236792dc304d5ba0d3cc5412bf859e0c574e4965101c54fe38ec1e2f",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/gear-3.png",
+      "bytes": 223097,
+      "sha256": "3d16f24d831d5288e6b7332787da965ad1f066fbd4f234ebe986550aed23db6c",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/gear-4.png",
+      "bytes": 220782,
+      "sha256": "ffe7497b97d74174619b81d58f2ec306a7707204b69260645999eb5227052ec8",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/gear-strip-v1.png",
+      "bytes": 1157997,
+      "sha256": "87c8327aec69917c26f197ff1ad1fa5f7b9d926dfd66d3a0f3c282337b2ae1fc",
+      "kind": "png",
+      "dimensions": {
+        "width": 2172,
+        "height": 724,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/gear-strip-v2.png",
+      "bytes": 1143516,
+      "sha256": "06bcd3e7882e97f21ce15fc2764751632191eb12cb761b367c27fa1f7ea759c0",
+      "kind": "png",
+      "dimensions": {
+        "width": 2172,
+        "height": 724,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/gear-v2-1.png",
+      "bytes": 210722,
+      "sha256": "aeb5656516a8d33d936ad0a857b25179b7af80b0efb61743a92e70ae2c885215",
+      "kind": "png",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-f0.png",
+      "bytes": 1028016,
+      "sha256": "e63eae6cdd0fa2f24bba30e4801ad234f5dc221a3978d1215b00921aee7fadd5",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-f1.png",
+      "bytes": 1042282,
+      "sha256": "e1696a691ada292ff7af5b0217db7a8234714db629e3ace48288eef0507d12ea",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 978,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-f2.png",
+      "bytes": 1042933,
+      "sha256": "1b11c264313c212708e3e8d59c854461f40109a451cfd6c2f20f5643b8d7b64d",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-f3.png",
+      "bytes": 1039748,
+      "sha256": "c4a3ef78f9b1fb018fc9b7ad40b2e043016a6b08156e3fa48305d209782c5a78",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-perspective-concept.png",
+      "bytes": 1028016,
+      "sha256": "e63eae6cdd0fa2f24bba30e4801ad234f5dc221a3978d1215b00921aee7fadd5",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-perspective-prompt.json",
+      "bytes": 2346,
+      "sha256": "af0dcafb9690286bfd48091ff127c6a0bc75f55bcdcc9091333d046b8d488c16",
+      "kind": "json"
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-solid-platform-concept.png",
+      "bytes": 1021016,
+      "sha256": "405a8b686410f3ddd9e685865fed92f238085e6d7ba9bd69d49b25a98f80aae4",
+      "kind": "png",
+      "dimensions": {
+        "width": 1610,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-solid-platform-prompt.json",
+      "bytes": 1713,
+      "sha256": "2ddc3295de6447d67cd14bba5ced5e0f32c73fd95b9d4d32947b750bb6a6497f",
+      "kind": "json"
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-three-point-review.json",
+      "bytes": 2737,
+      "sha256": "d63e1e6e0fa1f27c6c9672fcd2259ea77684267f031b4fec6706766e93cf4cec",
+      "kind": "json"
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/ereve-three-point-review.png",
+      "bytes": 1040677,
+      "sha256": "ca5cc7efe35ed4ff2d6262d5628d1c40b344462f457325740134c4e106c54f10",
+      "kind": "png",
+      "dimensions": {
+        "width": 1610,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/gear-f0.png",
+      "bytes": 1076090,
+      "sha256": "b01982fb84f4439ea45e31aaedef994d83152e78e6e958da733538196b28a2d6",
+      "kind": "png",
+      "dimensions": {
+        "width": 1717,
+        "height": 916,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/gear-f1.png",
+      "bytes": 1074420,
+      "sha256": "45ae52178a619052bf06778555b0d9a1875557339d356f386d5f11c87020956f",
+      "kind": "png",
+      "dimensions": {
+        "width": 1717,
+        "height": 916,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/gear-f2.png",
+      "bytes": 1077864,
+      "sha256": "ac1613d050266266e5ac4f664f12bacdca64a5a9e9feca31e7bed684ce08d73e",
+      "kind": "png",
+      "dimensions": {
+        "width": 1717,
+        "height": 916,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/gear-f3.png",
+      "bytes": 1082011,
+      "sha256": "1bef3dcd46f0af01dabaa00dd92ca8d22c5ced504c87ce47ede99362cb502a96",
+      "kind": "png",
+      "dimensions": {
+        "width": 1717,
+        "height": 916,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/manifest-ereve.json",
+      "bytes": 6829,
+      "sha256": "538ca60918cfe9734de0a58700a2e0aa8b6a205f87cfd2df257961cf15581b7d",
+      "kind": "json",
+      "ruidReferences": [
+        "be1343bcbd6342f9ad23ada3b6864145",
+        "06af7ab5701941fcb42f64aa8843c5b3",
+        "90e16649289745f1a3f1a4b36729155a",
+        "ea7e28472cb0469480a5bf93ff880a1a"
+      ]
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/manifest-gear.json",
+      "bytes": 2770,
+      "sha256": "dbf2d0388bb10033679b59eb5f9ca918c25d8b19ec74105728d8d6c355717824",
+      "kind": "json",
+      "ruidReferences": [
+        "34309dbf19c741b4b17fd62b0958dae1",
+        "d5d20d1beca2428b97c17cbafc987e7c",
+        "1b9f8552d15d490eae7e893f7f27385b",
+        "40edd695f18b4d718675d9a6b49759b2"
+      ]
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/manifest-small_sampan-candidate.json",
+      "bytes": 371,
+      "sha256": "cf4200e303a655ee5f02305b7b31decf809008bea2dddaa4d5f5e63bc511f299",
+      "kind": "json",
+      "ruidReferences": [
+        "291cb269af6d415593c468b36aa16300",
+        "8747f728929a4b379bcc58a880ee0522",
+        "aee3c13209fd421a84c0e0009bad1626",
+        "cb958b305f44489c8dc15c543fd9bf2e"
+      ]
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/small_sampan-f0.png",
+      "bytes": 1016827,
+      "sha256": "0dfbd1c11a58a93355e96f9c3faf952ae15d65528d91472a8fc35d6f0717fabd",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/small_sampan-f1.png",
+      "bytes": 1006867,
+      "sha256": "d4a2298746ece4f25b74067fc12f70c13dc903a464da7637198868c93a538728",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/small_sampan-f2.png",
+      "bytes": 1006247,
+      "sha256": "12a30d6f9fb9fca2eaf28ee3305dc4866de4d377303c497c90b02dfebe333d67",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/Hull/small_sampan-f3.png",
+      "bytes": 1002087,
+      "sha256": "ab43f55ba20f708b7fede4cd2a19c9a5fe7549a2c10f701ad0be3d4cfa7f016e",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 978,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Animations/pixel-qa-v2-resources.json",
+      "bytes": 1533,
+      "sha256": "cf8c5967cc4b6fab4871478fba2413e3d4fb5acbdc4dd6928c98cb54304e666f",
+      "kind": "json",
+      "ruidReferences": [
+        "ac55175921384eea94f19e8ed2ab8622",
+        "48a43b8c6c824590ac4e66c729153fa2",
+        "313812596a09420798b300f51df4aff8",
+        "85cc3c0f52ac44b5939e20f1be27627f",
+        "d2f09e02f0404d8aaa66230f40512b8a"
+      ]
+    },
+    {
+      "path": "Assets/Ships/aqua-front-v2.png",
+      "bytes": 690663,
+      "sha256": "9ddafab2b9d4c4dd6414b787f491e6be6b418220cde39dadba765e6c3d608850",
+      "kind": "png",
+      "dimensions": {
+        "width": 1446,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/aqua-unarmed-v2.png",
+      "bytes": 1126665,
+      "sha256": "35dfb151552856d9f58040853426a5fd63ebf8ac7ef3ec4fde75ef1109339e27",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/aqua-unarmed-v3.png",
+      "bytes": 1110078,
+      "sha256": "5cbe43b907a4442fa87c072efa5ef256f0b4237db421c37d51c44bf5d71789aa",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/edelstein-front-v2.png",
+      "bytes": 700444,
+      "sha256": "d319dbd83989ac96c297446642d8619da6d6c24cba04830eeae0b33689fe18d4",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/edelstein-unarmed-v2.png",
+      "bytes": 1124394,
+      "sha256": "246ffb197adc5416d4388fb239db6dacb49a91228924f55e1c6d57911bc7a04d",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/ereve-front-v2.png",
+      "bytes": 687521,
+      "sha256": "9c98910554dd19836be24d0c99108510b1adbb39178db7ba8f48e369045f9b02",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/ereve-unarmed-v2.png",
+      "bytes": 1130970,
+      "sha256": "39fd0e7df96f808b7ca644aa7036d4582b794fdad2cee1e31d073f485423c5b2",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/forest-front-v1.png",
+      "bytes": 577950,
+      "sha256": "8bdf1c0173b2d6418606fa1013d4c12ffbc5c55bac26786d476fde72186e624f",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/forest-unarmed-v2.png",
+      "bytes": 904058,
+      "sha256": "9ce7188a18b50090b3845473f31dd7f9a531ea1c715746bea0d6de117b4c2af8",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/forest-v1.png",
+      "bytes": 996282,
+      "sha256": "9666329f1af9e89d83279f84c2b9da0d34661b92e98393d90425867bf43226ae",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/gear-front-v1.png",
+      "bytes": 626806,
+      "sha256": "fcdc8b48f447aa84b8e5c04ccab92cfcab27769ad9b61f38e90bbd56d78c8bf1",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/gear-unarmed-v2.png",
+      "bytes": 864807,
+      "sha256": "d688382597b5582653c4b33336f7453ffa1ade0484a7a313467e6146932b4b92",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/gear-v1.png",
+      "bytes": 967047,
+      "sha256": "0af13472fab8e425b6a733e4962c64efb9377693c846894be2b72cc2129df391",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/herbtown-front-v2.png",
+      "bytes": 656386,
+      "sha256": "6b1b59c82867bff85b5fbfb39491ddf56579e10d99636934a87d8d28587387ad",
+      "kind": "png",
+      "dimensions": {
+        "width": 1446,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/herbtown-unarmed-v2.png",
+      "bytes": 1138965,
+      "sha256": "45974e3b5d2b925ac3e4226d2bcb066631c1de962edc01edb636a3c34f282186",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/assembly-preview.json",
+      "bytes": 1513,
+      "sha256": "a141336ff9c34c0d8c7fd9ee43a10764e6ad059c289fba97703744b0ebe52b81",
+      "kind": "json",
+      "ruidReferences": [
+        "c8cf1548fc05448dbb24f1f5ac468204",
+        "5fbd119b60784933ad91f1b393786940",
+        "77027e2bf63c4f4ab609782fe0837654"
+      ]
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/front-shell-v1.png",
+      "bytes": 656580,
+      "sha256": "5ef14756302a401549217d1759413468c9edccb1f9bc2500405e6e66b653acf6",
+      "kind": "png",
+      "dimensions": {
+        "width": 1610,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/mast-sail-v1.png",
+      "bytes": 391985,
+      "sha256": "8d80c49ad5864bcd46eb31548751b2aab027420822e383c5c0821418f58e1790",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 977,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/prompts.json",
+      "bytes": 11133,
+      "sha256": "7c6ae9b653d63b1976e1f4950baf5aab8f35c5433675f01bd1be4ff002cfd443",
+      "kind": "json"
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/QA.json",
+      "bytes": 630,
+      "sha256": "902e48953e453e90ae754f53de2b7e764b3df168b648c54c4d4aba7f116797b7",
+      "kind": "json"
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/rear-body-v2.png",
+      "bytes": 739665,
+      "sha256": "6ccc2fd1d2e925163607616de145385c6d7c7bf63e821144ba9c517effe5a27a",
+      "kind": "png",
+      "dimensions": {
+        "width": 1609,
+        "height": 978,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/rear-body-v3.png",
+      "bytes": 741684,
+      "sha256": "4b6b0063856c088acf12f97718b2bf51cec10027bee84bbe012512ee59d599ed",
+      "kind": "png",
+      "dimensions": {
+        "width": 1608,
+        "height": 978,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/rear-body-v4.json",
+      "bytes": 2170,
+      "sha256": "e6430942f7196a2797d488588a679b93cbda9f34cfc8d1ec0730cae3bb25f64e",
+      "kind": "json",
+      "ruidReferences": [
+        "c8cf1548fc05448dbb24f1f5ac468204"
+      ]
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/review-status.json",
+      "bytes": 939,
+      "sha256": "75afd2b05b2745d57a10d84c81608376c01e6a04ac3402d06c52815918656083",
+      "kind": "json"
+    },
+    {
+      "path": "Assets/Ships/Layers/EreveReview/uploaded-ruids.json",
+      "bytes": 268,
+      "sha256": "5f58d19566d2d4bdc52b0fc02d9cba5245fa793d388cb57a64dcb55651b8a1c8",
+      "kind": "json",
+      "ruidReferences": [
+        "96de6f0594cf4343ad5b485faa497942",
+        "5fbd119b60784933ad91f1b393786940",
+        "77027e2bf63c4f4ab609782fe0837654"
+      ]
+    },
+    {
+      "path": "Assets/Ships/leafre-front-v2.png",
+      "bytes": 704554,
+      "sha256": "b9b40fcddbd2b57478ae32bb766ab68e3532e41294b7312d1aa976f1658a7ad7",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/leafre-unarmed-v2.png",
+      "bytes": 1076381,
+      "sha256": "795aad538ab5f7798dd1e5ca2b024d87787646e0174eefcf5dd6f22cf7f727bf",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/leafre-unarmed-v3.png",
+      "bytes": 1080460,
+      "sha256": "d635bf16700f378bbdecb599d6e0004e76d8da56b6050ae132f8d6f7ac7a0f60",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/lith-front-v2.png",
+      "bytes": 650366,
+      "sha256": "492caea614da109dcd0e634645e0ac3c4cf2ad2aee47d971aa9bd3a7d5f1441e",
+      "kind": "png",
+      "dimensions": {
+        "width": 1446,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/lith-unarmed-v2.png",
+      "bytes": 1104581,
+      "sha256": "bd7573cfe5a514b1b035d9c92e7384a604df85ba3bfabdcc024196d09866d6d4",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/maple-front-v2.png",
+      "bytes": 743742,
+      "sha256": "23610f361dd0724848cee1f87af40d28b12dd4c482fa33c3fc6a0d66700b0ab4",
+      "kind": "png",
+      "dimensions": {
+        "width": 1446,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/maple-unarmed-v2.png",
+      "bytes": 1201621,
+      "sha256": "1f2475f76f9f8181e2d7638c414e48d949849dfa194ac77b28461cfaf333686b",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/merchant-front-v1.png",
+      "bytes": 641825,
+      "sha256": "429474814dfd498f30eae79fe2e85246ac1bff3bcb0ab875133168481212136b",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/merchant-unarmed-v2.png",
+      "bytes": 1081695,
+      "sha256": "6e4a3baa5932950e4ea63e4ffd01a8808aac1a037466251c60db5a2c7df8150d",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/merchant-v1.png",
+      "bytes": 1197102,
+      "sha256": "31a9ed9782f96298ebf643a32b73ab4e7cc58e9567d96e08e7138231abb0f2a7",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/red-front-v1.png",
+      "bytes": 564274,
+      "sha256": "3bf0470ec95414c5cb9edafda90df87270cba6e86a70d8b5e831b5f47d960dd6",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/red-unarmed-v2.png",
+      "bytes": 908824,
+      "sha256": "bff6aa34d2fdbbe51f64794bf204a1f8a01604381b63a7e9ac98fe1e3cf62006",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/red-v1.png",
+      "bytes": 953381,
+      "sha256": "7ae9af62af176a77d903d5299388ebe691128baf06e1010af82df089817f519f",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/regional-fleet-metadata.json",
+      "bytes": 4751,
+      "sha256": "eafe71b5eddfc590e3f914655964498ef3d097155ca17ad12f5ea016493b79b9",
+      "kind": "json",
+      "ruidReferences": [
+        "a1a7c69e35dd47e19312b877a3407e3a",
+        "90ab86820946481da03cf9880f8c216b",
+        "b5f6db5e931247ae8dda2998d88b22c7",
+        "114e37b9d4ce4c44943cec46abf47a2e",
+        "812ae5f8d061475686b530b4221758b2",
+        "86838173f97140d1911c35bac0cd9b4a",
+        "e3f9ed78cf9843eb8a89644917ab61f9",
+        "4bbf5312bf874748b374af1598be7e5f",
+        "57c58a69edda4cbcb0a4d37d54343ba4",
+        "7ee37e4f9ded46799b17416bd1c9867c",
+        "dab204cbdcee42a2b0ffd86e265e453d",
+        "0bcd576014074af8a07577c97d648148",
+        "4e5ffdf8586045538a5269155463cd56",
+        "956938725e4d4727a49922de598e8b20",
+        "dec6b34416c64b30b0a963e8e9364211",
+        "6e6a662740114e63a438497be867449a",
+        "dcc2126494f6419b958adf78cb4f349d",
+        "28a420168ff64cd58c3c86f45eeac45d",
+        "8407e67f151e42f287915f2e9f946417",
+        "fd2d40ff7b2f41a5b7abdba7e0b50581",
+        "cda97a9749224c4e8a328dec4acc055d",
+        "792898598202459a9086077d979deb03",
+        "e95af32b8eeb4c74b4b27b7c7b4dbc85",
+        "c80b0cda76724d589ec176fdbab6b0b9",
+        "6ee265270f8647d9ac6bb4087e81791f",
+        "598b7aab40a84b779104afc14cecf9b5",
+        "f092246666fd42448c63c43cbc1962ba",
+        "e2f7611a286e46a3993ac5f1c668a704",
+        "7b8eefbe9d10415aa64426770ff29d26",
+        "4a7e7443d936469f9595c84671d8ee98",
+        "0d088190581e4cb0a42c493a4cdce719",
+        "0dfc2d78744d420491ad5537a537b683",
+        "2e83576329394a7095a4381e7e9f9e9a",
+        "0f0a786f79b3422c8a1f042829a4d823",
+        "c2a36c105ca044ff9a711eb7c897d754",
+        "3bfe5b33dbb649c8a975d4c9e2cd2572",
+        "ac55175921384eea94f19e8ed2ab8622",
+        "48a43b8c6c824590ac4e66c729153fa2",
+        "313812596a09420798b300f51df4aff8",
+        "85cc3c0f52ac44b5939e20f1be27627f",
+        "d2f09e02f0404d8aaa66230f40512b8a"
+      ]
+    },
+    {
+      "path": "Assets/Ships/rien-front-v2.png",
+      "bytes": 660020,
+      "sha256": "d68f26771ba00d9a691a5cc3dd3dc1ad40882c31f01fdbdd6634ac2b5c55326b",
+      "kind": "png",
+      "dimensions": {
+        "width": 1446,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/rien-unarmed-v2.png",
+      "bytes": 1144232,
+      "sha256": "cf527b349a397d34ee99bb753efa2bcf5201a6ed26571401c1b70fc3fd25e4a9",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/sky-front-v2.png",
+      "bytes": 701273,
+      "sha256": "a5a9024383ebe6b78f9f0b95de9ca5609c296bd0ebd8f07d598ae1255c7368c8",
+      "kind": "png",
+      "dimensions": {
+        "width": 1446,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/sky-unarmed-v2.png",
+      "bytes": 1162185,
+      "sha256": "42c2b8a840c41feb0c5497f9362417d87efa0c1a7b0193866cdd1c63cbce0779",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/starter-front-v1.png",
+      "bytes": 529783,
+      "sha256": "2ea7d2fb32f2097a483a031ff88c7e5be508ea7ff970d80690179ec2cbf77970",
+      "kind": "png",
+      "dimensions": {
+        "width": 1447,
+        "height": 1087,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/starter-unarmed-v2.png",
+      "bytes": 901134,
+      "sha256": "1c8068ed30f22a5560978c55b222bd1a3bf7a4a4feb8968dd8f78211098db309",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/starter-v1.png",
+      "bytes": 1014142,
+      "sha256": "4b68c4b098bb3af061f75805aecad3688005ff75032093791b184de6e9e13d62",
+      "kind": "png",
+      "dimensions": {
+        "width": 1448,
+        "height": 1086,
+        "colorType": 6
+      }
+    },
+    {
+      "path": "Assets/Ships/unarmed-v2-metadata.json",
+      "bytes": 1018,
+      "sha256": "5ec38d5b04612c8d6478f4afc106721535bad24d03327298fabe59f777a7c1e9",
+      "kind": "json",
+      "ruidReferences": [
+        "a1a7c69e35dd47e19312b877a3407e3a",
+        "90ab86820946481da03cf9880f8c216b",
+        "b5f6db5e931247ae8dda2998d88b22c7",
+        "114e37b9d4ce4c44943cec46abf47a2e",
+        "812ae5f8d061475686b530b4221758b2",
+        "86838173f97140d1911c35bac0cd9b4a",
+        "e3f9ed78cf9843eb8a89644917ab61f9",
+        "4bbf5312bf874748b374af1598be7e5f",
+        "57c58a69edda4cbcb0a4d37d54343ba4",
+        "7ee37e4f9ded46799b17416bd1c9867c"
+      ]
+    }
+  ],
+  "ruidInventory": {
+    "legacyShipHullFrontPairs": {
+      "count": 28,
+      "sourceFiles": [
+        "Assets/Ships/regional-fleet-metadata.json",
+        "Assets/Ships/unarmed-v2-metadata.json"
+      ],
+      "entries": [
+        {
+          "shipId": "small_sampan",
+          "shipName": "小風帆",
+          "hullRuid": "a1a7c69e35dd47e19312b877a3407e3a",
+          "frontRuid": "90ab86820946481da03cf9880f8c216b",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "forest",
+          "shipName": "森芽號",
+          "hullRuid": "b5f6db5e931247ae8dda2998d88b22c7",
+          "frontRuid": "114e37b9d4ce4c44943cec46abf47a2e",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "red",
+          "shipName": "赤帆號",
+          "hullRuid": "812ae5f8d061475686b530b4221758b2",
+          "frontRuid": "86838173f97140d1911c35bac0cd9b4a",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "gear",
+          "shipName": "齒輪號",
+          "hullRuid": "e3f9ed78cf9843eb8a89644917ab61f9",
+          "frontRuid": "4bbf5312bf874748b374af1598be7e5f",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "merchant",
+          "shipName": "行商號",
+          "hullRuid": "57c58a69edda4cbcb0a4d37d54343ba4",
+          "frontRuid": "7ee37e4f9ded46799b17416bd1c9867c",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "sky",
+          "shipName": "星航號",
+          "hullRuid": "dab204cbdcee42a2b0ffd86e265e453d",
+          "frontRuid": "0bcd576014074af8a07577c97d648148",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "maple",
+          "shipName": "蝸殼號",
+          "hullRuid": "4e5ffdf8586045538a5269155463cd56",
+          "frontRuid": "956938725e4d4727a49922de598e8b20",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "lith",
+          "shipName": "緞帆號",
+          "hullRuid": "dec6b34416c64b30b0a963e8e9364211",
+          "frontRuid": "6e6a662740114e63a438497be867449a",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "ereve",
+          "shipName": "羽翼號",
+          "hullRuid": "dcc2126494f6419b958adf78cb4f349d",
+          "frontRuid": "28a420168ff64cd58c3c86f45eeac45d",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "rien",
+          "shipName": "雪港號",
+          "hullRuid": "8407e67f151e42f287915f2e9f946417",
+          "frontRuid": "fd2d40ff7b2f41a5b7abdba7e0b50581",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "leafre",
+          "shipName": "飛翼號",
+          "hullRuid": "cda97a9749224c4e8a328dec4acc055d",
+          "frontRuid": "792898598202459a9086077d979deb03",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "edelstein",
+          "shipName": "磁核號",
+          "hullRuid": "e95af32b8eeb4c74b4b27b7c7b4dbc85",
+          "frontRuid": "c80b0cda76724d589ec176fdbab6b0b9",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "herbtown",
+          "shipName": "藥露號",
+          "hullRuid": "6ee265270f8647d9ac6bb4087e81791f",
+          "frontRuid": "598b7aab40a84b779104afc14cecf9b5",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        },
+        {
+          "shipId": "aqua",
+          "shipName": "潮尾號",
+          "hullRuid": "f092246666fd42448c63c43cbc1962ba",
+          "frontRuid": "e2f7611a286e46a3993ac5f1c668a704",
+          "sources": [
+            "Assets/Ships/regional-fleet-metadata.json",
+            "Assets/Ships/unarmed-v2-metadata.json"
+          ]
+        }
+      ]
+    },
+    "independentEngineGearUploads": {
+      "individualFrames": [
+        {
+          "assetId": "gear-1",
+          "ruid": "7b8eefbe9d10415aa64426770ff29d26",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/gear-1.png"
+        },
+        {
+          "assetId": "gear-2",
+          "ruid": "4a7e7443d936469f9595c84671d8ee98",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/gear-2.png"
+        },
+        {
+          "assetId": "gear-3",
+          "ruid": "0d088190581e4cb0a42c493a4cdce719",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/gear-3.png"
+        },
+        {
+          "assetId": "gear-4",
+          "ruid": "0dfc2d78744d420491ad5537a537b683",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/gear-4.png"
+        },
+        {
+          "assetId": "engine-1",
+          "ruid": "2e83576329394a7095a4381e7e9f9e9a",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/engine-1.png"
+        },
+        {
+          "assetId": "engine-2",
+          "ruid": "0f0a786f79b3422c8a1f042829a4d823",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/engine-2.png"
+        },
+        {
+          "assetId": "engine-3",
+          "ruid": "c2a36c105ca044ff9a711eb7c897d754",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/engine-3.png"
+        },
+        {
+          "assetId": "engine-4",
+          "ruid": "3bfe5b33dbb649c8a975d4c9e2cd2572",
+          "source": "Assets/Ships/regional-fleet-metadata.json",
+          "file": "Assets/Ships/Animations/engine-4.png"
+        }
+      ],
+      "pixelQaV2": {
+        "engine": [
+          {
+            "assetId": "engine-v2-1",
+            "ruid": "ac55175921384eea94f19e8ed2ab8622",
+            "file": "Assets/Ships/Animations/engine-v2-1.png",
+            "sources": [
+              "Assets/Ships/regional-fleet-metadata.json",
+              "Assets/Ships/Animations/pixel-qa-v2-resources.json"
+            ]
+          },
+          {
+            "assetId": "engine-v2-2",
+            "ruid": "48a43b8c6c824590ac4e66c729153fa2",
+            "file": "Assets/Ships/Animations/engine-v2-2.png",
+            "sources": [
+              "Assets/Ships/regional-fleet-metadata.json",
+              "Assets/Ships/Animations/pixel-qa-v2-resources.json"
+            ]
+          },
+          {
+            "assetId": "engine-v2-3",
+            "ruid": "313812596a09420798b300f51df4aff8",
+            "file": "Assets/Ships/Animations/engine-v2-3.png",
+            "sources": [
+              "Assets/Ships/regional-fleet-metadata.json",
+              "Assets/Ships/Animations/pixel-qa-v2-resources.json"
+            ]
+          },
+          {
+            "assetId": "engine-v2-4",
+            "ruid": "85cc3c0f52ac44b5939e20f1be27627f",
+            "file": "Assets/Ships/Animations/engine-v2-4.png",
+            "sources": [
+              "Assets/Ships/regional-fleet-metadata.json",
+              "Assets/Ships/Animations/pixel-qa-v2-resources.json"
+            ]
+          }
+        ],
+        "gear": [
+          {
+            "assetId": "gear-v2-1",
+            "ruid": "d2f09e02f0404d8aaa66230f40512b8a",
+            "file": "Assets/Ships/Animations/gear-v2-1.png",
+            "sources": [
+              "Assets/Ships/regional-fleet-metadata.json",
+              "Assets/Ships/Animations/pixel-qa-v2-resources.json"
+            ]
+          }
+        ]
+      }
+    },
+    "ereveReviewReferenceRuids": {
+      "masterImages": [
+        "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+        "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+        "Assets/Ships/Layers/EreveReview/front-shell-v2.png"
+      ],
+      "protectedLayerRuids": [
+        {
+          "file": "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+          "ruid": "c8cf1548fc05448dbb24f1f5ac468204",
+          "source": "Assets/Ships/Layers/EreveReview/assembly-preview.json",
+          "status": "reference/preview; exclude from retirement"
+        },
+        {
+          "file": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+          "ruid": "5fbd119b60784933ad91f1b393786940",
+          "source": "Assets/Ships/Layers/EreveReview/assembly-preview.json",
+          "status": "reference/preview; exclude from retirement"
+        },
+        {
+          "file": "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+          "ruid": "77027e2bf63c4f4ab609782fe0837654",
+          "source": "Assets/Ships/Layers/EreveReview/assembly-preview.json",
+          "status": "reference/preview; exclude from retirement"
+        },
+        {
+          "file": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+          "ruid": "5fbd119b60784933ad91f1b393786940",
+          "source": "Assets/Ships/Layers/EreveReview/uploaded-ruids.json",
+          "status": "approved master; exclude from retirement"
+        },
+        {
+          "file": "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+          "ruid": "77027e2bf63c4f4ab609782fe0837654",
+          "source": "Assets/Ships/Layers/EreveReview/uploaded-ruids.json",
+          "status": "approved master; exclude from retirement"
+        }
+      ],
+      "legacyUploadedRuidToReview": [
+        {
+          "file": "Assets/Ships/Layers/EreveReview/rear-body-v3.png",
+          "ruid": "96de6f0594cf4343ad5b485faa497942",
+          "source": "Assets/Ships/Layers/EreveReview/uploaded-ruids.json",
+          "status": "older rear version; review for retirement after confirming no Maker/runtime reference"
+        }
+      ]
+    },
+    "legacyHullManifestRuidEntries": [
+      {
+        "manifest": "Assets/Ships/Animations/Hull/manifest-ereve.json",
+        "shipId": "ereve",
+        "status": "legacy_uploaded_frame_manifest",
+        "frameFiles": [
+          {
+            "file": "Assets/Ships/Animations/Hull/ereve-f0.png",
+            "ruid": "be1343bcbd6342f9ad23ada3b6864145"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/ereve-f1.png",
+            "ruid": "06af7ab5701941fcb42f64aa8843c5b3"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/ereve-f2.png",
+            "ruid": "90e16649289745f1a3f1a4b36729155a"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/ereve-f3.png",
+            "ruid": "ea7e28472cb0469480a5bf93ff880a1a"
+          }
+        ]
+      },
+      {
+        "manifest": "Assets/Ships/Animations/Hull/manifest-gear.json",
+        "shipId": "gear",
+        "status": "uploaded_needs_registration_calibration",
+        "frameFiles": [
+          {
+            "file": "Assets/Ships/Animations/Hull/gear-f0.png",
+            "ruid": "34309dbf19c741b4b17fd62b0958dae1"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/gear-f1.png",
+            "ruid": "d5d20d1beca2428b97c17cbafc987e7c"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/gear-f2.png",
+            "ruid": "1b9f8552d15d490eae7e893f7f27385b"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/gear-f3.png",
+            "ruid": "40edd695f18b4d718675d9a6b49759b2"
+          }
+        ],
+        "warning": "Unaccepted or uncalibrated legacy animation manifest; runtime audit required before retirement."
+      },
+      {
+        "manifest": "Assets/Ships/Animations/Hull/manifest-small_sampan-candidate.json",
+        "shipId": "small_sampan",
+        "status": "UNACCEPTED_OLD_STRUCTURE_CANDIDATE_NOT_ENABLED",
+        "frameFiles": [
+          {
+            "file": "Assets/Ships/Animations/Hull/291cb269af6d415593c468b36aa16300",
+            "ruid": "291cb269af6d415593c468b36aa16300"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/8747f728929a4b379bcc58a880ee0522",
+            "ruid": "8747f728929a4b379bcc58a880ee0522"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/aee3c13209fd421a84c0e0009bad1626",
+            "ruid": "aee3c13209fd421a84c0e0009bad1626"
+          },
+          {
+            "file": "Assets/Ships/Animations/Hull/cb958b305f44489c8dc15c543fd9bf2e",
+            "ruid": "cb958b305f44489c8dc15c543fd9bf2e"
+          }
+        ],
+        "warning": "Unaccepted or uncalibrated legacy animation manifest; runtime audit required before retirement."
+      }
+    ],
+    "replacedFleetLayerUploads": {
+      "count": 34,
+      "entries": [
+        {
+          "shipId": "forest",
+          "file": "front.png",
+          "ruid": "dea6019aa3734617910affa2a945ef8b",
+          "sha256": "f437db85f6d2507e505a8c9db18c8883aecedfbd71bd2fff1acccf20a91fed3e",
+          "bytes": 480120,
+          "reason": "replaced by root-approved template-geometry final front"
+        },
+        {
+          "shipId": "forest",
+          "file": "thumbnail.png",
+          "ruid": "a6cb23ef1e454db6a85b4eadb5b671e8",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by root-reviewed composite using final front; prior PNG was overwritten before byte hash capture"
+        },
+        {
+          "shipId": "red",
+          "file": "front.png",
+          "ruid": "834b49fae3124f74878e3a3843838384",
+          "sha256": "a87e4dfa4889b6fec8a2beb4809f55a9446a859ff24f9fde34fcf621e80f0dcc",
+          "bytes": 495558,
+          "reason": "replaced by root-approved template-geometry final front"
+        },
+        {
+          "shipId": "red",
+          "file": "thumbnail.png",
+          "ruid": "4ccc0aa8fc59416b99f0ef23227b9ded",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by root-reviewed composite using final front; prior PNG was overwritten before byte hash capture"
+        },
+        {
+          "shipId": "merchant",
+          "file": "front.png",
+          "ruid": "f837d00b56ab47dfb6431d1db1a3cf48",
+          "sha256": "8d66ef23b74539672458559da360d2d171208b0806a3a4edb8d5355addd7261b",
+          "bytes": 626575,
+          "reason": "replaced by root-approved template-geometry final front"
+        },
+        {
+          "shipId": "merchant",
+          "file": "thumbnail.png",
+          "ruid": "e8ea50089adc440abb7a60b375e68d3e",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by root-reviewed composite using final front; prior PNG was overwritten before byte hash capture"
+        },
+        {
+          "shipId": "lith",
+          "file": "front.png",
+          "ruid": "02c2da717dde414fb3321e4875b02ca7",
+          "sha256": "556740534b947bb21347e31ca437f6f1b65590623e3353e4679cd41c128ea8c2",
+          "bytes": 421132,
+          "reason": "replaced by cross-QA-approved narrow front shell"
+        },
+        {
+          "shipId": "rien",
+          "file": "front.png",
+          "ruid": "4a14acd15d7c496982a4b120e42a0f1e",
+          "sha256": "7edb8b6e7bd04015fa017d6153004b3601e09bf82c5b7c45eaf172c30da2e09a",
+          "bytes": 521768,
+          "reason": "replaced by cross-QA-approved narrow front shell"
+        },
+        {
+          "shipId": "leafre",
+          "file": "front.png",
+          "ruid": "937090d7adca4dfe87e88d0553bdf202",
+          "sha256": "a5cb99219e9b430611876f88981d0bd046961cc24e864df0518d544948ce9e67",
+          "bytes": 485793,
+          "reason": "replaced by cross-QA-approved narrow front shell"
+        },
+        {
+          "shipId": "edelstein",
+          "file": "front.png",
+          "ruid": "8ebd2b289f994268872fb4e34dc73cf7",
+          "sha256": "82b1fc7be6d2e4b46f592f90f871685f2bdae90475dfeedebd7b7847bb7b57c4",
+          "bytes": 466803,
+          "reason": "replaced by cross-QA-approved narrow front shell"
+        },
+        {
+          "shipId": "herbtown",
+          "file": "front.png",
+          "ruid": "fc56091963b146e2b325e237c6bd4f8a",
+          "sha256": "9052744e1c75283ada6479ef0b3d26d129b933908e611ca139f5aaf4141cdee9",
+          "bytes": 488642,
+          "reason": "replaced by cross-QA-approved narrow front shell"
+        },
+        {
+          "shipId": "aqua",
+          "file": "front.png",
+          "ruid": "88d68ad05b2e4d67bf9afbb42cc9e25b",
+          "sha256": "f7bafa49df5e4b197584bcc078f3ff698349eae7eb10cc21a9970e0a0923cb3e",
+          "bytes": 477917,
+          "reason": "replaced by cross-QA-approved narrow front shell"
+        },
+        {
+          "shipId": "leafre",
+          "file": "rear-f0.png",
+          "ruid": "df212002a46c4d2ca7e347193ec14b65",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "leafre",
+          "file": "rear-f1.png",
+          "ruid": "0aeac857e0ba444c986668aec53ad1da",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "leafre",
+          "file": "rear-f2.png",
+          "ruid": "20929f3c4235430a943422d627b2d432",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "leafre",
+          "file": "rear-f3.png",
+          "ruid": "e204b20e4e9a48918541d37ca001d676",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "edelstein",
+          "file": "rear-f0.png",
+          "ruid": "fcf07a956d1c41f1898b898c76087cef",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "edelstein",
+          "file": "rear-f1.png",
+          "ruid": "08fc24dd2bdf439e99852bb0f0f100db",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "edelstein",
+          "file": "rear-f2.png",
+          "ruid": "cec6436cf89d4274bab135f6d42122a2",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "edelstein",
+          "file": "rear-f3.png",
+          "ruid": "48a2e84ac84d4445a93f328990b23bb3",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "herbtown",
+          "file": "rear-f0.png",
+          "ruid": "ff24611f293a4b4babe06d49df9bd475",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "herbtown",
+          "file": "rear-f1.png",
+          "ruid": "d29ea741591947688b6d1acbf2b1c053",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "herbtown",
+          "file": "rear-f2.png",
+          "ruid": "bc91aa08741147bba1c154044c36736a",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "herbtown",
+          "file": "rear-f3.png",
+          "ruid": "2d1b41fa9e844844b57d95d3566d85a5",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "aqua",
+          "file": "mast-f3.png",
+          "ruid": "f9c892af0b2d4f78a9f127b01c0201bb",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by independently accepted final art 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "rear-f0.png",
+          "ruid": "11a0ac7a00e94e6a98ed21e4fbf07a95",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "rear-f1.png",
+          "ruid": "2a383301212b4ad791def8bfdc9f480f",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "rear-f2.png",
+          "ruid": "b1edb952a72c4233b9735fa9da0ab42b",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "rear-f3.png",
+          "ruid": "2457dc2fb6414c93bdf6667c3b0f95ce",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "mast-f0.png",
+          "ruid": "5646bd8e672b4d28bb8279c272133d0f",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "mast-f1.png",
+          "ruid": "07e1ee838a89493a8af043b8450e94df",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "mast-f2.png",
+          "ruid": "3c1529a006da46bb84e31a0f654943a1",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "mast-f3.png",
+          "ruid": "fc1f1fad8a5d4215acab92dc5b4f3ad6",
+          "sha256": null,
+          "bytes": null,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        },
+        {
+          "shipId": "red",
+          "file": "thumbnail.png",
+          "ruid": "9a016751a825484ca11258e02d4b45ea",
+          "sha256": "7a752711a49ad9b8eb5d043fe566cbe27aec21c24d1ea893fe87c1e438515678",
+          "bytes": 1066698,
+          "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+        }
+      ]
+    }
+  },
+  "testsDependencyAudit": {
+    "scope": "All Tests/**/*.py and Tests/**/*.lua sources; bytecode caches excluded.",
+    "filesScanned": [
+      "Tests/test_air_accuracy.py",
+      "Tests/test_air_wave_combat.py",
+      "Tests/test_battle_test_sandbox.py",
+      "Tests/test_cargo_transactions.py",
+      "Tests/test_cargo_ui.py",
+      "Tests/test_encounter_cadence.py",
+      "Tests/test_encounter_data.py",
+      "Tests/test_full_hull_integration.py",
+      "Tests/test_git_review_regressions.py",
+      "Tests/test_port_ship_offers.py",
+      "Tests/test_projectile_targeting.py",
+      "Tests/test_save_maintenance_lua.py",
+      "Tests/test_save_v1_lua.py",
+      "Tests/test_ship_hull_animation.py",
+      "Tests/test_ship_layer_runtime.py",
+      "Tests/test_transaction_feedback.py"
+    ],
+    "matches": [],
+    "summary": "No direct literal references to candidate Assets/Ships filenames or inventoried legacy ship/animation RUIDs. One unrelated 32-hex value in test_projectile_targeting.py did not match this inventory and is excluded."
+  },
+  "workspaceRuntimeReferenceAudit": {
+    "generatedAt": "2026-10-19T20:50:49.447Z",
+    "scope": {
+      "scripts": "RootDesk/**/*.mlua text scan",
+      "models": "all active RootDesk/**/*.model via ModelBuilder.snapshot()",
+      "uis": "active ui/**/*.ui via UIBuilder.build()",
+      "maps": "map/**/*.map via MapBuilder.snapshot()",
+      "candidateRuidCount": 88
+    },
+    "counts": {
+      "scripts": 0,
+      "models": 0,
+      "uis": 0,
+      "maps": 0
+    },
+    "references": {
+      "scripts": [],
+      "models": [],
+      "uis": [],
+      "maps": []
+    },
+    "interpretation": "No inventoried retired/candidate RUIDs remain in active script, model, UI, or map runtime/config sources after final FleetV1 layer and thumbnail updates. Audit covers all 88 candidate RUIDs; 3 protected Ereve review masters and built-in engineAnimationRuid are excluded."
+  },
+  "candidateRuidCount": 88,
+  "completedAt": "2026-10-20T05:13:58+08:00",
+  "actualDeletion": {
+    "pngFiles": 75,
+    "resourceRuids": 88,
+    "pngReceipt": "MissionCenter/evidence/2026-10-20/fleet-v1/png-retirement-receipt.json",
+    "resourceReceipt": "MissionCenter/evidence/2026-10-20/fleet-v1/resource-retirement-receipt.json",
+    "protected": "140 current PNG and three approved Ereve mother images retained; provenance JSON retained"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "shipId": "herbtown",
+  "shipName": "Herbtown Herbal Dew supply vessel",
+  "status": "native_verified",
+  "outputDirectory": "Assets/Ships/Layers/FleetV1/herbtown",
+  "rawGenerationSource": "Builtin image_gen returned inline data:image/png;base64 results with no filesystem raw-output path; final files saved byte-for-byte from returned PNG data URLs. No pixel processing.",
+  "references": [
+    "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+    "Assets/Ships/herbtown-unarmed-v2.png"
+  ],
+  "qaNotes": [
+    "Rear frame sequence holds body/deck/platform/engine rigid while varying exhaust only.",
+    "Mast sequence holds both masts and rigging fixed while varying cloth/leaf ties.",
+    "Thumbnail v2 keeps forward mast planted in mid-deck behind/right of raised platform; a few colored edge specks are visible and require independent QA.",
+    "Herb bottles are depicted as workshop supplies, not monster drops or concentrated loot."
+  ],
+  "assets": [
+    {
+      "file": "rear-f0.png",
+      "prompt": "以Herbtown原rear-f0作編輯目標、EreveReview/rear-body-v4作幾何參考：保留完整透明畫布/位置、竹木船殼、遠側竹牆和支撐、右翼引擎與焰尾；移除左船頭U形欄框及所有近側前緣欄杆/立柱，改成低開放甲板前沿和小型實心抬高木平台。",
+      "width": 1609,
+      "height": 977,
+      "bytes": 808485,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-b623dcbb-a1b5-4c48-9e1e-8e327ccea672.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "07679bd6205b5c194f7678bec9f44a852b9d51d110f2f7a537201b805475ae52",
+      "previousAsset": {
+        "file": "rear-f0.png",
+        "bytes": 834079,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "rear-f1.png",
+      "prompt": "以修正後Herbtown rear-f0為剛體母幀、舊rear-f1只供焰尾相位參考：僅改右噴嘴後藍色焰尾/微粒，不改船體、平台、竹牆、引擎等。",
+      "width": 1609,
+      "height": 977,
+      "bytes": 801722,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-d9dce578-581c-4bc3-8c79-5554bf031743.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "cc7dd44b51c72a36423b1e16cf7bc6c8a993398788be36b41159f9e2c5e7e82b",
+      "previousAsset": {
+        "file": "rear-f1.png",
+        "bytes": 818752,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "rear-f2.png",
+      "prompt": "以修正後Herbtown rear-f0為剛體母幀、舊rear-f2只供焰尾相位參考：僅改右噴嘴後藍色焰尾/微粒，不改船體、平台、竹牆、引擎等。",
+      "width": 1609,
+      "height": 977,
+      "bytes": 820398,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-b1db7963-2c76-4d23-a618-c865429529f9.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "86a48f1d3a8e4eb8b5d2d11561a9dddcaecfc11038f70c6279735be880497904",
+      "previousAsset": {
+        "file": "rear-f2.png",
+        "bytes": 800498,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "rear-f3.png",
+      "prompt": "以修正後Herbtown rear-f0為剛體母幀、舊rear-f3只供焰尾相位參考：僅改右噴嘴後藍色焰尾/微粒，不改船體、平台、竹牆、引擎等。",
+      "width": 1610,
+      "height": 977,
+      "bytes": 796489,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-b6d804e3-1735-4a21-b7de-536d382188e3.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "sha256": "0d97a47aafb776f2addb15b664284ad440eb1bb2982dfac9f540ed48c6c56668",
+      "previousAsset": {
+        "file": "rear-f3.png",
+        "bytes": 817315,
+        "status": "superseded_by_authorized_redraw"
+      }
+    },
+    {
+      "file": "mast-f0.png",
+      "prompt": "Herbtown two-mast layer: pale cream and botanical-green fabric with herbal leaf motifs, wooden masts, fixed rigging and small herb ties; transparent, no hull.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 727419,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f1.png",
+      "prompt": "Mast animation f1: exact fixed mast/rigging composition; very subtle breeze flutter only to cream/green sail cloth and tied leaves. Transparent, no halo.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 713307,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f2.png",
+      "prompt": "Mast animation f2: fixed poles/rigging/knots; alternate subtle breeze fold in cream/green sail cloth and tiny tied leaves. Transparent, no halo.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 713761,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f3.png",
+      "prompt": "Mast animation f3: fixed poles/rigging/knots; subtle different sail cloth/leaf flutter. Transparent, no halo.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 714382,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "thumbnail.png",
+      "prompt": "Imagegen composite from rear-f0, mast-f0 and front: complete left-facing herbalist ship, short forward mast embedded in low central deck behind/right of bow platform, rear mast spaced apart, compact right engine and blue-white exhaust; no character/cannon/text. A second thumbnail generation was selected; residual colored edge specks need independent QA.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 1239776,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "front.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent MSW front hull shell. Sole reference Image 1. Match its exact near-side hull outline, camera, scale and placement. Decorate only its existing hull surface for Herb Town: warm bamboo-gold planks, dark plum-blue panel with small blossom motifs, two small sealed herb-vial badges attached flush inside the gunwale. Do not add plants or objects that protrude from the hull. Canvas 1572x1001. The whole hull must fit in x=30..1085, absolutely no visible or transparent fringe past x=1085; x=1090..1571 is entirely transparent and empty. Preserve reference dimensions; no enlarging, cropping, repositioning, stretching, recentering. Clean transparent cutout, no shadow or background haze. Front shell only, no deck/mast/sail/rigging/engine/exhaust/cannon/people/text/shadow/environment/watermark.",
+      "width": 1571,
+      "height": 1001,
+      "bytes": 446995,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-796b5726-a07a-441e-9200-997217d18cfc.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "geometryReference": "Assets/Ships/Layers/EreveReview/front-shell-v2.png (sole image reference)",
+      "replaces": "front.png",
+      "previousAsset": {
+        "file": "front.png",
+        "prompt": "Herbtown near-side front hull shell only: bamboo/wood shell with botanical cream-green panels and woven rope; no deck, mast or engine. Transparent.",
+        "width": 1572,
+        "height": 1001,
+        "bytes": 702168,
+        "status": "superseded_by_authorized_redraw",
+        "reason": "Overwide hull content risked covering the dedicated right-side engine region; original was replaced per parent authorization."
+      },
+      "qa": {
+        "alpha128BoundsX": [
+          29,
+          1086
+        ],
+        "alphaRightEdge": 0,
+        "nonzeroAlphaPixelsAtX1090Plus": 426,
+        "maxAlphaAtX1090Plus": 1,
+        "visualReview": "Clean isolated near-side hull shell; engine-side canvas kept visually empty. Very-low-alpha edge residue may occur beyond x=1090 and is recorded without pixel editing."
+      },
+      "sha256": "837fb3c9165daf37463544f737227501adfafaa186c02a2edf09117261e620da"
+    }
+  ],
+  "rejectedAssets": [
+    {
+      "file": "thumbnail-v1-generated.png",
+      "reason": "Superseded by thumbnail-v2; first composite showed conspicuous stray colored edge artifacts.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 1194942
+    }
+  ],
+  "updatedAt": "2026-10-20",
+  "frontLayerStatus": "redrawn_generated_pending_QA",
+  "frontLayerRetirementNote": "Previous front.png replacement authorized by parent; pending re-upload of new front to update four-slot front reference. Previous front RUID is for parent cleanup.",
+  "revisions": [
+    {
+      "date": "2026-10-20",
+      "scope": "rear-f0..rear-f3 replacement",
+      "reason": "Remove confirmed P1 near-side raised railing/posts from rear layer while retaining open low deck edge and rigid hull/platform/far-wall/engine geometry.",
+      "status": "generated_pending_QA",
+      "sources": [
+        {
+          "file": "rear-f0.png",
+          "source": "generated_images/exec-b623dcbb-a1b5-4c48-9e1e-8e327ccea672.png",
+          "width": 1609,
+          "height": 977,
+          "bytes": 808485,
+          "sha256": "07679bd6205b5c194f7678bec9f44a852b9d51d110f2f7a537201b805475ae52",
+          "prompt": "以Herbtown原rear-f0作編輯目標、EreveReview/rear-body-v4作幾何參考：保留完整透明畫布/位置、竹木船殼、遠側竹牆和支撐、右翼引擎與焰尾；移除左船頭U形欄框及所有近側前緣欄杆/立柱，改成低開放甲板前沿和小型實心抬高木平台。"
+        },
+        {
+          "file": "rear-f1.png",
+          "source": "generated_images/exec-d9dce578-581c-4bc3-8c79-5554bf031743.png",
+          "width": 1609,
+          "height": 977,
+          "bytes": 801722,
+          "sha256": "cc7dd44b51c72a36423b1e16cf7bc6c8a993398788be36b41159f9e2c5e7e82b",
+          "prompt": "以修正後Herbtown rear-f0為剛體母幀、舊rear-f1只供焰尾相位參考：僅改右噴嘴後藍色焰尾/微粒，不改船體、平台、竹牆、引擎等。"
+        },
+        {
+          "file": "rear-f2.png",
+          "source": "generated_images/exec-b1db7963-2c76-4d23-a618-c865429529f9.png",
+          "width": 1609,
+          "height": 977,
+          "bytes": 820398,
+          "sha256": "86a48f1d3a8e4eb8b5d2d11561a9dddcaecfc11038f70c6279735be880497904",
+          "prompt": "以修正後Herbtown rear-f0為剛體母幀、舊rear-f2只供焰尾相位參考：僅改右噴嘴後藍色焰尾/微粒，不改船體、平台、竹牆、引擎等。"
+        },
+        {
+          "file": "rear-f3.png",
+          "source": "generated_images/exec-b6d804e3-1735-4a21-b7de-536d382188e3.png",
+          "width": 1610,
+          "height": 977,
+          "bytes": 796489,
+          "sha256": "0d97a47aafb776f2addb15b664284ad440eb1bb2982dfac9f540ed48c6c56668",
+          "prompt": "以修正後Herbtown rear-f0為剛體母幀、舊rear-f3只供焰尾相位參考：僅改右噴嘴後藍色焰尾/微粒，不改船體、平台、竹牆、引擎等。"
+        }
+      ]
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/herbtown.png"
+}

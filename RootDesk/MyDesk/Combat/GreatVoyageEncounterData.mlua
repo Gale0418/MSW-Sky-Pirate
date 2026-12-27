@@ -143,6 +143,28 @@ script GreatVoyageEncounterData extends Logic
 		return self._T.monsterDefinitions
 	end
 
+	-- All projectile timelines use this shared world-unit speed.
+	method number GetProjectileSpeed()
+		return 12
+	end
+
+	method number GetProjectileFlightSeconds(number startX, number startY, number endX, number endY)
+		local dx, dy = endX - startX, endY - startY
+		local distance = math.sqrt(dx * dx + dy * dy)
+		local speed = math.max(0.001, self:GetProjectileSpeed())
+		return distance / speed
+	end
+
+	-- Server-side canonical viewport projection for authoritative projectile timing.
+	method Vector2 GetBattleProjectionPosition(integer uid, number elapsed)
+		local phase = uid or 1
+		local x = 0.24 + math.sin(elapsed * (0.48 + (phase % 5) * 0.06) + phase * 2.399) * 0.10
+			+ math.sin(elapsed * 1.13 + phase * 0.71) * 0.035
+		local y = 0.50 + math.sin(elapsed * (0.37 + (phase % 7) * 0.04) + phase * 1.618) * 0.17
+			+ math.sin(elapsed * 0.91 + phase * 0.37) * 0.055
+		return Vector2(-9.6 + 19.2 * x, -5.4 + 10.8 * y)
+	end
+
 	method string GetMonsterHitAnimationRuid(string packId)
 		-- 僅回傳該官方 pack 已核實的原生 hit1 clip；未知或無資料時不以飛行動畫冒充受擊。
 		local monster = self:GetMonsterById(packId)

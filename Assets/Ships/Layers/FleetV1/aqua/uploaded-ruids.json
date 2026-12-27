@@ -1,0 +1,69 @@
+{
+  "id": "aqua",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "d594f0930a0540a0a1e8718f3670efd5"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "93520db8332746ee8b072980d8d022ac"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "ad6e72f3140e42dd8cf90bfa59754985"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "9842bff917934006a9e51b1a1c9edd16"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "e9fc7e4b715b4d3b9c5f983313912dce"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "a32ed2fe4cc743ea95fd05e65ab6223f"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "be965c67e03d43358b3144772dc08e38"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "34902ee608a84aa5bd9cb8fdee6d662c",
+      "sha256": "63df146ef161f061587fcc4bb21b74d79864061df09865266d07ea01e7d75b12",
+      "bytes": 454291,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "file": "front.png",
+      "ruid": "e59626f4f42b40349db54e0edb9294a4",
+      "sha256": "f29a70f53c7fec105b9bc3d545af9394049a683211db8d37c186a0d7925c46e1",
+      "bytes": 481678
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "cdbd0cc1f4a6488184ca6176d2047c6b"
+    }
+  ],
+  "retiredFiles": [
+    {
+      "file": "front.png",
+      "ruid": "88d68ad05b2e4d67bf9afbb42cc9e25b",
+      "sha256": "f7bafa49df5e4b197584bcc078f3ff698349eae7eb10cc21a9970e0a0923cb3e",
+      "bytes": 477917,
+      "reason": "replaced by cross-QA-approved narrow front shell"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "f9c892af0b2d4f78a9f127b01c0201bb",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by independently accepted final art 2026-10-20"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

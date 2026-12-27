@@ -1,0 +1,148 @@
+{
+  "id": "red",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "8bf4ee0e0f684017b53d3d0997bc4918",
+      "sha256": "0d1255b03fbcbd977d404d7560e829c48a817c3d8cd4841f381899be207a4dff",
+      "bytes": 751199,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "086b596c56b64579a1c57b61ab5fd741",
+      "sha256": "39a242ed48f9bb0e4c371c54bae114b9c22dfa596b74314d87d58f8ca17cd56d",
+      "bytes": 754850,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "ec19910d356a4ad3ab937e5161d685da",
+      "sha256": "657c977d42dd4d4d8ff086e6fe675fdea2aa5f012274eac2e82a6b2c40648dc7",
+      "bytes": 770608,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "85fc3219d37b4e22aa264a7e7f6c33d1",
+      "sha256": "92fc4cb72716d3145f493741f6d264b926946ab72ca67e958a80b9071e9b958d",
+      "bytes": 748932,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "14817414c497417db0e53a65ad60081f",
+      "sha256": "d9e055df80d516a58ee4428f4e45935f3f2e70b91da1bd9cd27402da39ac18ba",
+      "bytes": 414844,
+      "width": 1610,
+      "height": 977
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "317562b1776d46f5a54272acb8d10786",
+      "sha256": "d0c5f1af44831d1fff1f8fb720a7b9be4f27b035330439460d424151e9ad933d",
+      "bytes": 416322,
+      "width": 1610,
+      "height": 977
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "617ead4e7d7c4333b41d88d1debe1378",
+      "sha256": "7cedee58cd7808483d9ce6b64a67356a8fce4dfb2fd376ab8863a593cab4849c",
+      "bytes": 439022,
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "5d311957a78f49978038fc34145192c8",
+      "sha256": "b101d3a9f6754d9c300c84253d7f6fe963a3857dba258b38ecaf4c2363a62205",
+      "bytes": 412763,
+      "width": 1610,
+      "height": 977
+    },
+    {
+      "file": "front.png",
+      "ruid": "f90ec32a54fd4670a38d9f01e7746196",
+      "sha256": "ac0b8870acd7ffcc35e53d553ce67ee69358aa89b14ba74778e7842d0d4fadc6",
+      "bytes": 476875
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "b131c1f3cf504d17baef1beabd11c96a",
+      "sha256": "caae875aa0aebdcd2e8e921f42ee6e13644d6245b75b8a9f94ada30c6e52154d",
+      "bytes": 1132044,
+      "width": 1609,
+      "height": 978
+    }
+  ],
+  "retiredFiles": [
+    {
+      "file": "front.png",
+      "ruid": "834b49fae3124f74878e3a3843838384",
+      "sha256": "a87e4dfa4889b6fec8a2beb4809f55a9446a859ff24f9fde34fcf621e80f0dcc",
+      "bytes": 495558,
+      "reason": "replaced by root-approved template-geometry final front"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "4ccc0aa8fc59416b99f0ef23227b9ded",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by root-reviewed composite using final front; prior PNG was overwritten before byte hash capture"
+    },
+    {
+      "file": "rear-f0.png",
+      "ruid": "11a0ac7a00e94e6a98ed21e4fbf07a95",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "2a383301212b4ad791def8bfdc9f480f",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "b1edb952a72c4233b9735fa9da0ab42b",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "2457dc2fb6414c93bdf6667c3b0f95ce",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "5646bd8e672b4d28bb8279c272133d0f",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "07e1ee838a89493a8af043b8450e94df",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "3c1529a006da46bb84e31a0f654943a1",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "fc1f1fad8a5d4215acab92dc5b4f3ad6",
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "9a016751a825484ca11258e02d4b45ea",
+      "sha256": "7a752711a49ad9b8eb5d043fe566cbe27aec21c24d1ea893fe87c1e438515678",
+      "bytes": 1066698,
+      "reason": "replaced by final red layer/thumbnail approved 2026-10-20"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

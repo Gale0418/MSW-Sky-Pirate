@@ -1,0 +1,102 @@
+{
+  "id": "maple",
+  "status": "native_verified",
+  "files": [
+    {
+      "id": "maple",
+      "file": "rear-f0.png",
+      "prompt": "Use case: precise-object-edit. Image1 approved exact rear-body geometry and full1608x978 transparent canvas. Image2 Maple island snail/maple identity ONLY. Create maple 蝸殼號 rear-body FRAME0: preserve exact Image1 camera, coordinates, straight horizontal far rail, open deck with NO near-facing shell/rail, compact SOLID raised left platform embedded into hull, stern interior machinery and right nozzle positions. Replace royal ivory/cyan materials with warm brown maple wood, polished brass, hemp rope, modest beige snail-shell spiral carvings on two stern paddle fins; no feather wings. One small leaf engraved accent, not living animal. Cyan spaceship exhaust white broken luminous core flows right. NO masts/sail/foreground near hull/cannon/people/text, no flags in rear layer. All uppercanvas transparent, no crop/recenter/zoom. Do not copy full ship from identity reference.",
+      "sources": [
+        "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+        "Assets/Ships/maple-unarmed-v2.png"
+      ],
+      "path": "generated_images/exec-84338d72-7181-4869-9fa5-9f2ba7d9fdef.png",
+      "width": 1607,
+      "height": 979
+    },
+    {
+      "id": "maple",
+      "file": "mast-f0.png",
+      "prompt": "Use case: precise-object-edit. Recolor THIS EXACT isolated two-mast rigging in place for maple 蝸殼號. Preserve full1610x977 canvas and all geometry: short pole center x490 cap y510 bottom y840; main pole center x860 cap y160 bottom y795; sail tips and ropes stay at exact reference coordinates. Only change ivory poles to warm brown wood, cyan rings to hemp wrapping, white cloth to warm cream. Add one SMALL red flag with cream maple-leaf emblem to RIGHT of main pole near top, within x900..1080 y160..230; two tiny red maple pennants along diagonal rope. Do not change main sail scale or mast heights. Empty transparent canvas around all parts, no hull/deck/engine/cannon/person/text. No crop/recenter/zoom, clean alpha no stray patches.",
+      "sources": [
+        "Assets/Ships/Layers/EreveReview/mast-sail-v2.png"
+      ],
+      "path": "generated_images/exec-2d72af87-0684-458d-979f-9beed895ec1a.png",
+      "width": 1609,
+      "height": 978
+    },
+    {
+      "id": "maple",
+      "file": "front.png",
+      "prompt": "Use case: precise-object-edit. Recolor and decorate this EXACT isolated foreground ship shell in place. Keep every outer contour, rail curve and anchor at original pixel coordinates: hull extends ONLY from x30 to x1085 on FULL1572x1001 transparent canvas, ALL space to right of x1090 remains EMPTY. DO NOT enlarge/recenter or fill canvas. Change white/cyan hull into warm brown wood with brass trim/hemprope. Replace left diamond with SMALL beige snail spiral insignia constrained to original diamond area. Add two small red/cream maple-leaf fabric badges below rail, inside existing hull silhouette. No large spirals above rail, no rear/deck/mast/engine/cannon/person. Same exact silhouette, only materials/paint change. Transparent background, no artifacts.",
+      "sources": [
+        "Assets/Ships/Layers/EreveReview/front-shell-v2.png"
+      ],
+      "path": "generated_images/exec-0de411e9-ba02-44f3-b29d-ccc104ced288.png",
+      "width": 1570,
+      "height": 1001
+    },
+    {
+      "id": "maple",
+      "file": "rear-f1.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated maple rear layer FRAME0 registration. Output FRAME1. Freeze every rigid hull pixel, straight rail/deck/platform, snail-spiral fins/nozzle/brass machinery. Change ONLY cyan spaceship exhaust: white clusters shift right, inner core slightly compresses. Same full1608x978 transparent canvas, same scale/position and similar plume envelope. No mast/sail/near hull/cannon/person/text, no crop/recenter. No new decoration.",
+      "path": "generated_images/exec-618760bc-9c58-4a7d-98d1-f941852970b3.png",
+      "width": 1606,
+      "height": 979
+    },
+    {
+      "id": "maple",
+      "file": "mast-f1.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated maple mast FRAME0 registration. Output FRAME1. All wooden poles, cap spheres, ropes and sail attachment knobs stay precisely fixed. Change ONLY cream sail folds and red maple flag/pennant cloth: gentle wind wave billows flag outward, tip slightly up, small fabric ripple moving right. Leaf emblems follow cloth but remain recognizable. Same full canvas/scale/pole positions, don't move hull or add one. Transparent background and empty gaps, no crop/recenter/zoom/person/cannon/text.",
+      "path": "generated_images/exec-aa7b646f-45c9-4dcb-9a64-f6c5eb3b39fd.png",
+      "width": 1609,
+      "height": 978
+    },
+    {
+      "id": "maple",
+      "file": "rear-f2.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated maple rear layer FRAME0 registration. Output FRAME2. Freeze all rigid hull outline, deck boards/platform, straight far rail, snail-spiral fins and nozzle machinery at same coordinates. Change ONLY cyan spaceship exhaust: white luminous clusters now further RIGHT in two smaller broken packets, plume slightly narrower, nozzle junction stays fixed. Full original transparent canvas unchanged, no crop/recenter/scale/mast/sail/near hull/cannon/person/text. Clean transparency no stray patches.",
+      "path": "generated_images/exec-1e978dd9-ad85-465c-b626-709034e4183c.png",
+      "width": 1607,
+      "height": 979
+    },
+    {
+      "id": "maple",
+      "file": "mast-f2.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated maple mast FRAME0 registration. Output FRAME2. Freeze both wooden poles, spheres, collars, rigging ropes and all sail knobs at exact original coordinates, same scale. Change ONLY fabric: red top maple flag relaxes downward a little with S wave in trailing tips, two rope pennants sway very slightly, cream sail fold shifts toward right lower hem. Full same transparent canvas, no crop/zoom/recenter. No hull/engine/deck/cannon/person/text or new object. Only cloth moves.",
+      "path": "generated_images/exec-175595c7-6ccb-417f-b119-06898fdfee72.png",
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "id": "maple",
+      "file": "rear-f3.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated maple rear FRAME0. Output FRAME3. Keep entire rigid wood hull/deck/compact platform/brass engine/snail fins absolutely fixed. Only cyan exhaust animation: white-hot packets travel right, near-nozzle small new pulse begins, plume returns gently toward original envelope for smooth loop. Full same transparent canvas and exact scale/position. No crop/recenter/zoom, no mast/sail/near front wall/cannon/person/text. Clean alpha around the ship.",
+      "path": "generated_images/exec-4eb8c5c3-171f-4a54-af38-1e26e7b0b810.png",
+      "width": 1606,
+      "height": 979
+    },
+    {
+      "id": "maple",
+      "file": "mast-f3.png",
+      "prompt": "Use case: precise-object-edit. Use this isolated rigging as the exact FRAME0 image. Make FRAME3 with ONLY a tiny change to one cream sail interior crease and the free tips of the red maple flag. Preserve all masts, ropes, gold spheres and all registered coordinates. All canvas outside rigging and cloth must have alpha ZERO, especially the entire triangular opening between poles and rope and BELOW the cross-rope. NO shadows, fog, bloom, colored haze, gray cloud or background. No extra objects, no ship. Same canvas and scale, no crop or recenter.",
+      "path": "generated_images/exec-769ff32e-1962-4ef3-a606-75e20725345b.png",
+      "width": 1609,
+      "height": 978
+    },
+    {
+      "id": "maple",
+      "file": "thumbnail.png",
+      "prompt": "Use case: compositing. Assemble one complete maple 蝸殼號 airship for shop thumbnail using three supplied registered layers: Image1 rear deck/body/engine/exhaust, Image2 isolated mast and flags, Image3 foreground near shell. Layer front over lower mast shafts and body. Keep short front mast inserted deep in LOW deck beside raised left platform, not on its top. Warm brown wooden boat, modest brass/rope, small beige snail spiral bow insignia, red maple-leaf badges/flag/pennants, cream sail, spiral stern fins and cyan spaceship exhaust. Straight far gunwale, compact solid raised left platform, right engine complete. Same canvas perspective, all ship parts visible. No cannon/person/text/background, true transparency with no stray halos or colored speckles.",
+      "sources": [
+        "Assets/Ships/Layers/FleetV1/maple/rear-f0.png",
+        "Assets/Ships/Layers/FleetV1/maple/mast-f0.png",
+        "Assets/Ships/Layers/FleetV1/maple/front.png"
+      ],
+      "path": "generated_images/exec-f0e1a3f8-d9a8-4a7a-8be0-e05de69da719.png",
+      "width": 1606,
+      "height": 979
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/maple.png"
+}

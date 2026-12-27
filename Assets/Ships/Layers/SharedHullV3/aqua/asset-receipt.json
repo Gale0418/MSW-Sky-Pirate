@@ -1,0 +1,39 @@
+{
+  "tool": "built-in image_gen",
+  "outputMime": "image/png",
+  "canvas": {
+    "width": 1608,
+    "height": 978
+  },
+  "copyMethod": "Node fs.copyFile only; no crop/resize/pixel edits",
+  "validation": "visual inspection only; dimensions read from PNG header; pixel-level overlay/alignment not tested",
+  "sourceMother": "Assets/Ships/Layers/SharedHullV3/rear-mother.png",
+  "styleSourceConvention": "Assets/Ships/Layers/FleetV2/<ship>/manifest.json had no currentStern; fallback stern.png used",
+  "resourceRegistration": {
+    "method": "mcp asset_create_account_resource_storage_item",
+    "metadataReadback": "asset_get_account_resource_metadata_bulk",
+    "category": "sprite",
+    "subcategory": "object"
+  },
+  "ship": "aqua",
+  "generatedSource": "generated_images/exec-92ef14df-e0b2-4b18-ba03-8e9b2617dad5.png",
+  "styleReference": "Assets/Ships/Layers/FleetV2/aqua/stern.png",
+  "bytes": 773938,
+  "sha256": "9facfc64939223af6a11f55f2552576846bb69a1a33897ae0d6e62b049478e66",
+  "ruid": "b261f4d90bb84b729834257ae02225c2",
+  "name": "GreatVoyage_ShipRear_Aqua",
+  "description": "Great Voyage shared-hull rear layer, Aqua Road deep teal and turquoise with pearl shell/wave motifs and gold details. Transparent PNG, 1608x978.",
+  "visualIssues": [
+    "未做逐像素疊圖比對；木板明暗與紋理僅目視判斷，可能有細微生成差異。"
+  ],
+  "prompt": "Use case: precise-object-edit\nAsset type: MapleStory Worlds transparent PNG ship rear sprite\nPrimary request: Apply the Aqua Road oceanic skin only to selected existing surfaces of Image 1.\nInput images: Image 1 is the exact geometry master. Image 2 is style reference only for deep teal, bright turquoise, pearl white, gold, shells, and coral-like motifs.\nSubject: the same stern-only ship graphic.\nStyle/medium: retain Image 1's polished hand-painted sprite look.\nConstraints: exact 1608x978 canvas, transparency, silhouette, geometry and pixel placement. Preserve the entire brown wooden plank area below the far-side wall down to the bottom curved edge, including wood color, plank lines, shading and outline. Edit only: inside face of the existing far/rear wall, recolored deep ocean teal with small flat shell or wave emblems; existing engine/coupling surfaces, recolored turquoise, deep teal and gold with pearl highlights; existing two large fins, recolored turquoise and sea-glass blue with small pearl accents while retaining their exact original shapes. Do not alter any other region.\nAvoid: any new geometry, objects or surface; no deck or hull edits; no front wall, near-side shell, lower hull trim, gold front rail, platform, box, cannon, mast, sail, rope, flame/exhaust, person, flag, scenery, text, watermark. Do not copy Image 2's boat contours, platform or underside.",
+  "outputPath": "Assets/Ships/Layers/SharedHullV3/aqua/rear.png",
+  "registeredMetadataReadback": {
+    "ruid": "b261f4d90bb84b729834257ae02225c2",
+    "resourceType": "sprite",
+    "displayName": "GreatVoyage_ShipRear_Aqua",
+    "subCategory": "object",
+    "version": "6ad88a140535c37dd10f1ab9",
+    "serverMd5": "ff65cb39ca7277a6af79ae4165baee18"
+  }
+}

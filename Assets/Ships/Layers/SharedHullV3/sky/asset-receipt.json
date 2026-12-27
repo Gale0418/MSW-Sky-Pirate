@@ -1,0 +1,17 @@
+{
+  "asset": "sky/rear.png",
+  "source": "SharedHullV3/rear-mother.png (sole geometry master); FleetV2/sky/stern-v3.png (style reference)",
+  "prompt": "Edit Image 1, the sole construction master, to apply Image 2 sky palette only. Preserve transparent 1608x978 canvas and geometric layout. Keep full wide continuous brown wooden deck, planks and curved lower edge unchanged and unobstructed. Preserve far gunwale, supports, engine center/joint, bottom and tail-fin silhouettes/joints. Change only existing far-wall inset surfaces, existing engine bands, and existing fin faces to pale blue, white, cyan and gold, with tiny stars/clouds contained there. No deck items, near-side wall, shell, hull plating, platform, box, cannon, mast, sail, fire, people, water, text, background or geometry edits.",
+  "generatedFrom": "image_gen edit; generated_images/exec-bb4b259a-53fa-40cf-9f64-ac0db376a22e.png",
+  "dimensions": "1607x979",
+  "bytes": 849503,
+  "sha256": "8BAB43E69B173BB7A5291073A3097FDDE21781430D5CD7F71C0CE01A1F8A4F4E",
+  "alphaBounds": "83,19,1559,955",
+  "ruid": "3068b6a06fcb4b72bc46e7adcaceb4b9",
+  "uploadReadback": {
+    "md5": "2ff189e466a0d1460e79601993efbfcf",
+    "version": "6ad88b423b37c9b93645e4d3",
+    "modSize": 849581
+  },
+  "review": "Viewed final; broad wood deck remains uninterrupted and lower curve is intact; no near-side wall. Dimensions differ by +/−1 px, parent handles native alignment."
+}

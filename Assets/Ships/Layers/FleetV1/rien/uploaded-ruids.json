@@ -1,0 +1,58 @@
+{
+  "id": "rien",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "9bf3432320964f1d8e3ad896efb695fd"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "11c32d692237414396c00df0926189cf"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "eecbe2700f524dff97979a851d8b00e9"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "2884e3039144400abe74dae3e38aee17"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "6dba60f081054da5a7f780b3de817cfe"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "c98359ff8eec4aa6bc00ac3656e8f259"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "6e8d4ec0c1bf4e9fa6a743be4a3f0c25"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "5fdee00536354f4caa77b16a407c1e6e"
+    },
+    {
+      "file": "front.png",
+      "ruid": "320459fae19c4d25a7a12bb43a17a215",
+      "sha256": "1bf68a673918537aa666e833c1dbab277e8c6294f42bda1e26ef2442cc1a405c",
+      "bytes": 451837
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "db3897e39d40450aabf35ba6d6bcc0f2"
+    }
+  ],
+  "retiredFiles": [
+    {
+      "file": "front.png",
+      "ruid": "4a14acd15d7c496982a4b120e42a0f1e",
+      "sha256": "7edb8b6e7bd04015fa017d6153004b3601e09bf82c5b7c45eaf172c30da2e09a",
+      "bytes": 521768,
+      "reason": "replaced by cross-QA-approved narrow front shell"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

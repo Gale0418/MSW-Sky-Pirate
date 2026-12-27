@@ -1,0 +1,78 @@
+{
+  "version": 3,
+  "mountSize": "S",
+  "sourceMaster": "Concept-v3/cannon-s-assembled.png",
+  "baseFile": "cannon-s-base-front-v3.png",
+  "barrelFile": "cannon-s-barrel-v3.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "coordinateOrigin": "bottom-left",
+  "baseRuid": "b7be42dc2e1240ff957de05a842901e8",
+  "barrelRuid": "f958e3b1060e41c184dea7509d88b7b0",
+  "baseSocketPixel": [
+    524,
+    573
+  ],
+  "barrelSocketPixel": [
+    427,
+    492
+  ],
+  "muzzlePixel": [
+    1432,
+    534
+  ],
+  "barrelArtworkScale": 0.88,
+  "defaultMountFacing": -1,
+  "defaultBarrelFacing": -1,
+  "displayElevationDegrees": [
+    0,
+    75
+  ],
+  "mountMirrorRule": "Reflect both base scale.x and base offset.x around the fixed socket; mount follows ship bow, barrel follows target.",
+  "sourceTool": "built-in imagegen; master then component edits and transparent-edge cleanup",
+  "cleanupRequests": {
+    "base": "Preserve approved wood/gold mount; remove all external glow, halo and shadow; retain original canvas and shape with genuine alpha transparency.",
+    "barrel": "Preserve approved right-facing steel barrel; remove external glow, halo and shadow; retain original canvas and shape with genuine alpha transparency."
+  },
+  "removedFiles": [
+    "cannon-barrel-single-v1.png",
+    "cannon-base-s-v1.png",
+    "cannon-s-assembled-v2.png",
+    "cannon-s-barrel-v2.png",
+    "cannon-s-base-v2.png",
+    "cannon-s-v2-metadata.json",
+    "cannon-s-base-v3.png"
+  ],
+  "revision": "split-mount",
+  "rearBaseFile": "cannon-s-base-rear-v3.png",
+  "rearBaseRuid": "0d02802bacd34f55b62a0e0a11ade6b9",
+  "layersBackToFront": [
+    "rear mount",
+    "barrel",
+    "front mount and gold pivot cap"
+  ],
+  "formalShipOrder": {
+    "hull": 0,
+    "rearMount": 1,
+    "barrel": 2,
+    "frontMount": 3,
+    "avatar": 4,
+    "shipForeground": 10
+  },
+  "rearBaseSocketPixel": [
+    549,
+    619
+  ],
+  "rearArtworkScale": 0.87,
+  "splitRequests": {
+    "front": "Remove far-side U-shaped golden arch and far-side support, retain near wood front feet and closed circular gold pivot cap; preserve 1536x1024 canvas and position.",
+    "rear": "Keep only far-side gold arch, rear wood cheek and far foot; remove near gold pivot disc and near feet. Preserve approved source style."
+  },
+  "retiredCombinedBaseRuid": "f71271b60bae49ca90a6257cc2ea8757",
+  "barrelLengthScale": 0.8,
+  "mountHeightScale": 1.15,
+  "mountFootPixelY": 200,
+  "mountLiftRule": "(baseSocketPixel.y-mountFootPixelY)/basePPU*(mountHeightScale-1); fixed foot, both sockets and barrel lifted equally"
+}

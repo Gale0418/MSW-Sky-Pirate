@@ -1,0 +1,17 @@
+{
+  "asset": "merchant/rear.png",
+  "source": "SharedHullV3/rear-mother.png (geometry); FleetV2/merchant/stern-v4.png (style)",
+  "prompt": "Use the mother as the only geometry master. Apply cheerful merchant trade-harbor surface details while preserving the full honey-wood deck and curved lower deck, far-side wall, engine core position and attachment, and existing tail-fin geometry. Add small red/turquoise/gold pennants and low cargo jars only along the far-side wall; subtle teal accents on existing engine bands and fins. Transparent original 1608x978 framing. No near-side wall/hull, platform, raised cargo box, cannon, mast, sail, flames, people, water, text, or geometry changes.",
+  "outputDimensions": "1608x978",
+  "bytes": 744595,
+  "sha256": "A82351A99CFB375373F0DA39A4FF462D4961B8CE8B6B9C6D2115D70E4CD57EAB",
+  "alphaBounds": "49,39,1572,954 (exclusive right/bottom)",
+  "ruid": "24761ff44b534ff68f91a44931703e9b",
+  "uploadReadback": {
+    "version": "6ad88a320535c37dd10f1abf",
+    "md5": "4bedc87751447edafb121d1cbff45e79",
+    "modSize": 744674
+  },
+  "generationSource": "OpenAI image_gen edit, generated output exec-62206f07-d845-4ee1-9979-7cade941bc05.png",
+  "review": "Viewed final PNG; mother deck remains contiguous to lower curve; no near-side wall/hull."
+}

@@ -1,0 +1,383 @@
+@Component
+script GVShipHullAnimation extends Component
+
+	property Entity hullEntity = nil
+	property Entity frameEntity = nil
+	property Entity rearEntity = nil
+	property Entity frontEntity = nil
+	property number frameSeconds = 0.12
+	property number frameElapsed = 0
+	property integer frameIndex = 1
+	property boolean ready = false
+	property boolean visible = true
+
+	@ExecSpace("ClientOnly")
+	method void Configure(Entity hull, Entity frameVisual, table definition)
+		-- One generation owns every renderer and frame in this ship visual.
+		self._T.generation = (self._T.generation or 0) + 1
+		local generation = self._T.generation
+		self.ready = false
+		self.frameElapsed = 0
+		self.frameIndex = 1
+		self._T.frames = nil
+		self._T.layers = nil
+		self._T.layerKeys = nil
+		self._T.layerFailed = false
+		self._T.layerMode = definition ~= nil and definition.layers ~= nil
+		self.hullEntity = hull
+		self.frameEntity = frameVisual
+		self.rearEntity = definition ~= nil and definition.rearEntity or nil
+		self.frontEntity = definition ~= nil and definition.frontEntity or nil
+		self:ApplyVisibility()
+
+		if self._T.layerMode then
+			self:ConfigureLayers(generation, hull, frameVisual, definition)
+			return
+		end
+
+		-- Keep the legacy two-renderer API for catalog entries that have not migrated yet.
+		if not isvalid(hull) or not isvalid(frameVisual) or definition == nil or definition.frames == nil or #definition.frames ~= 4 then
+			self:FallbackToCanonical("Configure requires valid hull, frame entity, and exactly four frames")
+			return
+		end
+		if frameVisual.Parent ~= hull then
+			self:FallbackToCanonical("frame entity must be a child of the canonical hull")
+			return
+		end
+		local canonicalRenderer = hull.SpriteRendererComponent
+		local frameRenderer = frameVisual.SpriteRendererComponent
+		if canonicalRenderer == nil or frameRenderer == nil or canonicalRenderer.SpriteRUID == "" then
+			self:FallbackToCanonical("Configure missing canonical or frame SpriteRenderer")
+			return
+		end
+		local frames = {}
+		local resources = { canonicalRenderer.SpriteRUID }
+		for i = 1, 4 do
+			local ruid = definition.frames[i]
+			if type(ruid) ~= "string" or ruid == "" then
+				self:FallbackToCanonical("Configure has an empty frame RUID")
+				return
+			end
+			frames[i] = ruid
+			table.insert(resources, ruid)
+		end
+		self._T.frames = frames
+		self.frameSeconds = math.max(0.01, definition.frameSeconds or 0.12)
+		self._T.frameScale = definition.frameScale or 1
+		self._T.frameOffset = definition.frameOffset or Vector2(0, 0)
+		_ResourceService:PreloadAsync(resources, function(statuses)
+			self:OnPreloadComplete(generation, statuses)
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ConfigureLayers(integer generation, Entity hull, Entity mast, table definition)
+		local source = definition.layers
+		local rear, front = self.rearEntity, self.frontEntity
+		if isvalid(hull) and hull.SpriteRendererComponent ~= nil then self._T.fallbackHullRuid = hull.SpriteRendererComponent.SpriteRUID end
+		if isvalid(front) and front.SpriteRendererComponent ~= nil then self._T.fallbackFrontRuid = front.SpriteRendererComponent.SpriteRUID end
+		local items = source.items
+		if not isvalid(hull) or hull.SpriteRendererComponent == nil or hull.SpriteRendererComponent.SpriteRUID == "" then self:FallbackToCanonical("layer configuration is missing fallback hull") return end
+		if items == nil and (not isvalid(rear) or not isvalid(mast) or not isvalid(front) or front.SpriteRendererComponent == nil) then self:FallbackToCanonical("legacy layer renderers are unavailable") return end
+		local hullRenderer = hull.SpriteRendererComponent
+		local frontRenderer = isvalid(front) and front.SpriteRendererComponent or nil
+		local legacy = items == nil
+		if source.canvasPixels == nil or source.canvasPixels.x <= 0 or source.canvasPixels.y <= 0 then self:FallbackToCanonical("layer canvasPixels must be positive") return end
+		if legacy then items = {{role="rear", frames=source.rear.frames, offset=source.rear.offset, order=source.rear.order, registrationScale=source.rear.registrationScale, registrationOffset=source.rear.registrationOffset}, {role="mast", frames=source.mast.frames, offset=source.mast.offset, order=source.mast.order, registrationScale=source.mast.registrationScale, registrationOffset=source.mast.registrationOffset}, {role="front", frames=source.front.frames, offset=source.front.offset, order=source.front.order, registrationScale=source.front.registrationScale, registrationOffset=source.front.registrationOffset}} end
+		local legacyEntities = {rear=rear, mast=mast, front=front}
+		local entities = definition.layerEntities or {}
+		local sourceCanvas = source.sourceCanvasPixels or source.canvasPixels
+		if sourceCanvas == nil or sourceCanvas.x <= 0 or sourceCanvas.y <= 0 then self:FallbackToCanonical("sourceCanvasPixels must be positive") return end
+		local namedOffsetX, namedOffsetY = source.canvasPixels.x / sourceCanvas.x / 100, source.canvasPixels.y / sourceCanvas.y / 100
+		local layers, keys, resources, unique = {}, {}, {hullRenderer.SpriteRUID}, {}
+		local function addResource(ruid)
+			if unique[ruid] ~= true then unique[ruid] = true table.insert(resources, ruid) end
+		end
+		for _, item in ipairs(items) do
+			local key = item.role
+			local entity = legacy and legacyEntities[key] or entities[key]
+			local frames = item.frames
+			if frames == nil and item.ruid ~= nil then frames = {item.ruid} end
+			if type(key) ~= "string" or key == "" or not isvalid(entity) or entity.SpriteRendererComponent == nil or frames == nil or (#frames ~= 1 and #frames ~= 4) then self:FallbackToCanonical("invalid layer item role/resources") return end
+			local copied = {}
+			for i = 1, #frames do
+				local ruid = frames[i]
+				if type(ruid) ~= "string" or ruid == "" then self:FallbackToCanonical("empty layer RUID role=" .. key) return end
+				copied[i] = ruid
+				addResource(ruid)
+			end
+			local offset = item.offset or Vector2(0, 0)
+			if not legacy then offset = Vector2(offset.x * namedOffsetX, offset.y * namedOffsetY) end
+			layers[key] = {entity=entity, frames=copied, offset=offset, order=item.order or 0, registrationScale=item.registrationScale or Vector2(1, 1), registrationOffset=item.registrationOffset or Vector2(0, 0), frameRegistrations=item.frameRegistrations, animated=#copied == 4}
+			table.insert(keys, key)
+		end
+		if #keys == 0 or source.canvasPixels == nil or source.canvasPixels.x <= 0 or source.canvasPixels.y <= 0 then self:FallbackToCanonical("layer items or canvasPixels are invalid") return end
+		self._T.layers, self._T.layerKeys = layers, keys
+		self._T.canvasPixels = source.canvasPixels
+		self._T.layerOrderBase = definition.layerOrderBase or source.layerOrderBase
+		self._T.frontOrder = definition.frontOrder or source.frontOrder
+		self._T.fallbackHullRuid = hullRenderer.SpriteRUID
+		self._T.fallbackFrontRuid = frontRenderer ~= nil and frontRenderer.SpriteRUID or nil
+		self._T.layerMode = true
+		self._T.layerFailed = false
+		self._T.legacyLayers = legacy
+		self.frameSeconds = math.max(0.01, source.frameSeconds or definition.frameSeconds or 0.15)
+		_ResourceService:PreloadAsync(resources, function(statuses) self:OnPreloadComplete(generation, statuses) end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnPreloadComplete(integer generation, table statuses)
+		-- Validate a complete resource set before swapping away from the fallback ship.
+		if not isvalid(self) or not isvalid(self.Entity) then return end
+		if generation ~= self._T.generation then return end
+		if self._T.layerMode == true then
+			self:CompleteLayerPreload(generation)
+			return
+		end
+		local hull = self.hullEntity
+		local frameEntity = self.frameEntity
+		local frames = self._T.frames
+		if not isvalid(hull) or not isvalid(frameEntity) or frames == nil then return end
+		if self._T.completedGeneration == generation then return end
+		self._T.completedGeneration = generation
+		local canonicalRenderer = hull.SpriteRendererComponent
+		local frameRenderer = frameEntity.SpriteRendererComponent
+		if canonicalRenderer == nil or frameRenderer == nil then
+			self:FallbackToCanonical("canonical or frame SpriteRenderer disappeared during preload")
+			return
+		end
+		local canonicalRuid = canonicalRenderer.SpriteRUID
+		if canonicalRuid == "" then
+			self:FallbackToCanonical("canonical SpriteRUID became empty during preload")
+			return
+		end
+		local canonicalSprite = _ResourceService:LoadSpriteAndWait(canonicalRuid)
+		if not self:IsGenerationCurrent(generation, hull, frameEntity, frames, canonicalRuid) then return end
+		if canonicalSprite == nil or canonicalSprite.Width <= 0 or canonicalSprite.PixelPerUnit <= 0 then
+			self:FallbackToCanonical("failed to load canonical hull metadata")
+			return
+		end
+		local sprites = {}
+		for i = 1, 4 do
+			local sprite = _ResourceService:LoadSpriteAndWait(frames[i])
+			if not self:IsGenerationCurrent(generation, hull, frameEntity, frames, canonicalRuid) then return end
+			if sprite == nil or sprite.Width <= 0 or sprite.PixelPerUnit <= 0 then
+				self:FallbackToCanonical("failed to load hull frame metadata index=" .. tostring(i))
+				return
+			end
+			sprites[i] = sprite
+		end
+		if not self:IsGenerationCurrent(generation, hull, frameEntity, frames, canonicalRuid) then return end
+		self._T.canonicalSprite = canonicalSprite
+		self._T.frameSprites = sprites
+		frameRenderer.SpriteRUID = frames[1]
+		self.ready = true
+		self:SyncFrameVisual()
+		log("[VRF] ship hull animation ready frameCount=4")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CompleteLayerPreload(integer generation)
+		local layers, keys, hull = self._T.layers, self._T.layerKeys, self.hullEntity
+		if layers == nil or keys == nil or not isvalid(hull) or self._T.completedGeneration == generation then return end
+		self._T.completedGeneration = generation
+		for _, key in ipairs(keys) do
+			local layer = layers[key]
+			local sprites, frameScales = {}, {}
+			local registrationScales, registrationOffsets = {}, {}
+			for i = 1, #layer.frames do
+				local frameRegistration = layer.frameRegistrations ~= nil and layer.frameRegistrations[i] or nil
+				local registrationScale = frameRegistration ~= nil and frameRegistration.registrationScale or layer.registrationScale or Vector2(1, 1)
+				local registrationOffset = frameRegistration ~= nil and frameRegistration.registrationOffset or layer.registrationOffset or Vector2(0, 0)
+				registrationScales[i], registrationOffsets[i] = registrationScale, registrationOffset
+				local sprite = _ResourceService:LoadSpriteAndWait(layer.frames[i])
+				if not isvalid(self) or not isvalid(self.Entity) or generation ~= self._T.generation then return end
+				if sprite == nil or sprite.Width <= 0 or sprite.Height <= 0 or sprite.PixelPerUnit <= 0 then self:FallbackToCanonical("failed layer metadata " .. key .. " frame=" .. tostring(i)) return end
+				sprites[i] = sprite
+				frameScales[i] = Vector2((self._T.canvasPixels.x / 100) * sprite.PixelPerUnit / sprite.Width * registrationScale.x, (self._T.canvasPixels.y / 100) * sprite.PixelPerUnit / sprite.Height * registrationScale.y)
+			end
+			layer.scale = (frameScales[1].x + frameScales[1].y) * 0.5
+			layer.frameScales, layer.sprites = frameScales, sprites
+			layer.resolvedRegistrationScales, layer.resolvedRegistrationOffsets = registrationScales, registrationOffsets
+			local renderer = layer.entity.SpriteRendererComponent
+			if renderer ~= nil then renderer.SpriteRUID = layer.frames[1] end
+		end
+		if generation ~= self._T.generation then return end
+		if self._T.legacyLayers == true and hull.SpriteRendererComponent ~= nil then hull.SpriteRendererComponent.SpriteRUID = layers.rear.frames[1] end
+		self.ready = true
+		self:SyncLayerVisuals()
+		self:ApplyVisibility()
+		log("[VRF] ship layered animation ready layers=" .. tostring(#keys))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void FallbackToCanonical(string reason)
+		-- Keep the original whole-ship sprites usable until every replacement layer is valid.
+		self.ready = false
+		self.frameIndex = 1
+		self.frameElapsed = 0
+		if self._T.layerMode == true then
+			local hullRenderer = isvalid(self.hullEntity) and self.hullEntity.SpriteRendererComponent or nil
+			local rearRenderer = isvalid(self.rearEntity) and self.rearEntity.SpriteRendererComponent or nil
+			local mastRenderer = isvalid(self.frameEntity) and self.frameEntity.SpriteRendererComponent or nil
+			local frontRenderer = isvalid(self.frontEntity) and self.frontEntity.SpriteRendererComponent or nil
+			if hullRenderer ~= nil and self._T.fallbackHullRuid ~= nil then hullRenderer.SpriteRUID = self._T.fallbackHullRuid end
+			if frontRenderer ~= nil and self._T.fallbackFrontRuid ~= nil then frontRenderer.SpriteRUID = self._T.fallbackFrontRuid end
+			if hullRenderer ~= nil and self._T.fallbackHullRuid ~= nil then
+				local sprite = _ResourceService:LoadSpriteAndWait(self._T.fallbackHullRuid)
+				if sprite ~= nil and sprite.IsLoadComplete == true then self._T.fallbackSprite = sprite end
+			end
+			if rearRenderer ~= nil then rearRenderer.Enable = false end
+			if mastRenderer ~= nil then mastRenderer.Enable = false end
+			for _, key in ipairs(self._T.layerKeys or {}) do local layer = self._T.layers[key] local renderer = isvalid(layer.entity) and layer.entity.SpriteRendererComponent or nil if renderer ~= nil then renderer.Enable = false end end
+			self._T.layerFailed = true
+		end
+		self:ApplyVisibility()
+		log_warning("[GVShipHullAnimation] using canonical hull fallback: " .. reason)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetVisible(boolean value)
+		-- Owners that periodically sync their source renderer must call this after that sync.
+		self.visible = value
+		self:ApplyVisibility()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyVisibility()
+		local show = self.visible
+		if self._T.layerMode == true then
+			local hullRenderer = isvalid(self.hullEntity) and self.hullEntity.SpriteRendererComponent or nil
+			if hullRenderer ~= nil then hullRenderer.Enable = show and not self.ready end
+			for _, key in ipairs(self._T.layerKeys or {}) do
+				local layer = self._T.layers[key]
+				local renderer = isvalid(layer.entity) and layer.entity.SpriteRendererComponent or nil
+				if renderer ~= nil then renderer.Enable = show and self.ready end
+			end
+			local frontRenderer = isvalid(self.frontEntity) and self.frontEntity.SpriteRendererComponent or nil
+			if frontRenderer ~= nil then frontRenderer.Enable = show and self.ready and self._T.legacyLayers == true end
+			return
+		end
+		if isvalid(self.hullEntity) and self.hullEntity.SpriteRendererComponent ~= nil then self.hullEntity.SpriteRendererComponent.Enable = show and not self.ready end
+		if isvalid(self.frameEntity) and self.frameEntity.SpriteRendererComponent ~= nil then self.frameEntity.SpriteRendererComponent.Enable = show and self.ready end
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsGenerationCurrent(integer generation, Entity hull, Entity frameEntity, table frames, string canonicalRuid)
+		-- Reject callbacks from older ships or after either visual entity has been destroyed.
+		if not isvalid(self) or not isvalid(self.Entity) then return false end
+		if generation ~= self._T.generation or self.hullEntity ~= hull or self.frameEntity ~= frameEntity or self._T.frames ~= frames then return false end
+		if not isvalid(hull) or not isvalid(frameEntity) or frameEntity.Parent ~= hull then return false end
+		local renderer = hull.SpriteRendererComponent
+		return renderer ~= nil and renderer.SpriteRUID == canonicalRuid
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		if self.ready == false then self:ApplyVisibility() return end
+		if not isvalid(self.hullEntity) then self.ready = false self:ApplyVisibility() return end
+		self.frameElapsed = self.frameElapsed + delta
+		if self.frameElapsed >= self.frameSeconds then
+			local steps = math.floor(self.frameElapsed / self.frameSeconds)
+			self.frameElapsed = self.frameElapsed % self.frameSeconds
+			self.frameIndex = (self.frameIndex - 1 + steps) % 4 + 1
+			if self._T.layerMode == true then
+				for _, key in ipairs(self._T.layerKeys or {}) do
+					local layer = self._T.layers[key]
+					if layer.animated then local renderer = layer.entity.SpriteRendererComponent if renderer ~= nil then renderer.SpriteRUID = layer.frames[self.frameIndex] end end
+				end
+			else
+				local renderer = self.frameEntity.SpriteRendererComponent
+				if renderer ~= nil then renderer.SpriteRUID = self._T.frames[self.frameIndex] end
+			end
+		end
+		if self._T.layerMode == true then self:SyncLayerVisuals() else self:SyncFrameVisual() end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncLayerVisuals()
+		if self._T.layers == nil or self._T.canvasPixels == nil or not isvalid(self.hullEntity) then return end
+		local rootTransform = self.hullEntity.TransformComponent
+		local rootRenderer = self.hullEntity.SpriteRendererComponent
+		if rootTransform == nil or rootRenderer == nil then return end
+		for _, key in ipairs(self._T.layerKeys or {}) do
+			local layer = self._T.layers[key]
+			local frameIndex = layer.animated and self.frameIndex or 1
+			local sprite, entity = layer.sprites[frameIndex], layer.entity
+			local frameScale = layer.frameScales[frameIndex]
+			if isvalid(entity) and sprite ~= nil then
+				local transform, renderer = entity.TransformComponent, entity.SpriteRendererComponent
+				if transform ~= nil and renderer ~= nil then
+					local signX = rootRenderer.FlipX and -1 or 1
+					local signY = rootRenderer.FlipY and -1 or 1
+					local scaleX, scaleY = frameScale.x, frameScale.y
+					local registrationOffset = layer.resolvedRegistrationOffsets[frameIndex] or layer.registrationOffset
+					local registrationScale = layer.resolvedRegistrationScales[frameIndex] or layer.registrationScale
+					local x = (sprite.PivotPixel.x-sprite.Width*0.5)/sprite.PixelPerUnit * scaleX * signX + (layer.offset.x+registrationOffset.x)*signX
+					local anchorTopOffsetY = self._T.canvasPixels.y/200*(1-registrationScale.y)
+					local y = (sprite.PivotPixel.y-sprite.Height*0.5)/sprite.PixelPerUnit * scaleY * signY + (layer.offset.y+registrationOffset.y+anchorTopOffsetY)*signY
+					if entity.Parent == self.hullEntity then
+						transform.Position = Vector3(x, y, 0)
+						transform.Scale = Vector3(scaleX, scaleY, 1)
+					else
+						x, y = x*rootTransform.Scale.x, y*rootTransform.Scale.y
+						transform.Position = Vector3(rootTransform.WorldPosition.x+x, rootTransform.WorldPosition.y+y, rootTransform.WorldPosition.z)
+						transform.Scale = Vector3(scaleX*rootTransform.Scale.x, scaleY*rootTransform.Scale.y, 1)
+					end
+					transform.Rotation = Vector3(0, 0, 0)
+					renderer.SortingLayer = rootRenderer.SortingLayer
+					local order = layer.order + (self._T.layerOrderBase or 0)
+					if key == "front" and self._T.frontOrder ~= nil then order = self._T.frontOrder end
+					renderer.OrderInLayer, renderer.FlipX, renderer.FlipY = order, rootRenderer.FlipX, rootRenderer.FlipY
+				end
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncFrameVisual()
+		-- Legacy single-overlay path for ships that still use the previous full-hull prototype.
+		if not isvalid(self.hullEntity) or not isvalid(self.frameEntity) then return end
+		local hullTransform = self.hullEntity.TransformComponent
+		local frameTransform = self.frameEntity.TransformComponent
+		local source = self.hullEntity.SpriteRendererComponent
+		local target = self.frameEntity.SpriteRendererComponent
+		if hullTransform == nil or frameTransform == nil or source == nil or target == nil then return end
+		target.SortingLayer = source.SortingLayer
+		target.OrderInLayer = source.OrderInLayer
+		target.FlipX = source.FlipX
+		target.FlipY = source.FlipY
+		local scale = self._T.frameScale or 1
+		local offset = self._T.frameOffset or Vector2(0, 0)
+		local offsetX = source.FlipX and -offset.x or offset.x
+		local offsetY = source.FlipY and -offset.y or offset.y
+		frameTransform.Position = Vector3(offsetX, offsetY, 0)
+		frameTransform.Rotation = Vector3(0, 0, 0)
+		frameTransform.Scale = Vector3(scale, scale, 1)
+		self:ApplyVisibility()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- Invalidate callbacks and release renderer references before map teardown.
+		self._T.generation = (self._T.generation or 0) + 1
+		if isvalid(self.hullEntity) and self.hullEntity.SpriteRendererComponent ~= nil then self.hullEntity.SpriteRendererComponent.Enable = self.visible end
+		if isvalid(self.rearEntity) and self.rearEntity.SpriteRendererComponent ~= nil then self.rearEntity.SpriteRendererComponent.Enable = false end
+		if isvalid(self.frameEntity) and self.frameEntity.SpriteRendererComponent ~= nil then self.frameEntity.SpriteRendererComponent.Enable = false end
+		if isvalid(self.frontEntity) and self.frontEntity.SpriteRendererComponent ~= nil then self.frontEntity.SpriteRendererComponent.Enable = false end
+		self.hullEntity = nil
+		self.frameEntity = nil
+		self.rearEntity = nil
+		self.frontEntity = nil
+		self.ready = false
+		self.frameElapsed = 0
+		self._T.frames = nil
+		self._T.layers = nil
+		self._T.frameSprites = nil
+		self._T.canonicalSprite = nil
+		self._T.canvasPixels = nil
+		self._T.layerOrderBase = nil
+		self._T.frontOrder = nil
+		self._T.completedGeneration = nil
+	end
+end

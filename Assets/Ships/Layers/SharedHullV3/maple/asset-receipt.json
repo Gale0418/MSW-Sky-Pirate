@@ -1,0 +1,17 @@
+{
+  "asset": "maple/rear.png",
+  "source": "SharedHullV3/rear-mother.png (sole geometry master); FleetV2/maple/stern-v3.png (style reference)",
+  "prompt": "Use mother as sole geometry master and maple reference only for palette. Entire continuous brown wooden deck, planks and curved lower edge unchanged and unobstructed; preserve gunwale, supports, engine position/joint, bottom and tail-fin shapes/joints. Recolor only existing far-wall inset panels, engine bands and fin faces deep red, amber, copper, cream, gold with tiny maple motifs in existing surfaces. Empty deck; no near-side wall, front shell, hull plating, bottom border, platform, box, cannon, mast, sail, fire, people, water, text, logo, background, shift/stretch/resize.",
+  "generatedFrom": "image_gen edit; generated_images/exec-321e06e4-0e31-4408-bb9e-68ff1af92486.png",
+  "dimensions": "1608x978",
+  "bytes": 971897,
+  "sha256": "971122EBBFE27A91607A88B54AF708F79C3472D3409DBAED4BE6A8401DA2AD0A",
+  "alphaBounds": "15,37,1558,960",
+  "ruid": "13088ed2f4a949a383b509c49cfcdeff",
+  "uploadReadback": {
+    "modSize": 971976,
+    "version": "6ad88bc68b7e713dc9bd72e7",
+    "md5": "f9e220905212c72d61760363364be101"
+  },
+  "review": "Viewed final: broad deck remains unchanged with no near-side wall; dimensions exact."
+}

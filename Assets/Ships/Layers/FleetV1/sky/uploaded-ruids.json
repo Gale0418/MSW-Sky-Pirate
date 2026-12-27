@@ -1,0 +1,97 @@
+{
+  "id": "sky",
+  "status": "native_verified",
+  "files": [
+    {
+      "id": "sky",
+      "file": "front.png",
+      "ruid": "bbd703060004433b84902b1025dc146f",
+      "sha256": "ff50a48b2db429c83aff1d2b2ac008ba10bd9377f92225aeb70a50af0a4cdbd7",
+      "bytes": 474607,
+      "width": 1571,
+      "height": 1001
+    },
+    {
+      "id": "sky",
+      "file": "mast-f0.png",
+      "ruid": "64eb01828bc248ce8f0ee3598f45ac9f",
+      "sha256": "17ba3b63f7a2896246a58856fbe2fadf224231cc027fdeb0d48aad3a54bf201c",
+      "bytes": 446944,
+      "width": 1610,
+      "height": 977
+    },
+    {
+      "id": "sky",
+      "file": "mast-f1.png",
+      "ruid": "82463a3bda87451d9950c35515f20114",
+      "sha256": "e8f3da29da2cdc6464cb7ab6d2dbd27ca6c4d5c82e6b5adbead1c8b662993cb1",
+      "bytes": 449927,
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "id": "sky",
+      "file": "mast-f2.png",
+      "ruid": "88f9e0d65d204ff390b52a4acc15fb30",
+      "sha256": "e0897fc6a3dc7710e594969ffe3f6d4b4de4aaf5640f21d3c2148093a8ac0cff",
+      "bytes": 457008,
+      "width": 1610,
+      "height": 977
+    },
+    {
+      "id": "sky",
+      "file": "mast-f3.png",
+      "ruid": "0bb91d178726438c8ea73b9995f496fa",
+      "sha256": "917faff2d1a7e9ea5929e57e861649e0d3aefaaeb873ed61e6459639c4ece352",
+      "bytes": 450626,
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "id": "sky",
+      "file": "rear-f0.png",
+      "ruid": "2fc078b20c5b4d98a74f5644000e5894",
+      "sha256": "03d70e25585865320fcb53b17ef9db320b4c01f94077878ac5917f9307c137b4",
+      "bytes": 784333,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "id": "sky",
+      "file": "rear-f1.png",
+      "ruid": "f930ad23f1c346dba9e30cf93aca820f",
+      "sha256": "1942b34fc5e1947fe697b0db0e683b9f3804f46d2f161e8c11836429fbc228c5",
+      "bytes": 810994,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "id": "sky",
+      "file": "rear-f2.png",
+      "ruid": "a3c28a8044f44b5c9ef408ca26199190",
+      "sha256": "65f8e35e763d7ed1cbe3075d56fed0592fe97c6576e436866e4024758f6874b3",
+      "bytes": 794824,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "id": "sky",
+      "file": "rear-f3.png",
+      "ruid": "aaeeed84da1e4c63a49d80b56609c57f",
+      "sha256": "f843de9c4db6043e48d247977299d812b9bc4ea56a91a500f46672244737c837",
+      "bytes": 805775,
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "id": "sky",
+      "file": "thumbnail.png",
+      "ruid": "4958fcf3deb54b00963ef7fd99da449a",
+      "sha256": "21fd91575166b782409522544a09e6af2908bfd80c37090a693e5cee3ad2c8f8",
+      "bytes": 1114822,
+      "width": 1608,
+      "height": 978
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

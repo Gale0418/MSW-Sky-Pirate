@@ -1,0 +1,251 @@
+@Logic
+script GVCannonShipCatalog extends Logic
+
+	method table MakeLayerRegistration(Vector2 sourceCanvas, number a, number b, number c, number d)
+		-- x'=a*x+b, y'=c*y+d source pixels -> canonical world registration.
+		local scaleX = 1792 / sourceCanvas.x
+		local scaleY = 1088 / sourceCanvas.y
+		return {registrationScale=Vector2(a,c), registrationOffset=Vector2((b-sourceCanvas.x*0.5*(1-a))*scaleX/100, -d*scaleY/100)}
+	end
+
+	method table Get(string shipId)
+		if shipId == "small_sampan" then return self:FinalizeSharedGeometry({id="small_sampan", name="小風帆", visualDeckLift=0.30, hullRuid="7e975658c38847279b3cda3f5b6dedb6", foregroundRuid="bd3c015a4867448f84d2f3d8982205b6", socket=Vector2(522, 645.25), deckContactPx=Vector2(266.35, 667.48), deckContactCanvasPixels=Vector2(1792, 1088), turretScale=0.38, animations={}, layers={canvasPixels=Vector2(1792, 1088), sourceCanvasPixels=Vector2(1608, 978), frameSeconds=0.15, items={{role="stern", ruid="09438dd47fef4d1e9b36304ec0028a22", offset=Vector2(0, 0), order=-2}, {role="bow", ruid="bd3c015a4867448f84d2f3d8982205b6", offset=Vector2(0, 0), order=5, registrationScale=Vector2(0.80,0.92), registrationOffset=Vector2(-1.6806,-0.4784)}, {role="mast", ruid="b491e3b3aeac435ab513532b8ab12f70", offset=Vector2(0, 0), order=3}, {role="sail", frames={"9da08098971d45deb0e3b2b7e50564de", "8dcb96d41cc44090a6f069e4459129e7", "cf5ec3883fe744569c5ae2ceede59706", "16d882eb79494bd8b93f7457e05c842f"}, offset=Vector2(0, 0), order=2, frameRegistrations={[3]={registrationScale=Vector2(0.834,0.87),registrationOffset=Vector2(0.2957,-0.1224)}}}, {role="flame", frames={"cab18875f72b468082913e896a120f65", "2cc658e3c0624e46aa0fa8753388dbc7", "dfed5c49cdd54625bd85db3375badb62", "546e72de3f404c97bfc9db60cd8a73a5"}, offset=Vector2(0, 0), order=-3, frameRegistrations={[1]={registrationScale=Vector2(0.6875,1),registrationOffset=Vector2(2.9493,-0.0623)},[2]={registrationScale=Vector2(0.6574,1),registrationOffset=Vector2(3.2402,-0.0400)},[3]={registrationScale=Vector2(0.6535,1),registrationOffset=Vector2(3.2476,-0.0823)},[4]={registrationScale=Vector2(0.6226,1),registrationOffset=Vector2(3.5748,-0.1279)}}}}}}) end
+
+		-- RUIDs come from FleetV2 uploaded-ruids.json; every ship uses its current complete V2 preview.
+		local ships = {
+			forest={name="森芽號", hullRuid="d34af7f0d0ad4067b1d060e174c30a2e", stern="8b0de93c3dee459d93a61713375348d3", bow="975d79ce3eca41b681c58e2591390b00", mast="561f700b96c3414691cc69bd4799337f", sail={"ebceac1a69eb402cba1a142172b7c75f","6748eefdae724af2a6ba883ce355d277","eecf71b8c53b44c9ad2310ed47496577","4c48edef127b4c5686a96c0d2f3bd253"}, source=Vector2(1608, 978), deck=Vector2(320, 634), engine=Vector2(1280,675), bowScale=Vector2(1.022900, 0.977000), mastScale=Vector2(1.000000, 1.000000), sailAffine={0.500000, 575.000000, 0.500000, 160.000000}},
+			red={name="赤帆號", hullRuid="5205052b6dde46fbbe329d45187d1de6", stern="2d7b5355ddfc4927ba59075b867acbb4", bow="f90ec32a54fd4670a38d9f01e7746196", mast="2354ed6e105f4ffaab530904b104852f", sail={"9e11be01a6fe481eb0bc382cef319d9b","1803a047e05f4194b35f4893304db7fc","a76255c4972340579311de7ca06d611c","69f350e45d6245e58702d1b7ef1fd5bf"}, source=Vector2(1606, 979), deck=Vector2(293, 520), engine=Vector2(1554,565), bowScale=Vector2(1.022900, 0.977000), mastScale=Vector2(0.999400, 1.001000), sailAffine={0.550000, 530.000000, 0.540000, 150.000000}},
+			gear={name="齒輪號", hullRuid="f901f688ec87490f904d0dd8c3637e04", stern="42e55f9125a24633a2f80b25bde150d0", bow="7561cd2448314732bcb3429a10ffd98b", mast="30091bf69329427ca0559a21a9477819", sail={"347e85d87c3f4925b2971001cbef5645","9055435620f14e428a2cc6e5e67a7f06","f453d85b52954b1fbbc42713faf9698b","2aa0e39dcb1d4892ae0ef16265527705"}, source=Vector2(1608, 978), deck=Vector2(310, 632), engine=Vector2(1278,675), bowScale=Vector2(1.023500, 0.977000), mastScale=Vector2(1.000000, 1.000000), mechanism={"91c9ce5edc7342549c5bc75aa2af1c17","845e337b8c134ee2ba019f0b3a392402","77c76c5edb4742b1b25be067f2bea9b5","8b076e8eac7341549ed84efb3eb6ff85"}},
+			merchant={name="行商號", hullRuid="8fb0d582ee754e9287d9e1fe491692c7", stern="24761ff44b534ff68f91a44931703e9b", bow="af9c195204b9454ba87b0f8e5a84604c", mast="a507e59ea4c549bfaeacbc77157f15b1", sail={"a7a9400171c845618afdf54dc3d05ad0","e5bc69f32f5b4ffea5a8f057f27878b3","276b9429f4f34a1db8d472486ec2bec2","200b58a5ff774f77893509c7aef615f1"}, source=Vector2(1608, 978), deck=Vector2(310, 639), engine=Vector2(1449,675), bowScale=Vector2(1.022900, 0.977000), mastScale=Vector2(0.998800, 1.001000), sailAffine={0.550000, 550.000000, 0.500000, 160.000000}},
+			sky={name="星航號", hullRuid="011ac5c445d74bfdb9ed35114e91095d", stern="3068b6a06fcb4b72bc46e7adcaceb4b9", bow="bbd703060004433b84902b1025dc146f", mast="c63fa88589914ab9a34149fbf95de69c", sail={"71c89858113d4acbb285c039a53272e8","a3d564af6db14115b0f9baf38e29716b","0215b880ec4e435caa04f7bcac09441d","6c9ce39a38db4dd591771a6d9b39ef85"}, source=Vector2(1608, 978), deck=Vector2(330, 585), engine=Vector2(1469,650), bowScale=Vector2(1.023500, 0.977000), mastScale=Vector2(0.999400, 1.001000), sailAffine={0.530000, 550.000000, 0.500000, 155.000000}},
+			maple={name="蝸殼號", hullRuid="8b8cafe25cfa4f0889f5992cb2ae68d9", stern="13088ed2f4a949a383b509c49cfcdeff", bow="6fc22558ca694dc8bd6ef7bc964ba212", mast="9cbb5b90059f4bdb8f6b06ff3a2e14be", sail={"d655cfc5ba0d46b29ca706a2282340f5","84fd9732ad0f43eeb4927b894e8e0774","d634bcd2ed13407a884a22c85e33762d","5937bd2e2221407eb9f51004ade881f2"}, source=Vector2(1606, 979), deck=Vector2(320, 610), engine=Vector2(1490,625), bowScale=Vector2(1.022900, 0.978000), mastScale=Vector2(0.998800, 1.001000)},
+			lith={name="緞帆號", hullRuid="3950adc35523418e9006fdbfa9dc1064", stern="2474e4d97af147da88e85b857333919c", bow="c41248b6120940fbb54e2304d002e03b", mast="e375c92baed84d79bfb3f0c28a49782c", sail={"e1ab94faf3344989be00030bd24a3e08","411d8837a3db421c8c4b1f422ec5a06f","2b879965c4ae4c7cacc0d77e71da9e06","9684955309d1454fa4ff483d408efb22"}, source=Vector2(1619, 971), deck=Vector2(400, 568), engine=Vector2(1514,625), bowScale=Vector2(1.029300, 0.970000), mastScale=Vector2(1.000000, 1.000000)},
+			ereve={name="羽翼號", hullRuid="5839c742252c4da39c1a9c8145c6fe26", stern="458ab6d0de0d47c38db2ac1df94639ac", bow="77027e2bf63c4f4ab609782fe0837654", mast="e6565e0082934ae883225107f0ec7770", sail={"f9c0f76895164c9db24f1a6aa67d1ae8","03e0e1fc3523481a9a922e827bfebf6f","00de568632be47e8ba66e2ddf328a1c8","2114957bf1de4cb3b5af20146929cda1"}, source=Vector2(1608, 978), deck=Vector2(300, 616), engine=Vector2(1480,675), bowScale=Vector2(1.022900, 0.977000), mastScale=Vector2(0.999400, 1.001000)},
+			rien={name="雪港號", hullRuid="ec67306ac16d4bfc8afa4a909a858c4d", stern="5c4e9832ab7841689fd25fce0cb21c32", bow="320459fae19c4d25a7a12bb43a17a215", mast="80fd1358987148e7bda7222e289e7133", sail={"074b8fb5170e4c7399ad409685a24391","cbbc5017b5f74b12a747f3d2f9d5d795","deae2716367d4ac8926c6ba368f40780","251d0f04a8f74585870d1b9795953046"}, source=Vector2(1608, 978), deck=Vector2(330, 610), engine=Vector2(1477,675), bowScale=Vector2(1.022900, 0.977000), mastScale=Vector2(0.999400, 1.001000)},
+			leafre={name="飛翼號", hullRuid="fd5e0f10ae1548d29bcc3631ddc8292b", stern="938cf88201ec40a5aca593183f1a1761", bow="25e91eef108c457ba65da92c8112dea2", mast="f7991502b53643e485a229763d978bac", sail={"08ea86b68dab4e83aea965400f7ad6e9","81e995ca12f94bfe951e93fc0c2f1a07","1062d70d257b4e71a9f3c5be707d8b5f","4bc4d54143f342859cadc9a7b85a4095"}, source=Vector2(1607, 979), deck=Vector2(320, 614), engine=Vector2(1474,675), bowScale=Vector2(1.022300, 0.978000), mastScale=Vector2(0.998800, 1.001000)},
+			edelstein={name="磁核號", hullRuid="2254afdf89184e2cab6c60215212643c", stern="8d0f10ba4cb34f4bb16f4e66be83ee9b", bow="db0f336ae6c141e3ab090f9d9e2ceb7f", mast="6ffcd15e846b4329a2bcdaa5e0cb0875", sail={"ba900d9b4c754cc0ab758a0a1f771a6c","7eabee9ac3d8427c8533d380b72bb016","a0982bfa49834178a85508a613089d67","c2e7e3f8d15244669fc9b61b547911eb"}, source=Vector2(1608, 978), deck=Vector2(320, 612), engine=Vector2(1395,675), bowScale=Vector2(1.023500, 0.977000), mastScale=Vector2(0.999400, 1.000000)},
+			herbtown={name="藥露號", hullRuid="7a23c762a5ae44f3a0d546a636d88b50", stern="209a9085e65e4bc19b1bdcda4fd1f74a", bow="230d16706fcc423c811cbf96b055abef", mast="ec5f2147d4144c8a94fbd1b3765d19d6", sail={"89f4729e814d4237bcb265282a59bafd","7bccdae206d84053be0866b1cb5078a6","615fcec452de4fa393c1743d9db6994e","e666598bce77455c8621109847e68fef"}, source=Vector2(1609, 978), deck=Vector2(320, 638), engine=Vector2(1507,675), bowScale=Vector2(1.024200, 0.977000), mastScale=Vector2(1.000000, 1.001000)},
+			aqua={name="潮尾號", hullRuid="41c7f60d8eab49d79d1872e31f2e3f90", stern="b261f4d90bb84b729834257ae02225c2", bow="e59626f4f42b40349db54e0edb9294a4", mast="c959c76b704c4ef69f1e5df2408a8873", sail={"35ff1ec4acca4f3db31257bef8227db6","bc7672e999dc4b759a0f573fc28671a2","ad6a23516797460b8ea4a0b1d38a636e","e5619e58df2a4eb4b910af2c1c8e71cf"}, source=Vector2(1607, 979), deck=Vector2(320, 634), engine=Vector2(1360,675), bowScale=Vector2(1.022300, 0.978000), mastScale=Vector2(0.999400, 1.001000)}
+		}
+		local ship=ships[shipId]
+		if ship==nil then return nil end
+		local source=ship.source
+		local items={{role="stern",ruid=ship.stern,offset=Vector2(0,0),order=-2},{role="bow",ruid=ship.bow,offset=Vector2(0,0),order=5,registrationScale=ship.bowScale},{role="mast",ruid=ship.mast,offset=Vector2(0,0),order=3,registrationScale=ship.mastScale},{role="sail",frames=ship.sail,offset=Vector2(0,0),order=2}}
+		if ship.sailAffine~=nil then local t=ship.sailAffine local reg=self:MakeLayerRegistration(source,t[1],t[2],t[3],t[4]) items[4].registrationScale=reg.registrationScale items[4].registrationOffset=reg.registrationOffset end
+		-- Native registration uses measured opaque pole extents; static art never changes with the frame clock.
+		local registration={
+			forest={mast={registrationScale=Vector2(1,0.760095),registrationOffset=Vector2(0,0)},bow={registrationScale=Vector2(1.022901,1.152861),registrationOffset=Vector2(0,1.252002)},sailFrames={{registrationScale=Vector2(0.500311,0.384999),registrationOffset=Vector2(2.198209,-1.076498)},{registrationScale=Vector2(0.5,0.383743),registrationOffset=Vector2(2.206567,-1.078776)},{registrationScale=Vector2(0.5,0.383743),registrationOffset=Vector2(2.206567,-1.087314)},{registrationScale=Vector2(0.5,0.382495),registrationOffset=Vector2(2.212139,-1.089549)}}},
+			red={mast={registrationScale=Vector2(1.000622,0.799182),registrationOffset=Vector2(0.005572,0)},bow={registrationScale=Vector2(1.022901,0.977),registrationOffset=Vector2(0,0)},sailFrames={{registrationScale=Vector2(0.550684,0.402051),registrationOffset=Vector2(1.881877,-1.24093)},{registrationScale=Vector2(0.550684,0.397096),registrationOffset=Vector2(1.888007,-1.267392)},{registrationScale=Vector2(0.550342,0.397797),registrationOffset=Vector2(1.90333,-1.261753)},{registrationScale=Vector2(0.550342,0.397096),registrationOffset=Vector2(1.891071,-1.280658)}}},
+			gear={mast={registrationScale=Vector2(1,0.788177),registrationOffset=Vector2(0,0)},bow={registrationScale=Vector2(1.023552,1.143026),registrationOffset=Vector2(0,1.181989)},sailFrames={{registrationScale=Vector2(0.9,0.844454),registrationOffset=Vector2(0.391164,0.551086)},{registrationScale=Vector2(0.9,0.838121),registrationOffset=Vector2(0.391164,0.523115)},{registrationScale=Vector2(0.9,0.844454),registrationOffset=Vector2(0.391164,0.551086)},{registrationScale=Vector2(0.9,0.838121),registrationOffset=Vector2(0.391164,0.523115)}}},
+			merchant={mast={registrationScale=Vector2(1.001244,0.740841),registrationOffset=Vector2(0.011144,0)},bow={registrationScale=Vector2(1.022901,1.200096),registrationOffset=Vector2(0,1.59071)},sailFrames={{registrationScale=Vector2(0.550342,0.417171),registrationOffset=Vector2(2.109797,-0.75004)},{registrationScale=Vector2(0.550342,0.416494),registrationOffset=Vector2(2.115926,-0.760282)},{registrationScale=Vector2(0.550342,0.412476),registrationOffset=Vector2(2.115926,-0.761326)},{registrationScale=Vector2(0.550342,0.410497),registrationOffset=Vector2(2.128185,-0.773269)}}},
+			sky={mast={registrationScale=Vector2(1.000622,0.796196),registrationOffset=Vector2(0.005572,0)},bow={registrationScale=Vector2(1.023552,1.091828),registrationOffset=Vector2(0,0.81874)},sailFrames={{registrationScale=Vector2(0.45028,0.335373),registrationOffset=Vector2(3.208868,-1.679372)},{registrationScale=Vector2(0.45028,0.333871),registrationOffset=Vector2(3.208868,-1.69178)},{registrationScale=Vector2(0.45028,0.33437),registrationOffset=Vector2(3.213883,-1.687656)},{registrationScale=Vector2(0.45028,0.333374),registrationOffset=Vector2(3.218898,-1.695891)}}},
+			maple={mast={registrationScale=Vector2(1.001245,0.774965),registrationOffset=Vector2(0.011158,0)},bow={registrationScale=Vector2(1.02293,1),registrationOffset=Vector2(0,0.166)},sailFrames={{registrationScale=Vector2(0.504359,0.469969),registrationOffset=Vector2(3.680721,-0.340145)},{registrationScale=Vector2(0.504047,0.469969),registrationOffset=Vector2(3.677931,-0.340145)},{registrationScale=Vector2(0.504047,0.469969),registrationOffset=Vector2(3.677931,-0.340145)},{registrationScale=Vector2(0.504047,0.469969),registrationOffset=Vector2(3.677931,-0.340145)}}},
+			lith={mast={registrationScale=Vector2(1,0.745052),registrationOffset=Vector2(0,0)},bow={registrationScale=Vector2(1.029898,1.082395),registrationOffset=Vector2(0,0.800174)},sailFrames={{registrationScale=Vector2(0.600371,0.489102),registrationOffset=Vector2(2.31665,-0.438082)},{registrationScale=Vector2(0.6,0.489102),registrationOffset=Vector2(2.313329,-0.438082)},{registrationScale=Vector2(0.600371,0.489102),registrationOffset=Vector2(2.31665,-0.438082)},{registrationScale=Vector2(0.6,0.489102),registrationOffset=Vector2(2.313329,-0.432602)}}},
+			ereve={mast={registrationScale=Vector2(1.000622,0.801185),registrationOffset=Vector2(0.005572,0)},bow={registrationScale=Vector2(1.022901,1.263749),registrationOffset=Vector2(0,2.041447)},sailFrames={{registrationScale=Vector2(0.604104,0.386685),registrationOffset=Vector2(2.3934,-1.242365)},{registrationScale=Vector2(0.604104,0.386685),registrationOffset=Vector2(2.3934,-1.242365)},{registrationScale=Vector2(0.604104,0.386685),registrationOffset=Vector2(2.3934,-1.242365)},{registrationScale=Vector2(0.604478,0.386685),registrationOffset=Vector2(2.396743,-1.242365)}}},
+			rien={mast={registrationScale=Vector2(1.000622,0.737423),registrationOffset=Vector2(0.005572,0)},bow={registrationScale=Vector2(1.022901,1.271229),registrationOffset=Vector2(0,2.088302)},sailFrames={{registrationScale=Vector2(0.6,0.411911),registrationOffset=Vector2(1.926427,-0.841848)},{registrationScale=Vector2(0.6,0.41631),registrationOffset=Vector2(1.92977,-0.846064)},{registrationScale=Vector2(0.6,0.410465),registrationOffset=Vector2(1.92977,-0.858711)},{registrationScale=Vector2(0.6,0.406898),registrationOffset=Vector2(1.92977,-0.889093)}}},
+			leafre={mast={registrationScale=Vector2(1.001245,0.789316),registrationOffset=Vector2(0.011151,0)},bow={registrationScale=Vector2(1.022265,1.163264),registrationOffset=Vector2(0,1.314921)},sailFrames={{registrationScale=Vector2(1.101369,0.475974),registrationOffset=Vector2(1.152657,-0.617479)},{registrationScale=Vector2(0.943397,0.491348),registrationOffset=Vector2(2.593529,-0.633705)},{registrationScale=Vector2(0.981701,0.496679),registrationOffset=Vector2(1.237441,-0.593306)},{registrationScale=Vector2(0.981701,0.496679),registrationOffset=Vector2(1.237441,-0.593306)}}},
+			edelstein={mast={registrationScale=Vector2(1.000622,0.700986),registrationOffset=Vector2(0.005572,0)},bow={registrationScale=Vector2(1.023552,1.241873),registrationOffset=Vector2(0,1.888581)},sailFrames={{registrationScale=Vector2(0.599627,0.511384),registrationOffset=Vector2(1.379215,-0.257009)},{registrationScale=Vector2(0.599254,0.512406),registrationOffset=Vector2(1.375872,-0.243179)},{registrationScale=Vector2(0.599627,0.512406),registrationOffset=Vector2(1.379215,-0.248874)},{registrationScale=Vector2(0.599627,0.511384),registrationOffset=Vector2(1.379215,-0.251326)}}},
+			herbtown={mast={registrationScale=Vector2(1,0.699503),registrationOffset=Vector2(0,0)},bow={registrationScale=Vector2(1.024188,1.31271),registrationOffset=Vector2(0,2.393661)},sailFrames={{registrationScale=Vector2(0.599627,0.34639),registrationOffset=Vector2(2.282044,-1.034336)},{registrationScale=Vector2(0.599627,0.34639),registrationOffset=Vector2(2.348868,-1.034336)},{registrationScale=Vector2(0.599627,0.34639),registrationOffset=Vector2(2.282044,-1.034336)},{registrationScale=Vector2(0.599627,0.34639),registrationOffset=Vector2(2.282044,-1.034336)}}},
+			aqua={mast={registrationScale=Vector2(1.000622,0.763855),registrationOffset=Vector2(0.005576,0)},bow={registrationScale=Vector2(1.022265,1.17208),registrationOffset=Vector2(0,1.383819)},sailFrames={{registrationScale=Vector2(0.650404,0.367965),registrationOffset=Vector2(1.99832,-1.052341)},{registrationScale=Vector2(0.650404,0.367965),registrationOffset=Vector2(1.99832,-1.048247)},{registrationScale=Vector2(0.650404,0.368701),registrationOffset=Vector2(1.99832,-1.046481)},{registrationScale=Vector2(0.650404,0.367965),registrationOffset=Vector2(1.99832,-1.048247)}}}
+		}
+		local fit=registration[shipId]
+		if fit~=nil then
+			for _,item in ipairs(items) do
+				local reg=fit[item.role]
+				if reg~=nil then item.registrationScale=reg.registrationScale item.registrationOffset=reg.registrationOffset end
+				if item.role=="sail" and fit.sailFrames~=nil then item.frameRegistrations=fit.sailFrames end
+			end
+		end
+
+		-- Transparency correction changed the source framing; restore the approved deck coordinates natively.
+		if shipId=="merchant" then
+			local reg=self:MakeLayerRegistration(source,0.925926,42.5926,0.925926,151.8519)
+			items[1].registrationScale=reg.registrationScale
+			items[1].registrationOffset=reg.registrationOffset
+		end
+
+		-- Keep the platform top fixed while tucking redundant rear belly inside the near shell.
+		if shipId=="leafre" or shipId=="edelstein" or shipId=="herbtown" then
+			local depth=shipId == "leafre" and 0.80 or 0.92
+			local reg=self:MakeLayerRegistration(source,1,0,depth,ship.deck.y*(1-depth))
+			items[1].registrationScale=reg.registrationScale
+			items[1].registrationOffset=reg.registrationOffset
+			ship.engine=Vector2(ship.engine.x,depth*ship.engine.y+ship.deck.y*(1-depth))
+		end
+
+		if ship.mechanism~=nil then
+			local wheelX,wheelY,wheelRadius={960,800,960,978},{580,535,595,615},{135,130,110,80}
+			local registrations={} for i=1,4 do local a=48/wheelRadius[i] registrations[i]=self:MakeLayerRegistration(source,a,1170-a*wheelX[i],a,665-a*wheelY[i]) end
+			table.insert(items,{role="mechanism",frames=ship.mechanism,offset=Vector2(0,0),order=2,frameRegistrations=registrations})
+		end
+		local flameFrames={"cab18875f72b468082913e896a120f65","2cc658e3c0624e46aa0fa8753388dbc7","dfed5c49cdd54625bd85db3375badb62","546e72de3f404c97bfc9db60cd8a73a5"}
+		local flameRegs={{registrationScale=Vector2(0.6875,1),registrationOffset=Vector2(2.9493,-0.0623)},{registrationScale=Vector2(0.6574,1),registrationOffset=Vector2(3.2402,-0.0400)},{registrationScale=Vector2(0.6535,1),registrationOffset=Vector2(3.2476,-0.0823)},{registrationScale=Vector2(0.6226,1),registrationOffset=Vector2(3.5748,-0.1279)}}
+		table.insert(items,{role="flame",frames=flameFrames,offset=Vector2(ship.engine.x-1290,690-ship.engine.y),order=-3,frameRegistrations=flameRegs})
+		return self:FinalizeSharedGeometry({id=shipId,name=ship.name,visualDeckLift=0.30,hullRuid=ship.hullRuid,foregroundRuid=ship.bow,deckContactPx=ship.deck,deckContactCanvasPixels=source,turretScale=0.38,socket=ship.deck,animations={},layers={canvasPixels=Vector2(1792,1088),sourceCanvasPixels=source,frameSeconds=0.15,items=items}})
+	end
+
+	method table FinalizeSharedGeometry(table definition)
+		if definition == nil or definition.layers == nil or definition.layers.items == nil then return definition end
+		local canvas = Vector2(1792, 1088)
+		local deck = Vector2(266.35, 667.48)
+		local sharedRearRuid = "09438dd47fef4d1e9b36304ec0028a22"
+		local rearOverrides = {forest="8b0de93c3dee459d93a61713375348d3",red="2d7b5355ddfc4927ba59075b867acbb4",gear="42e55f9125a24633a2f80b25bde150d0",ereve="458ab6d0de0d47c38db2ac1df94639ac",rien="5c4e9832ab7841689fd25fce0cb21c32",leafre="938cf88201ec40a5aca593183f1a1761",edelstein="8d0f10ba4cb34f4bb16f4e66be83ee9b",herbtown="209a9085e65e4bc19b1bdcda4fd1f74a",aqua="b261f4d90bb84b729834257ae02225c2",merchant="24761ff44b534ff68f91a44931703e9b",sky="3068b6a06fcb4b72bc46e7adcaceb4b9",maple="13088ed2f4a949a383b509c49cfcdeff",lith="2474e4d97af147da88e85b857333919c"}
+		local platformRuid = "bebb9291622341898d79853200a84f66"
+		local bowFits = {
+			small_sampan={scale=Vector2(0.799961400,0.920020092),offset=Vector2(-1.680500713,-0.289090723)},
+			forest={scale=Vector2(1.013716223,1.160835238),offset=Vector2(0.069007736,1.095103218)},
+			red={scale=Vector2(1.018520565,1.167545268),offset=Vector2(0.098855782,1.144842977)},
+			gear={scale=Vector2(1.016908757,1.160835238),offset=Vector2(0.096343447,1.082485948)},
+			merchant={scale=Vector2(1.014673462,1.157509062),offset=Vector2(0.077268149,1.064156562)},
+			sky={scale=Vector2(1.014986434,1.167545268),offset=Vector2(0.079755331,1.132152775)},
+			maple={scale=Vector2(1.019156788,1.157509062),offset=Vector2(0.127160104,1.051575444)},
+			lith={scale=Vector2(1.018520565,1.167545268),offset=Vector2(0.110466398,1.132152775)},
+			ereve={scale=Vector2(1.017556057,1.170929457),offset=Vector2(0.102143258,1.163565623)},
+			rien={scale=Vector2(1.017556057,1.170929457),offset=Vector2(0.102143258,1.163565623)},
+			leafre={scale=Vector2(1.009905260,1.150913569),offset=Vector2(0.070658571,1.015301681)},
+			edelstein={scale=Vector2(1.011163510,1.154201893),offset=Vector2(0.069834708,1.033386743)},
+			herbtown={scale=Vector2(1.014986434,1.164180584),offset=Vector2(0.079755331,1.113574611)},
+			aqua={scale=Vector2(1.013716223,1.164180584),offset=Vector2(0.069007736,1.113574611)}
+		}
+		local flameFrames = {"cab18875f72b468082913e896a120f65","2cc658e3c0624e46aa0fa8753388dbc7","dfed5c49cdd54625bd85db3375badb62","546e72de3f404c97bfc9db60cd8a73a5"}
+		local flameRegs = {
+			{registrationScale=Vector2(0.6875,1),registrationOffset=Vector2(2.9493,-0.0623)},
+			{registrationScale=Vector2(0.6574,1),registrationOffset=Vector2(3.2402,-0.0400)},
+			{registrationScale=Vector2(0.6535,1),registrationOffset=Vector2(3.2476,-0.0823)},
+			{registrationScale=Vector2(0.6226,1),registrationOffset=Vector2(3.5748,-0.1279)}
+		}
+		-- Native fit candidates measured from authored sail alpha; no PNG pixels are modified.
+		local sharedSailFits = {
+			small_sampan={{registrationScale=Vector2(1.001291512915,0.986594332855),registrationOffset=Vector2(0.006523985240,-0.034146341463)},{registrationScale=Vector2(0.992138939671,0.974707654146),registrationOffset=Vector2(0.040000000000,-0.078313253012)},{registrationScale=Vector2(0.836209553159,0.851586687307),registrationOffset=Vector2(0.282292758089,-0.194736842105)},{registrationScale=Vector2(0.993956043956,0.986594332855),registrationOffset=Vector2(0.051076923077,-0.056097560976)}},
+			forest={{registrationScale=Vector2(0.663447432763,0.618743673378),registrationOffset=Vector2(1.814474327628,0.115105162524)},{registrationScale=Vector2(0.673325062035,0.618743673378),registrationOffset=Vector2(1.855900744417,0.121988527725)},{registrationScale=Vector2(0.652283653846,0.616386554622),registrationOffset=Vector2(1.791884615385,0.104000000000)},{registrationScale=Vector2(0.651500600240,0.617562864841),registrationOffset=Vector2(1.789781512605,0.106106870229)}},
+			red={{registrationScale=Vector2(0.695310499360,0.574195486365),registrationOffset=Vector2(1.321618437900,0.016696269982)},{registrationScale=Vector2(0.720208885942,0.566150715978),registrationOffset=Vector2(1.399596816976,-0.035376532399)},{registrationScale=Vector2(0.729889112903,0.562212276215),registrationOffset=Vector2(1.417870967742,-0.048347826087)},{registrationScale=Vector2(0.680068836045,0.569140948633),registrationOffset=Vector2(1.304100125156,-0.036619718310)}},
+			gear={{registrationScale=Vector2(0.938927335640,1.230429434131),registrationOffset=Vector2(-0.493647058824,2.600000000000)},{registrationScale=Vector2(0.938927335640,1.230429434131),registrationOffset=Vector2(-0.493647058824,2.600000000000)},{registrationScale=Vector2(0.938927335640,1.230429434131),registrationOffset=Vector2(-0.493647058824,2.600000000000)},{registrationScale=Vector2(0.938927335640,1.230429434131),registrationOffset=Vector2(-0.493647058824,2.600000000000)}},
+			merchant={{registrationScale=Vector2(0.592835698690,0.590990966771),registrationOffset=Vector2(1.528890829694,-0.157586837294)},{registrationScale=Vector2(0.564488045738,0.588368983957),registrationOffset=Vector2(1.457696465696,-0.181818181818)},{registrationScale=Vector2(0.623136467890,0.589912516101),registrationOffset=Vector2(1.600550458716,-0.159124087591)},{registrationScale=Vector2(0.579549092850,0.595344491388),registrationOffset=Vector2(1.527795090715,-0.164640883978)}},
+			sky={{registrationScale=Vector2(0.483860195904,0.485393481717),registrationOffset=Vector2(2.555063223508,-0.589189189189)},{registrationScale=Vector2(0.480013250883,0.480344812516),registrationOffset=Vector2(2.545752650177,-0.625557206538)},{registrationScale=Vector2(0.487331838565,0.481776540721),registrationOffset=Vector2(2.578532735426,-0.619076005961)},{registrationScale=Vector2(0.470977883781,0.477506733860),registrationOffset=Vector2(2.497491760624,-0.627769571640)}},
+			maple={{registrationScale=Vector2(0.520714285714,0.629974048443),registrationOffset=Vector2(2.401600000000,0.517647058824)},{registrationScale=Vector2(0.520392857143,0.629974048443),registrationOffset=Vector2(2.398720000000,0.517647058824)},{registrationScale=Vector2(0.520392857143,0.629974048443),registrationOffset=Vector2(2.398720000000,0.517647058824)},{registrationScale=Vector2(0.520392857143,0.629974048443),registrationOffset=Vector2(2.398720000000,0.517647058824)}},
+			lith={{registrationScale=Vector2(0.637237762238,0.584157754011),registrationOffset=Vector2(0.462937062937,-0.247272727273)},{registrationScale=Vector2(0.636844405594,0.584157754011),registrationOffset=Vector2(0.459412587413,-0.247272727273)},{registrationScale=Vector2(0.637237762238,0.584157754011),registrationOffset=Vector2(0.462937062937,-0.247272727273)},{registrationScale=Vector2(0.636844405594,0.584157754011),registrationOffset=Vector2(0.459412587413,-0.247272727273)}},
+			ereve={{registrationScale=Vector2(0.610516759777,0.537268837301),registrationOffset=Vector2(1.651673743017,0.011371237458)},{registrationScale=Vector2(0.593926630435,0.535477941176),registrationOffset=Vector2(1.607878260870,0.002000000000)},{registrationScale=Vector2(0.592638286334,0.533698944694),registrationOffset=Vector2(1.611036876356,-0.001328903654)},{registrationScale=Vector2(0.596237731734,0.533698944694),registrationOffset=Vector2(1.622900763359,-0.001328903654)}},
+			rien={{registrationScale=Vector2(0.561801242236,0.584120832449),registrationOffset=Vector2(1.098086956522,0.631046931408)},{registrationScale=Vector2(0.560640495868,0.598157007720),registrationOffset=Vector2(1.127140495868,0.756746765250)},{registrationScale=Vector2(0.562966804979,0.574783199248),registrationOffset=Vector2(1.112829875519,0.547424511545)},{registrationScale=Vector2(0.562383419689,0.579933586338),registrationOffset=Vector2(1.099183419689,0.593548387097)}},
+			leafre={{registrationScale=Vector2(0.639976415094,0.709655572755),registrationOffset=Vector2(0.582037735849,0.448684210526)},{registrationScale=Vector2(0.639976415094,0.705786131246),registrationOffset=Vector2(0.605216981132,0.436859323882)},{registrationScale=Vector2(0.639976415094,0.705017301038),registrationOffset=Vector2(0.603433962264,0.427450980392)},{registrationScale=Vector2(0.639976415094,0.706556640123),registrationOffset=Vector2(0.583820754717,0.442358078603)}},
+			edelstein={{registrationScale=Vector2(0.645669642857,0.592200774277),registrationOffset=Vector2(0.655600000000,0.158318098720)},{registrationScale=Vector2(0.642209715640,0.585775449420),registrationOffset=Vector2(0.670597156398,0.119710669078)},{registrationScale=Vector2(0.645669642857,0.592200774277),registrationOffset=Vector2(0.706000000000,0.138574040219)},{registrationScale=Vector2(0.644135985748,0.591120115930),registrationOffset=Vector2(0.682869358670,0.156204379562)}},
+			herbtown={{registrationScale=Vector2(0.622362385321,0.414875565611),registrationOffset=Vector2(1.316183486239,-0.792307692308)},{registrationScale=Vector2(0.622362385321,0.414875565611),registrationOffset=Vector2(1.316183486239,-0.792307692308)},{registrationScale=Vector2(0.622362385321,0.414875565611),registrationOffset=Vector2(1.316183486239,-0.792307692308)},{registrationScale=Vector2(0.622362385321,0.414875565611),registrationOffset=Vector2(1.316183486239,-0.792307692308)}},
+			aqua={{registrationScale=Vector2(0.791107871720,0.515291307606),registrationOffset=Vector2(-0.912163265306,0.146496815287)},{registrationScale=Vector2(0.787663280116,0.511221076108),registrationOffset=Vector2(-0.881683599419,0.126066350711)},{registrationScale=Vector2(0.787663280116,0.512029970216),registrationOffset=Vector2(-0.890461538462,0.133544303797)},{registrationScale=Vector2(0.796916299559,0.511221076108),registrationOffset=Vector2(-0.892511013216,0.126066350711)}}
+		}
+		-- Regional mast artwork, registered to shared shaft centers, base and main mast height.
+		local mastFits = {
+			small_sampan={ruid="b491e3b3aeac435ab513532b8ab12f70",scale=Vector2(0.998755444928,1.001021450460),offset=Vector2(0.000000000000,0.190844989780)},
+			forest={ruid="561f700b96c3414691cc69bd4799337f",scale=Vector2(0.865665931477,0.889292232079),offset=Vector2(-0.819776781562,1.115093684219)},
+			red={ruid="2354ed6e105f4ffaab530904b104852f",scale=Vector2(0.958180273133,0.960468102120),offset=Vector2(-0.876629263103,1.333895051597)},
+			gear={ruid="30091bf69329427ca0559a21a9477819",scale=Vector2(0.939898498160,0.927985150081),offset=Vector2(-0.907588140934,1.169330235784)},
+			merchant={ruid="a507e59ea4c549bfaeacbc77157f15b1",scale=Vector2(0.807345552900,0.811156753758),offset=Vector2(-0.706965463244,0.573142475560)},
+			sky={ruid="c63fa88589914ab9a34149fbf95de69c",scale=Vector2(1.245529827982,0.952151430031),offset=Vector2(-1.068605967772,1.351498718074)},
+			maple={ruid="9cbb5b90059f4bdb8f6b06ff3a2e14be",scale=Vector2(0.852204619145,0.845797436855),offset=Vector2(-1.276813939017,0.564843681405)},
+			lith={ruid="e375c92baed84d79bfb3f0c28a49782c",scale=Vector2(0.646500055903,0.762629035734),offset=Vector2(-1.527179930815,0.123078533044)},
+			ereve={ruid="e6565e0082934ae883225107f0ec7770",scale=Vector2(0.954925280879,0.978853785545),offset=Vector2(-0.884879388952,1.470951608560)},
+			rien={ruid="80fd1358987148e7bda7222e289e7133",scale=Vector2(0.955611425216,0.863772326975),offset=Vector2(-0.901648851956,1.099799411004)},
+			leafre={ruid="f7991502b53643e485a229763d978bac",scale=Vector2(0.943633194179,0.916684471319),offset=Vector2(-0.962645116358,1.071906829971)},
+			edelstein={ruid="6ffcd15e846b4329a2bcdaa5e0cb0875",scale=Vector2(0.751197179358,0.777455359636),offset=Vector2(-0.819802195741,0.655615225483)},
+			herbtown={ruid="ec5f2147d4144c8a94fbd1b3765d19d6",scale=Vector2(0.736452606623,0.750224791034),offset=Vector2(-0.903616923892,0.403251440743)},
+			aqua={ruid="c959c76b704c4ef69f1e5df2408a8873",scale=Vector2(0.937425081060,0.902462286291),offset=Vector2(-2.775947859693,1.163673370255)}
+		}
+		-- Register each rear engine outlet and wooden deck baseline to the same mother hull.
+		local rearFits = {
+			small_sampan={scale=Vector2(1.000000000000,0.857506361323),offset=Vector2(0.000000000000,-1.096169468771)},
+			forest={scale=Vector2(0.998336106489,0.853164556962),offset=Vector2(-0.001724489036,-1.129569930885)},
+			red={scale=Vector2(0.975609756098,0.844611528822),offset=Vector2(-0.188365489625,-1.138989805803)},
+			gear={scale=Vector2(0.998336106489,0.848866498741),offset=Vector2(-0.001724489036,-1.162633864413)},
+			merchant={scale=Vector2(1.000000000000,0.853164556962),offset=Vector2(0.022288557214,-1.129569930885)},
+			sky={scale=Vector2(0.882453076779,0.780890233280),offset=Vector2(-0.682162696452,-1.661320911914)},
+			maple={scale=Vector2(0.827015851137,0.693415637860),offset=Vector2(-0.773747801310,-2.709470406557)},
+			lith={scale=Vector2(0.951625693894,0.819951338200),offset=Vector2(-0.437225135228,-1.667845496296)},
+			ereve={scale=Vector2(0.992555831266,0.866323907455),offset=Vector2(-0.057491204029,-1.009062932063)},
+			rien={scale=Vector2(0.920245398773,0.806220095694),offset=Vector2(-0.359556817141,-1.531062905451)},
+			leafre={scale=Vector2(0.911854103343,0.785547785548),offset=Vector2(-0.365728802795,-1.728380739914)},
+			edelstein={scale=Vector2(0.986842105263,0.855329949239),offset=Vector2(-0.090620581304,-1.108154422680)},
+			herbtown={scale=Vector2(0.932400932401,0.792941176471),offset=Vector2(-0.480502847070,-1.839849488753)},
+			aqua={scale=Vector2(0.948616600791,0.819951338200),offset=Vector2(-0.248830157513,-1.476288766488)}
+		}
+		local platformScale = 0.201342425557
+		local platformOffset = Vector2(-6.285950128,-5.679503112)
+		local items = definition.layers.items
+		local foundPlatform, foundFlame = false, false
+		definition.visualDeckLift = 0.30
+		definition.deckContactPx = deck
+		definition.deckContactCanvasPixels = canvas
+		definition.turretScale = 0.38
+		definition.socket = deck
+		definition.layers.canvasPixels = canvas
+		definition.layers.sourceCanvasPixels = canvas
+		for _, item in ipairs(items) do
+			if item.role == "stern" then
+				local fit = rearFits[definition.id]
+				item.ruid = rearOverrides[definition.id] or sharedRearRuid
+				item.frames = nil
+				item.registrationScale = fit.scale
+				item.registrationOffset = fit.offset
+				item.frameRegistrations = nil
+				item.offset = Vector2(0,0)
+				item.order = -3
+			elseif item.role == "bow" then
+				local fit = bowFits[definition.id]
+				if fit ~= nil then
+					item.registrationScale = fit.scale
+					item.registrationOffset = fit.offset
+				end
+				item.offset = Vector2(0,0)
+				item.order = 5
+			elseif item.role == "mast" then
+				local fit = mastFits[definition.id]
+				item.ruid = fit.ruid
+				item.frames = nil
+				item.registrationScale = fit.scale
+				item.registrationOffset = fit.offset
+				item.offset = Vector2(0,0)
+				item.order = 3
+			elseif item.role == "sail" then
+				-- Each skin keeps its own four authored frames; align their luff and size to the shared rig.
+				item.registrationScale = nil
+				item.registrationOffset = nil
+				item.frameRegistrations = sharedSailFits[definition.id]
+				if definition.id == "leafre" then item.frames = {"80a975f27ea04759925494a05046f3c8","268b49f54bd3465c85fae32fc9cd0eaf","74fefb49c4224911a4e0eeeddf66d73a","00108b484b3547d98c7a8366bbccc4eb"} end
+				item.offset = Vector2(0,0)
+				item.order = 2
+			elseif item.role == "mechanism" then
+				item.order = 2
+			elseif item.role == "flame" then
+				foundFlame = true
+				item.frames = flameFrames
+				item.ruid = nil
+				item.frameRegistrations = flameRegs
+				item.registrationScale = nil
+				item.registrationOffset = nil
+				item.offset = Vector2(0,0)
+				item.order = -4
+			end
+		end
+		for _, item in ipairs(items) do if item.role == "platform" then foundPlatform = true end end
+		if not foundPlatform then
+			table.insert(items,{role="platform",ruid=platformRuid,offset=Vector2(0,0),order=-2,
+				registrationScale=Vector2(platformScale,platformScale),registrationOffset=platformOffset})
+		end
+		if not foundFlame then table.insert(items,{role="flame",frames=flameFrames,offset=Vector2(0,0),order=-4,frameRegistrations=flameRegs}) end
+		return definition
+	end
+
+	method Vector3 GetTurretRootLocalPosition(table spec, Vector3 footLocal, boolean flipX)
+		if spec==nil or spec.deckContactPx==nil then return nil end
+		local sourceCanvas=spec.deckContactCanvasPixels or (spec.layers~=nil and spec.layers.sourceCanvasPixels or Vector2(1792,1088))
+		local canonicalCanvas=Vector2(1792,1088)
+		if sourceCanvas.x<=0 or sourceCanvas.y<=0 then return nil end
+		local contactX=spec.deckContactPx.x*canonicalCanvas.x/sourceCanvas.x
+		local contactY=spec.deckContactPx.y*canonicalCanvas.y/sourceCanvas.y
+		local deckX=(contactX-canonicalCanvas.x*0.5)/100 if flipX then deckX=-deckX end
+		local deckLocal=Vector3(deckX,(canonicalCanvas.y*0.5-contactY)/100,0)
+		local scale=spec.turretScale or 0.43
+		return Vector3(deckLocal.x-footLocal.x*scale,deckLocal.y-footLocal.y*scale,deckLocal.z-footLocal.z*scale)
+	end
+
+	method table GetShipIds()
+		return {"small_sampan", "forest", "red", "gear", "merchant", "sky", "maple", "lith", "ereve", "rien", "leafre", "edelstein", "herbtown", "aqua"}
+	end
+end

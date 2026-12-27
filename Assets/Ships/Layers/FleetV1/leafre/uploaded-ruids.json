@@ -1,0 +1,102 @@
+{
+  "id": "leafre",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "16a9a1cf845244e98e47f70ce26224b6",
+      "sha256": "405584352d38d45c1349290f0b6a8f0eea41d34cfa03e6a9688ce2f9ba6bb959",
+      "bytes": 799775,
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "4b02ff16cd1d42bea61bf617d6b4898c",
+      "sha256": "06c94ba5384d1b740c7fcf035ec32c3408f3ef4b7f5c475218104c148fe4176a",
+      "bytes": 802110,
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "a2dd996b59154d15bc0c9fc68b549eb5",
+      "sha256": "62ecd7870b3881db323ad1b3b0931540b92a2e414ebc5d0a9a98befc476ce891",
+      "bytes": 776104,
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "72a6ee7558204f3793768154a41916cb",
+      "sha256": "9795bea21312fdbef65dd71fe57e9d24ed4abf31aaeb4460b5d0915dca3ebf2d",
+      "bytes": 793349,
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "ccb4e2c0676d43bfae2461a4b2c751b8"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "c6fe46c6db14467b8548d513aefaba25"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "c6261fa58f7941f1ad4c40b4c896612b"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "3a3ad33e55ce4fa4b183b866fceba8cf"
+    },
+    {
+      "file": "front.png",
+      "ruid": "25e91eef108c457ba65da92c8112dea2",
+      "sha256": "a5cb99219e9b430611876f88981d0bd046961cc24e864df0518d544948ce9e67",
+      "bytes": 485793
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "da4463913ee543ddb13197bd550d83ea"
+    }
+  ],
+  "retiredFiles": [
+    {
+      "file": "front.png",
+      "ruid": "937090d7adca4dfe87e88d0553bdf202",
+      "sha256": "a5cb99219e9b430611876f88981d0bd046961cc24e864df0518d544948ce9e67",
+      "bytes": 485793,
+      "reason": "replaced by cross-QA-approved narrow front shell"
+    },
+    {
+      "file": "rear-f0.png",
+      "ruid": "df212002a46c4d2ca7e347193ec14b65",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by independently accepted final art 2026-10-20"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "0aeac857e0ba444c986668aec53ad1da",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by independently accepted final art 2026-10-20"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "20929f3c4235430a943422d627b2d432",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by independently accepted final art 2026-10-20"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "e204b20e4e9a48918541d37ca001d676",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by independently accepted final art 2026-10-20"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

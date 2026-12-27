@@ -1,0 +1,200 @@
+@Component
+script GVCannonTurret extends Component
+
+	property string mountSize = "S"
+	property string barrelSize = "S"
+	property string baseRuid = "b7be42dc2e1240ff957de05a842901e8"
+	property string rearBaseRuid = "0d02802bacd34f55b62a0e0a11ade6b9"
+	property string barrelRuid = "f958e3b1060e41c184dea7509d88b7b0"
+	property Vector2 baseSocketPixel = Vector2(524, 573)
+	property Vector2 rearBaseSocketPixel = Vector2(549, 619)
+	property number rearArtworkScale = 0.87
+	property Vector2 barrelSocketPixel = Vector2(427, 492)
+	property Vector2 muzzlePixel = Vector2(1432, 534)
+	property number barrelArtworkScale = 0.88
+	property number barrelLengthScale = 0.80
+	property number mountHeightScale = 1.15
+	property number mountFootPixelY = 200
+	property number mountFootCenterPixelX = 524
+	property number mountLift = 0
+	property Vector3 baseFootLocal = Vector3(0, -3.73, 0)
+	property number turnSpeed = 180
+	property number minimumElevation = 0
+	property number maximumElevation = 75
+	property integer mountFacing = -1
+	property integer facing = -1
+	property number angle = 0
+	property number recoilRemaining = 0
+	property boolean ready = false
+	property Entity baseView = nil
+	property Entity rearBaseView = nil
+	property Entity pivot = nil
+	property Entity barrelView = nil
+	property Vector3 muzzleLocal = Vector3(0, 0, 0)
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 原生模型先生成，腳本後掛接；砲座保持固定，只有 Pivot 旋轉。
+		self.baseView = self.Entity:GetChildByName("Base")
+		self.rearBaseView = self.Entity:GetChildByName("RearBase")
+		self.pivot = self.Entity:GetChildByName("Pivot")
+		self.barrelView = self.Entity:GetChildByName("Barrel", true)
+		self.ready = false
+		self._T.loadAttempts = 0
+		self._T.retryCountdown = 0
+		log("[VRF] turret boot size=" .. self.mountSize)
+		self:LoadArtwork()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void LoadArtwork()
+		-- 背景預載並讀取真正 PPU／pivot，避免以圖片中心猜旋轉軸。
+		if self._T.loading or self.ready or (self._T.loadAttempts or 0) >= 3 then return end
+		if not isvalid(self.baseView) or not isvalid(self.rearBaseView) or not isvalid(self.pivot) or not isvalid(self.barrelView) then return end
+		if self.mountSize ~= self.barrelSize then
+			self._T.loadAttempts = 3
+			log_warning("[Cannon] incompatible mount/barrel size")
+			return
+		end
+		self._T.loading = true
+		self._T.loadAttempts = (self._T.loadAttempts or 0) + 1
+		_ResourceService:PreloadAsync({self.baseRuid, self.rearBaseRuid, self.barrelRuid}, function(results)
+			if not isvalid(self.Entity) then return end
+			local baseSprite = _ResourceService:LoadSpriteAndWait(self.baseRuid)
+			local rearSprite = _ResourceService:LoadSpriteAndWait(self.rearBaseRuid)
+			local barrelSprite = _ResourceService:LoadSpriteAndWait(self.barrelRuid)
+			if rearSprite == nil or not rearSprite.IsLoadComplete or rearSprite.PixelPerUnit <= 0 or baseSprite == nil or barrelSprite == nil or not baseSprite.IsLoadComplete or not barrelSprite.IsLoadComplete or baseSprite.PixelPerUnit <= 0 or barrelSprite.PixelPerUnit <= 0 then
+				self._T.loading = false
+				self._T.retryCountdown = 1
+				log_warning("[Cannon] artwork load failed attempt=" .. tostring(self._T.loadAttempts))
+				return
+			end
+			if not isvalid(self.baseView) or not isvalid(self.rearBaseView) or not isvalid(self.pivot) or not isvalid(self.barrelView) then return end
+			local bp = baseSprite.PivotPixel
+			self._T.baseSprite = baseSprite
+			local rp = barrelSprite.PivotPixel
+			local ppu = barrelSprite.PixelPerUnit
+			local artScale = self.barrelArtworkScale
+			local lengthScale = self.barrelLengthScale or 1
+			self.mountLift = (self.baseSocketPixel.y-self.mountFootPixelY)/baseSprite.PixelPerUnit*(self.mountHeightScale-1)
+			self._T.baseArtworkOffset = Vector3((bp.x-self.baseSocketPixel.x)/baseSprite.PixelPerUnit, (bp.y-self.baseSocketPixel.y)/baseSprite.PixelPerUnit, 0)
+			local rearPivot = rearSprite.PivotPixel
+			self._T.rearArtworkOffset = Vector3((rearPivot.x-self.rearBaseSocketPixel.x)/rearSprite.PixelPerUnit*self.rearArtworkScale, (rearPivot.y-self.rearBaseSocketPixel.y)/rearSprite.PixelPerUnit*self.rearArtworkScale, 0)
+			self:SetMountFacing(self.mountFacing)
+			self:UpdateBaseFootLocal()
+			self.barrelView.TransformComponent.Position = Vector3((rp.x-self.barrelSocketPixel.x)/ppu, (rp.y-self.barrelSocketPixel.y)/ppu, 0)
+			self.pivot.TransformComponent.Scale = Vector3(artScale*lengthScale*self.facing, artScale, 1)
+			self.muzzleLocal = Vector3((self.muzzlePixel.x-self.barrelSocketPixel.x)/ppu*artScale*lengthScale, (self.muzzlePixel.y-self.barrelSocketPixel.y)/ppu*artScale, 0)
+			self.rearBaseView.SpriteRendererComponent.SpriteRUID = self.rearBaseRuid
+			self.baseView.SpriteRendererComponent.SpriteRUID = self.baseRuid
+			self.barrelView.SpriteRendererComponent.SpriteRUID = self.barrelRuid
+			self.rearBaseView.SpriteRendererComponent.Enable = true
+			self.baseView.SpriteRendererComponent.Enable = true
+			self.barrelView.SpriteRendererComponent.Enable = true
+			self.pivot.TransformComponent.Position = Vector3(0, self.mountLift, 0)
+			self.ready = true
+			self._T.loading = false
+			log("[VRF] turret artwork ready version=v3-split proportions=barrel80-mount115 layers=rear-barrel-front size=" .. self.mountSize .. " mountFacing=" .. tostring(self.mountFacing) .. " muzzle=" .. tostring(self.muzzleLocal))
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetMountFacing(integer direction)
+		-- 固定砲座依船艏鏡像，偏移也繞耳軸反轉；索敵只轉砲管，不帶著砲座翻面。
+		self.mountFacing = direction < 0 and -1 or 1
+		local heightScale = self.mountHeightScale or 1
+		local lift = self.mountLift or 0
+		local offset = self._T.baseArtworkOffset
+		if offset == nil or not isvalid(self.baseView) then return end
+		self.baseView.TransformComponent.Scale = Vector3(self.mountFacing, heightScale, 1)
+		self.baseView.TransformComponent.Position = Vector3(offset.x*self.mountFacing, offset.y*heightScale+lift, offset.z)
+		local rearOffset = self._T.rearArtworkOffset
+		if rearOffset ~= nil and isvalid(self.rearBaseView) then
+			self.rearBaseView.TransformComponent.Scale = Vector3(self.rearArtworkScale*self.mountFacing, self.rearArtworkScale*heightScale, 1)
+			self.rearBaseView.TransformComponent.Position = Vector3(rearOffset.x*self.mountFacing, rearOffset.y*heightScale+lift, rearOffset.z)
+		end
+		self:UpdateBaseFootLocal()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- 後座力只移動砲管圖，固定砲座與瞄準支點均不移動。
+		if not self.ready then
+			self._T.retryCountdown = math.max(0, (self._T.retryCountdown or 0)-delta)
+			if self._T.retryCountdown <= 0 then self:LoadArtwork() end
+			return
+		end
+		self.recoilRemaining = math.max(0, self.recoilRemaining-delta)
+		local distance = 0.2 * self.recoilRemaining / 0.12
+		local radians = self.angle * math.pi / 180
+		self.pivot.TransformComponent.Position = Vector3(-math.cos(radians)*distance*self.facing, (self.mountLift or 0)-math.sin(radians)*distance*self.facing, 0)
+	end
+
+	@ExecSpace("ClientOnly")
+	method number GetDesiredAngle(Vector3 worldTarget)
+		-- 左右以鏡像換向；顯示仰角受限，射擊目標仍由彈道系統保留。
+		local localTarget = self.Entity.TransformComponent:ToLocalPoint(worldTarget)
+		local x, y = math.abs(localTarget.x), localTarget.y-(self.mountLift or 0)
+		local distance = math.sqrt(x*x+y*y)
+		local heading = 0
+		if math.abs(x) <= 0.000001 then heading = y >= 0 and math.pi/2 or -math.pi/2
+		else heading = math.atan(y/x) end
+		local correction = 0
+		if distance > math.abs(self.muzzleLocal.y)+0.001 then correction = math.asin(self.muzzleLocal.y/distance) end
+		local low = math.max(0, math.min(89, self.minimumElevation))
+		local high = math.max(low, math.min(89, self.maximumElevation))
+		local elevation = math.max(low, math.min(high, (heading-correction)*180/math.pi))
+		return localTarget.x < 0 and -elevation or elevation
+	end
+
+	@ExecSpace("ClientOnly")
+	method void UpdateBaseFootLocal()
+		-- Recalculate the mount feet from loaded sprite dimensions, pivot, PPU, and final mount transform.
+		local sprite = self._T.baseSprite
+		local transform = isvalid(self.baseView) and self.baseView.TransformComponent or nil
+		if sprite == nil or transform == nil or sprite.PixelPerUnit <= 0 then return end
+		local pivot = sprite.PivotPixel
+		self.baseFootLocal = Vector3(
+			transform.Position.x + ((self.mountFootCenterPixelX or self.baseSocketPixel.x)-pivot.x)/sprite.PixelPerUnit*transform.Scale.x,
+			transform.Position.y + (self.mountFootPixelY-pivot.y)/sprite.PixelPerUnit*transform.Scale.y,
+			transform.Position.z
+		)
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean AimAt(Vector3 worldTarget, number delta, boolean snap)
+		-- 對受限角度追蹤；左右換向以鏡像完成，不穿越甲板下半圓。
+		if not self.ready or not isvalid(self.pivot) then return false end
+		local localTarget = self.Entity.TransformComponent:ToLocalPoint(worldTarget)
+		local facing = localTarget.x < 0 and -1 or 1
+		if facing ~= self.facing then self.angle = -self.angle self.facing = facing end
+		local desired = self:GetDesiredAngle(worldTarget)
+		local difference = desired-self.angle
+		local step = math.max(0, delta)*self.turnSpeed
+		if snap then self.angle = desired
+		else self.angle = self.angle+math.max(-step, math.min(step, difference)) end
+		self.pivot.TransformComponent.Scale = Vector3(self.barrelArtworkScale*(self.barrelLengthScale or 1)*self.facing, self.barrelArtworkScale, 1)
+		self.pivot.TransformComponent.Rotation = Vector3(0, 0, self.angle)
+		return math.abs(desired-self.angle) <= 1
+	end
+
+	@ExecSpace("ClientOnly")
+	method Vector3 GetMuzzlePosition()
+		-- 出彈位置由同一組砲口座標轉換，與畫面旋轉保持一致。
+		local rotated = self:RotateLocalPoint(Vector3(self.muzzleLocal.x*self.facing, self.muzzleLocal.y, 0))
+		return self.Entity.TransformComponent:ToWorldPoint(Vector3(rotated.x, rotated.y+(self.mountLift or 0), rotated.z))
+	end
+
+	@ExecSpace("ClientOnly")
+	method Vector3 RotateLocalPoint(Vector3 point)
+		-- 將炮口局部座標繞固定支點旋轉；射擊前須等待後座復位。
+		local radians = self.angle*math.pi/180
+		return Vector3(point.x*math.cos(radians)-point.y*math.sin(radians), point.x*math.sin(radians)+point.y*math.cos(radians), 0)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Kick()
+		-- 只產生短暫後座動畫，不計傷害、賞金或任何永久資產。
+		self.recoilRemaining = 0.12
+	end
+end

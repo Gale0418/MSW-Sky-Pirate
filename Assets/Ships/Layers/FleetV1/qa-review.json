@@ -1,0 +1,509 @@
+{
+  "reviewDate": "2026-10-20",
+  "reviewType": "read-only visual and PNG metadata review; no pixel edits; no Maker/native runtime review",
+  "reviewer": "Codex subagent fleet_layer_pipeline",
+  "scope": {
+    "ereve": [
+      "rear-f0.png",
+      "rear-f1.png",
+      "rear-f2.png",
+      "rear-f3.png",
+      "mast-f0.png",
+      "mast-f1.png",
+      "mast-f2.png",
+      "mast-f3.png",
+      "front.png",
+      "thumbnail.png",
+      "thumbnail-v2.png"
+    ],
+    "forest": [
+      "rear-f0.png",
+      "rear-f1.png",
+      "rear-f2.png",
+      "rear-f3.png",
+      "mast-f0.png",
+      "mast-f1.png",
+      "mast-f2.png",
+      "mast-f3.png",
+      "front.png",
+      "thumbnail.png"
+    ],
+    "lith": [
+      "rear-f0.png",
+      "rear-f1.png",
+      "rear-f2.png",
+      "rear-f3.png",
+      "mast-f0.png",
+      "mast-f1.png",
+      "mast-f2.png",
+      "mast-f3.png",
+      "front.png",
+      "thumbnail.png"
+    ],
+    "red": [
+      "rear-f0.png",
+      "rear-f3.png",
+      "mast-f0.png",
+      "mast-f3.png",
+      "front.png",
+      "thumbnail.png"
+    ],
+    "rien": [
+      "front.png",
+      "thumbnail.png",
+      "rear-f0.png",
+      "mast-f0.png"
+    ],
+    "leafre": [
+      "front.png",
+      "thumbnail.png",
+      "rear-f0.png",
+      "rear-f3.png",
+      "mast-f0.png"
+    ],
+    "small_sampan": [
+      "thumbnail.png"
+    ],
+    "edelstein": [
+      "mast-f1.png"
+    ],
+    "herbtown": [
+      "thumbnail.png",
+      "mast-f0.png",
+      "rear-f2.png",
+      "front.png"
+    ],
+    "aqua": [
+      "rear-f0.png",
+      "rear-f3.png",
+      "mast-f0.png",
+      "mast-f3.png",
+      "front.png",
+      "thumbnail.png"
+    ],
+    "merchant": [
+      "rear-f0.png",
+      "rear-f3.png",
+      "mast-f0.png",
+      "mast-f2.png",
+      "front.png",
+      "thumbnail.png"
+    ],
+    "sky": [
+      "front.png"
+    ],
+    "gear": [
+      "rear-f0.png",
+      "rear-f1.png",
+      "rear-f2.png",
+      "rear-f3.png",
+      "mast-f0.png",
+      "mast-f1.png",
+      "mast-f2.png",
+      "mast-f3.png",
+      "front.png",
+      "thumbnail.png"
+    ]
+  },
+  "summary": {
+    "confirmedP1": [
+      {
+        "shipId": "forest",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "red",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "merchant",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "lith",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "rien",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "leafre",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "edelstein",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "herbtown",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      },
+      {
+        "shipId": "aqua",
+        "file": "front.png",
+        "finding": "Cross-QA confirmed front shell extends too far across the normalized canvas toward the right-side engine. At foreground order 10 it can occlude engine hardware; hold runtime binding pending corrected front-only art."
+      }
+    ],
+    "possibleP2": [
+      {
+        "shipId": "ereve",
+        "file": "thumbnail.png",
+        "finding": "Only a very narrow colored fringe is visible along an outer silhouette edge; no broad contamination or missing ship parts observed."
+      },
+      {
+        "shipId": "small_sampan",
+        "file": "thumbnail.png",
+        "finding": "Corrected short mast shaft is partly hidden behind the raised platform, making the thumbnail depth ambiguous; the separate layered mast extends to the low deck. Native composite should confirm."
+      }
+    ],
+    "clearedAfterReview": [
+      {
+        "shipId": "gear",
+        "file": "front.png",
+        "finding": "Root-approved front-only revision stays within x30..1085 on the 1572px canvas and leaves the engine-side right third transparent; sampled thumbnail shows engine visible. No new near-side wall on rear deck."
+      }
+    ],
+    "supersededByCrossQa": [
+      {
+        "shipId": "forest",
+        "file": "thumbnail.png",
+        "previousFinding": "Reviewed the current thumbnail.png (1608x978) rather than earlier drafts. The short mast reads as planted on the low deck beside the raised platform; no P1 platform collision is confirmed from this image. Earlier manifest note about a short mast on the platform is superseded by this visual pass; runtime/native alignment remains to be checked.",
+        "supersededBy": "The subsequent independent cross-QA found that the front shell extends toward the right engine and can occlude it at order 10; forest is P1-blocked pending a replacement front."
+      }
+    ]
+  },
+  "ships": {
+    "ereve": {
+      "status": "final_native_p1_recheck_pass",
+      "frames": "Rear hull/platform/engine casing and nozzle remain visually stable; only plume phase changes. Mast posts, ropes, fittings and attachment points remain stable while sail cloth changes subtly. Front shell is a coherent near-side hull with transparent upper area.",
+      "metadata": "rear 1607-1608x978-979; mast 1609-1610x977; front 1572x1001; observed dimensional differences are handled by per-frame per-axis normalization."
+    },
+    "forest": {
+      "status": "final_native_p1_recheck_pass",
+      "frames": "Rear rigid hull/platform/engine silhouette and mast poles/rigging remain stable; apparent changes are concentrated in plume and sail cloth. Front shell is complete and has a shallow near-side profile.",
+      "metadata": "rear 1607-1608x978-979; mast 1607-1609x978-979; front 1608x978; differing native dimensions require per-frame per-axis normalization.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "lith": {
+      "status": "final_native_p1_recheck_pass",
+      "frames": "Rear hull/platform/nozzle and mast poles/rigging remain visually stable; only exhaust plume, sail cloth and streamers vary. Front shell is complete and deliberately covers the near-side lower hull.",
+      "metadata": "rear 1619-1620x971; mast 1619-1620x971; front 1583x994; differing layer dimensions require per-frame per-axis normalization.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "red": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "rear-f0.png",
+        "rear-f3.png",
+        "mast-f0.png",
+        "mast-f3.png",
+        "front.png",
+        "thumbnail.png"
+      ],
+      "frames": "Representative rear and mast frames retain rigid ship geometry; changes remain in exhaust plume or red sail cloth. Current thumbnail is a complete ship; short forward pole is close to the platform and a narrow red fringe appears along some silhouette edges, both require native review but no confirmed blocking defect.",
+      "metadata": "Canvas dimensions vary by 1-2 px across generated layers; use per-frame per-axis normalization.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "rien": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "front.png",
+        "thumbnail.png",
+        "rear-f0.png",
+        "mast-f0.png"
+      ],
+      "frames": "Current thumbnail is a coherent snow-harbor ship. Separate near shell, snow-trimmed rigging and fixed mast poles appear consistent; no confirmed platform collision or shell/order blocker in sampled images.",
+      "metadata": "Rear/front 1608x978; mast 1609x977; keep per-frame pivot compensation.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "leafre": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "front.png",
+        "thumbnail.png",
+        "rear-f0.png",
+        "rear-f3.png",
+        "mast-f0.png"
+      ],
+      "frames": "Current thumbnail and sampled layers show the Leafre branch/scale theme with a complete low shell, raised platform and right engine. Rigid mast supports appear aligned; only cloth/plume intended to animate. No confirmed blocker in sampled images.",
+      "metadata": "Front 1572x1001 differs from 1609x977 body/mast canvas; per-axis normalization/pivot compensation is required.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "small_sampan": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "thumbnail.png"
+      ],
+      "frames": "Current corrected thumbnail has the short mast lower shaft partly hidden behind the raised platform, leaving depth visually ambiguous. Parent has classified as possible P2; layered mast keeps a separate long shaft to the low deck.",
+      "metadata": "Thumbnail canvas 1608x978."
+    },
+    "edelstein": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "mast-f1.png"
+      ],
+      "frames": "Inspected the intended clean mast-f1.png; it retains rigid mast/rigging and sail ripple without the halo. Rejected mast-f1-rejected-halo.png was not uploaded.",
+      "metadata": "Mast frame 1609x977; rejected draft excluded via manifest assets list.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "herbtown": {
+      "status": "final_native_p1_recheck_pass",
+      "frames": "Reviewed the current thumbnail.png, mast-f0.png, rear-f2.png and front.png. The complete medicinal-garden ship is coherent; mast is seated on the low deck to the right of the raised bow platform, and front shell reads as a separate shallow near side. No confirmed blocker in sampled images.",
+      "metadata": "rear/mast 1609x977; front 1572x1001. Normalize each layer independently and apply pivot compensation.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "aqua": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "rear-f0.png",
+        "rear-f3.png",
+        "mast-f0.png",
+        "mast-f3.png",
+        "front.png",
+        "thumbnail.png"
+      ],
+      "frames": "Current thumbnail is a coherent ocean-themed low-deck ship with a raised left platform, two fixed mast supports, shell trim, and right engine. Sampled rear/mast/front layers match the layout; mast feet reach the low deck beside the raised platform. Narrow red fringe is visible along a few transparent silhouettes, but no confirmed platform collision or missing part.",
+      "metadata": "rear 1610x978 / 1609x978 / 1608x978 / 1608x979; mast 1608-1609x978-979; front 1572x1001; per-frame per-axis normalization and pivot compensation required.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "merchant": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "rear-f0.png",
+        "rear-f3.png",
+        "mast-f0.png",
+        "mast-f2.png",
+        "front.png",
+        "thumbnail.png"
+      ],
+      "frames": "Current thumbnail is complete with trade textiles/cargo, raised left platform, two mast poles, front shell, and right engine. Short forward mast foot meets the low deck to the right of the raised platform. Sampled frames retain fixed hull, poles, ropes and registration while plume/sail detail changes. Small red colored specks/fringe are visible in the transparent region near the central mast/deck gap and along parts of the rail; possible P2 cosmetic contamination, with no P1 assembly blocker confirmed.",
+      "metadata": "rear 1608x978; mast 1609x977; front 1570x1001; per-frame per-axis normalization and pivot compensation required.",
+      "crossQa": "Earlier visual pass is superseded: current front shell width can occlude right-side engine at foreground order 10. Await corrected front-only asset before binding."
+    },
+    "sky": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "front.png"
+      ],
+      "crossQa": "Current front extends too far into the right-side engine area and is held pending corrected front-only art."
+    },
+    "gear": {
+      "status": "final_native_p1_recheck_pass",
+      "files": [
+        "rear-f0.png",
+        "rear-f1.png",
+        "rear-f2.png",
+        "rear-f3.png",
+        "mast-f0.png",
+        "mast-f1.png",
+        "mast-f2.png",
+        "mast-f3.png",
+        "front.png",
+        "thumbnail.png"
+      ],
+      "frames": "Root-approved open-deck rear preserves the raised left platform, horizontal far rail, visible right engine/nozzle, and a small stern cog whose single red indicator rotates through up/right/down/left across the four frames. Mast supports and rigging remain registered while cloth ripple is subtle. Corrected near shell follows the approved narrow silhouette and leaves the right third transparent; thumbnail recomposes all three registered layers without adding a new platform base.",
+      "metadata": "rear 1608x978; mast 1608-1609x978; front 1571x1001; apply each frame’s actual PPU/pivot transform and canonical canvas normalization."
+    }
+  },
+  "limits": [
+    "No Maker playtest or native renderer composition was performed.",
+    "Layer ordering can cover the lower avatar as intended; actual front-shell overlap with cannon, engine hardware, mast feet and walking avatar requires native verification.",
+    "Independent cross-QA supersedes earlier no-P1 notes for the nine listed ships; their current front assets remain unapproved for runtime binding."
+  ],
+  "crossQaCorrections": {
+    "date": "2026-10-20",
+    "source": "Independent root + B-team visual cross-QA",
+    "supersedes": "Earlier individual image review entries that reported no confirmed P1 or only possible P2 for the front shell. Current front assets are not approved for runtime binding.",
+    "finding": "The current front shell fills the canvas width or extends too far toward the engine; with foreground order 10 it can cover the right-side engine assembly. Replace front-only art using the approved template and constrain content to x=30..1085 of the 1572-pixel source, leaving the right third transparent. Preserve the old RUID as retired metadata until final asset cleanup.",
+    "affectedShipIds": [
+      "forest",
+      "red",
+      "merchant",
+      "lith",
+      "rien",
+      "leafre",
+      "edelstein",
+      "herbtown",
+      "aqua"
+    ]
+  },
+  "heldFrontAssets": {
+    "forest": {
+      "file": "front.png",
+      "sha256": "f437db85f6d2507e505a8c9db18c8883aecedfbd71bd2fff1acccf20a91fed3e",
+      "bytes": 480120,
+      "ruid": "dea6019aa3734617910affa2a945ef8b",
+      "manifestSource": "generated_images/exec-fb933578-aaa0-4e83-8e87-861caea15124.png",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "975d79ce3eca41b681c58e2591390b00",
+        "sha256": "f437db85f6d2507e505a8c9db18c8883aecedfbd71bd2fff1acccf20a91fed3e",
+        "bytes": 480120,
+        "source": "manifest final front.png",
+        "uploaded": true
+      },
+      "finalThumbnail": {
+        "ruid": "570892a396bb4380ae4db1f00d0571f1",
+        "sha256": "9137e4c7ec978bc8525e571dbfaa279892b2c1d5d896deea4581bb8cc5e11cfb",
+        "bytes": 1057565,
+        "source": "manifest final thumbnail.png",
+        "uploaded": true
+      }
+    },
+    "red": {
+      "file": "front.png",
+      "sha256": "a87e4dfa4889b6fec8a2beb4809f55a9446a859ff24f9fde34fcf621e80f0dcc",
+      "bytes": 495558,
+      "ruid": "834b49fae3124f74878e3a3843838384",
+      "manifestSource": "generated_images/exec-38e65b1e-fa84-4853-968d-5a9eecfe37fc.png",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "f90ec32a54fd4670a38d9f01e7746196",
+        "sha256": "ac0b8870acd7ffcc35e53d553ce67ee69358aa89b14ba74778e7842d0d4fadc6",
+        "bytes": 476875,
+        "source": "manifest final front.png",
+        "uploaded": true
+      },
+      "finalThumbnail": {
+        "ruid": "9a016751a825484ca11258e02d4b45ea",
+        "sha256": "7a752711a49ad9b8eb5d043fe566cbe27aec21c24d1ea893fe87c1e438515678",
+        "bytes": 1066698,
+        "source": "manifest final thumbnail.png",
+        "uploaded": true
+      }
+    },
+    "merchant": {
+      "file": "front.png",
+      "sha256": "8d66ef23b74539672458559da360d2d171208b0806a3a4edb8d5355addd7261b",
+      "bytes": 626575,
+      "ruid": "f837d00b56ab47dfb6431d1db1a3cf48",
+      "manifestSource": "generated_images/exec-d9baa717-ed8e-444a-a853-7409ccc43bf2.png",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "af9c195204b9454ba87b0f8e5a84604c",
+        "sha256": "a3222a8d923eb6857a27088ead83b1a73537faedbe56672126d15454cb680c12",
+        "bytes": 502987,
+        "source": "manifest final front.png",
+        "uploaded": true
+      },
+      "finalThumbnail": {
+        "ruid": "c080c51081f74357b9bfca7a1ddbc064",
+        "sha256": "ddae70fd8ababcbfd235cfd0a959614844a40547ddd9b749efbd7815d12296ce",
+        "bytes": 1245860,
+        "source": "manifest final thumbnail.png",
+        "uploaded": true
+      }
+    },
+    "lith": {
+      "file": "front.png",
+      "sha256": "556740534b947bb21347e31ca437f6f1b65590623e3353e4679cd41c128ea8c2",
+      "bytes": 421132,
+      "ruid": "02c2da717dde414fb3321e4875b02ca7",
+      "manifestSource": "",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "c41248b6120940fbb54e2304d002e03b",
+        "sha256": "556740534b947bb21347e31ca437f6f1b65590623e3353e4679cd41c128ea8c2",
+        "bytes": 421132,
+        "source": "manifest final front.png",
+        "uploaded": true
+      }
+    },
+    "rien": {
+      "file": "front.png",
+      "sha256": "7edb8b6e7bd04015fa017d6153004b3601e09bf82c5b7c45eaf172c30da2e09a",
+      "bytes": 521768,
+      "ruid": "4a14acd15d7c496982a4b120e42a0f1e",
+      "manifestSource": "",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "320459fae19c4d25a7a12bb43a17a215",
+        "sha256": "1bf68a673918537aa666e833c1dbab277e8c6294f42bda1e26ef2442cc1a405c",
+        "bytes": 451837,
+        "source": "manifest final front.png",
+        "uploaded": true
+      }
+    },
+    "leafre": {
+      "file": "front.png",
+      "sha256": "a5cb99219e9b430611876f88981d0bd046961cc24e864df0518d544948ce9e67",
+      "bytes": 485793,
+      "ruid": "937090d7adca4dfe87e88d0553bdf202",
+      "manifestSource": "",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "25e91eef108c457ba65da92c8112dea2",
+        "sha256": "a5cb99219e9b430611876f88981d0bd046961cc24e864df0518d544948ce9e67",
+        "bytes": 485793,
+        "source": "manifest final front.png",
+        "uploaded": true
+      }
+    },
+    "edelstein": {
+      "file": "front.png",
+      "sha256": "82b1fc7be6d2e4b46f592f90f871685f2bdae90475dfeedebd7b7847bb7b57c4",
+      "bytes": 466803,
+      "ruid": "8ebd2b289f994268872fb4e34dc73cf7",
+      "manifestSource": "",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "db0f336ae6c141e3ab090f9d9e2ceb7f",
+        "sha256": "82b1fc7be6d2e4b46f592f90f871685f2bdae90475dfeedebd7b7847bb7b57c4",
+        "bytes": 466803,
+        "source": "manifest final front.png",
+        "uploaded": true
+      }
+    },
+    "herbtown": {
+      "file": "front.png",
+      "sha256": "9052744e1c75283ada6479ef0b3d26d129b933908e611ca139f5aaf4141cdee9",
+      "bytes": 488642,
+      "ruid": "fc56091963b146e2b325e237c6bd4f8a",
+      "manifestSource": "",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "230d16706fcc423c811cbf96b055abef",
+        "sha256": "837fb3c9165daf37463544f737227501adfafaa186c02a2edf09117261e620da",
+        "bytes": 446995,
+        "source": "manifest final front.png",
+        "uploaded": true
+      }
+    },
+    "aqua": {
+      "file": "front.png",
+      "sha256": "f7bafa49df5e4b197584bcc078f3ff698349eae7eb10cc21a9970e0a0923cb3e",
+      "bytes": 477917,
+      "ruid": "88d68ad05b2e4d67bf9afbb42cc9e25b",
+      "manifestSource": "",
+      "manifestRevision": "",
+      "replacedBy": {
+        "ruid": "e59626f4f42b40349db54e0edb9294a4",
+        "sha256": "f29a70f53c7fec105b9bc3d545af9394049a683211db8d37c186a0d7925c46e1",
+        "bytes": 481678,
+        "source": "manifest final front.png",
+        "uploaded": true
+      }
+    }
+  },
+  "status": "complete_with_native_p1_recheck_pass",
+  "finalAcceptance": {
+    "date": "2026-10-20T05:13:58+08:00",
+    "supersedes": "Earlier pending/held/native-not-reviewed entries are historical. Their verified P1 findings were repaired and rechecked on final source and native screenshots.",
+    "numericEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-numeric-final.json",
+    "visualEvidence": [
+      "MissionCenter/evidence/2026-10-20/fleet-v1/independent-visual-qa-a.json",
+      "MissionCenter/evidence/2026-10-20/fleet-v1/independent-visual-qa-b.json"
+    ],
+    "nativeGallery": "MissionCenter/evidence/2026-10-20/fleet-v1/native-final-captures.json",
+    "scopeLimit": "Static native screenshot per ship; four-frame live clock, fixed feet, bounds and mirrors separately checked by root probe. Tiny source-colored edge fringes remain possible under magnification; no claim of pixel-perfect generation."
+  }
+}

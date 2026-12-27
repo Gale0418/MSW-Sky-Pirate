@@ -1,0 +1,10 @@
+{
+  "status": "UNACCEPTED_OLD_STRUCTURE_CANDIDATE_NOT_ENABLED",
+  "frames": [
+    "291cb269af6d415593c468b36aa16300",
+    "8747f728929a4b379bcc58a880ee0522",
+    "aee3c13209fd421a84c0e0009bad1626",
+    "cb958b305f44489c8dc15c543fd9bf2e"
+  ],
+  "reason": "Generated before latest mother-ship structural corrections. Keep until reviewed; do not assume production ready."
+}

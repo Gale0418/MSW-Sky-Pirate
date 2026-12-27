@@ -1,0 +1,158 @@
+{
+  "forest": {
+    "width": 1608,
+    "height": 978,
+    "mainX": 861,
+    "top": 125,
+    "bottom": 842,
+    "fore": {
+      "x": 452,
+      "top": 500,
+      "bottom": 890
+    }
+  },
+  "red": {
+    "width": 1609,
+    "height": 977,
+    "mainX": 861,
+    "top": 137,
+    "bottom": 800,
+    "fore": {
+      "x": 493,
+      "top": 485,
+      "bottom": 843
+    }
+  },
+  "gear": {
+    "width": 1608,
+    "height": 978,
+    "mainX": 865,
+    "top": 125,
+    "bottom": 812,
+    "fore": {
+      "x": 506,
+      "top": 481,
+      "bottom": 850
+    }
+  },
+  "merchant": {
+    "width": 1610,
+    "height": 977,
+    "mainX": 852,
+    "top": 77,
+    "bottom": 863,
+    "fore": {
+      "x": 417,
+      "top": 491,
+      "bottom": 912
+    }
+  },
+  "sky": {
+    "width": 1609,
+    "height": 977,
+    "mainX": 863,
+    "top": 134,
+    "bottom": 803,
+    "fore": {
+      "x": 494,
+      "top": 485,
+      "bottom": 847
+    }
+  },
+  "maple": {
+    "width": 1608,
+    "height": 978,
+    "mainX": 860,
+    "top": 137,
+    "bottom": 803,
+    "fore": {
+      "x": 493,
+      "top": 485,
+      "bottom": 847
+    }
+  },
+  "lith": {
+    "width": 1619,
+    "height": 971,
+    "mainX": 970,
+    "top": 31,
+    "bottom": 859,
+    "fore": {
+      "x": 430,
+      "top": 469,
+      "bottom": 890
+    }
+  },
+  "ereve": {
+    "width": 1609,
+    "height": 977,
+    "mainX": 861,
+    "top": 137,
+    "bottom": 798,
+    "fore": {
+      "x": 493,
+      "top": 485,
+      "bottom": 841
+    }
+  },
+  "rien": {
+    "width": 1609,
+    "height": 977,
+    "mainX": 865,
+    "top": 118,
+    "bottom": 867,
+    "fore": {
+      "x": 495,
+      "top": 470,
+      "bottom": 867
+    }
+  },
+  "leafre": {
+    "width": 1609,
+    "height": 978,
+    "mainX": 872,
+    "top": 111,
+    "bottom": 810,
+    "fore": {
+      "x": 485,
+      "top": 468,
+      "bottom": 851
+    }
+  },
+  "edelstein": {
+    "width": 1609,
+    "height": 978,
+    "mainX": 869,
+    "top": 91,
+    "bottom": 913,
+    "fore": {
+      "x": 404,
+      "top": 530,
+      "bottom": 909
+    }
+  },
+  "herbtown": {
+    "width": 1609,
+    "height": 977,
+    "mainX": 882,
+    "top": 64,
+    "bottom": 914,
+    "fore": {
+      "x": 405,
+      "top": 516,
+      "bottom": 918
+    }
+  },
+  "aqua": {
+    "width": 1608,
+    "height": 978,
+    "mainX": 1042,
+    "top": 130,
+    "bottom": 837,
+    "fore": {
+      "x": 669,
+      "top": 506,
+      "bottom": 837
+    }
+  }
+}

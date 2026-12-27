@@ -1,0 +1,597 @@
+{
+  "coordinateSpace": "Native PNG pixel coordinates; first normalize each full canvas to stern W/H. Approximate visual cap centers, not alpha bbox. Affine x'=a*x+b,y'=c*y+d maps each frame to its own ship's f0 attachment coordinates.",
+  "reviewLimit": "Visual estimates from each actual PNG via view_image; not automated semantic detection, coordinate uncertainty ~±5px for gear/edelstein/herbtown/aqua, ~±15-25px leafre due irregular bone/tie shapes. Confirm in native overlay; no Maker/runtime composite acceptance.",
+  "ships": {
+    "gear": {
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              855,
+              264
+            ],
+            "lower": [
+              855,
+              528
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f1.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              855,
+              263
+            ],
+            "lower": [
+              855,
+              529
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            0.9925,
+            2.9774
+          ]
+        },
+        {
+          "file": "sail-f2.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              855,
+              264
+            ],
+            "lower": [
+              855,
+              528
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f3.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              855,
+              263
+            ],
+            "lower": [
+              855,
+              529
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            0.9925,
+            2.9774
+          ]
+        }
+      ],
+      "fixedF0Target": {
+        "upper": [
+          855,
+          264
+        ],
+        "lower": [
+          855,
+          528
+        ]
+      },
+      "visualNote": "Frame anchors are round gold end caps on left ends of top/bottom spars."
+    },
+    "leafre": {
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "size": [
+            1609,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              790,
+              225
+            ],
+            "lower": [
+              460,
+              705
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f1.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              650,
+              215
+            ],
+            "lower": [
+              265,
+              680
+            ]
+          },
+          "affineToF0": [
+            0.8571,
+            232.8571,
+            1.0323,
+            3.0645
+          ]
+        },
+        {
+          "file": "sail-f2.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              780,
+              220
+            ],
+            "lower": [
+              410,
+              680
+            ]
+          },
+          "affineToF0": [
+            0.8919,
+            94.3243,
+            1.0435,
+            -4.5652
+          ]
+        },
+        {
+          "file": "sail-f3.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              780,
+              220
+            ],
+            "lower": [
+              410,
+              680
+            ]
+          },
+          "affineToF0": [
+            0.8919,
+            94.3243,
+            1.0435,
+            -4.5652
+          ]
+        }
+      ],
+      "fixedF0Target": {
+        "upper": [
+          790,
+          225
+        ],
+        "lower": [
+          460,
+          705
+        ]
+      },
+      "visualNote": "Upper is red/green tie at top-left bone spar; lower is red-wrapped left end of bottom spar. These are visibly changing geometry, not just alpha bounds; two-point axis-aligned affine can align these two caps, but intermediate rib attachments may still diverge."
+    },
+    "edelstein": {
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "size": [
+            1607,
+            979
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              210
+            ],
+            "lower": [
+              738,
+              700
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f1.png",
+          "size": [
+            1606,
+            979
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              212
+            ],
+            "lower": [
+              738,
+              701
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1.002,
+            -2.4335
+          ]
+        },
+        {
+          "file": "sail-f2.png",
+          "size": [
+            1607,
+            979
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              211
+            ],
+            "lower": [
+              738,
+              700
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1.002,
+            -1.4315
+          ]
+        },
+        {
+          "file": "sail-f3.png",
+          "size": [
+            1607,
+            979
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              211
+            ],
+            "lower": [
+              738,
+              701
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            -1
+          ]
+        }
+      ],
+      "fixedF0Target": {
+        "upper": [
+          738,
+          210
+        ],
+        "lower": [
+          738,
+          700
+        ]
+      },
+      "visualNote": "Gold square/round mount centers at the left edge of teal panel; left seam stays vertical."
+    },
+    "herbtown": {
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              620,
+              53
+            ],
+            "lower": [
+              620,
+              806
+            ],
+            "intermediate": [
+              [
+                620,
+                269
+              ],
+              [
+                620,
+                478
+              ],
+              [
+                620,
+                674
+              ]
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f1.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              610,
+              53
+            ],
+            "lower": [
+              610,
+              806
+            ],
+            "intermediate": [
+              [
+                610,
+                269
+              ],
+              [
+                610,
+                478
+              ],
+              [
+                610,
+                674
+              ]
+            ]
+          },
+          "affineToF0": [
+            1,
+            10,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f2.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              620,
+              53
+            ],
+            "lower": [
+              620,
+              806
+            ],
+            "intermediate": [
+              [
+                620,
+                272
+              ],
+              [
+                620,
+                478
+              ],
+              [
+                620,
+                675
+              ]
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f3.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              620,
+              53
+            ],
+            "lower": [
+              620,
+              806
+            ],
+            "intermediate": [
+              [
+                620,
+                271
+              ],
+              [
+                620,
+                478
+              ],
+              [
+                620,
+                674
+              ]
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "fixedF0Target": {
+        "upper": [
+          620,
+          53
+        ],
+        "lower": [
+          620,
+          806
+        ]
+      },
+      "visualNote": "Left ends of all five gold yard spars (top, three intermediate, bottom) are the real attachment line. Main affine maps top/bottom; intermediate anchors differ by only a few pixels by visual estimate; avoid leaving fixed mast spars visible underneath duplicate sail spars."
+    },
+    "aqua": {
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              210
+            ],
+            "lower": [
+              738,
+              700
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "file": "sail-f1.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              211
+            ],
+            "lower": [
+              738,
+              701
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            -1
+          ]
+        },
+        {
+          "file": "sail-f2.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              211
+            ],
+            "lower": [
+              738,
+              700
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1.002,
+            -1.4315
+          ]
+        },
+        {
+          "file": "sail-f3.png",
+          "size": [
+            1608,
+            978
+          ],
+          "leftMounts": {
+            "upper": [
+              738,
+              211
+            ],
+            "lower": [
+              738,
+              701
+            ]
+          },
+          "affineToF0": [
+            1,
+            0,
+            1,
+            -1
+          ]
+        }
+      ],
+      "fixedF0Target": {
+        "upper": [
+          738,
+          210
+        ],
+        "lower": [
+          738,
+          700
+        ]
+      },
+      "visualNote": "Upper/lower left gold square mounts on vertical stitched edge; center gem is decorative, not a mount."
+    }
+  }
+}

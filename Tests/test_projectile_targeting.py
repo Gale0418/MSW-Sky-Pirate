@@ -8,6 +8,9 @@ from lupa import LuaRuntime
 
 ROOT = Path(__file__).resolve().parents[1]
 VISUAL = ROOT / "RootDesk/MyDesk/ShipVisual/GVShipVisualClient.mlua"
+HULL_ANIMATION = ROOT / "RootDesk/MyDesk/ShipVisual/GVShipHullAnimation.mlua"
+TURRET = ROOT / "RootDesk/MyDesk/Combat/GVCannonTurret.mlua"
+RANGE = ROOT / "RootDesk/MyDesk/Combat/GVCannonTestRange.mlua"
 STATE = ROOT / "RootDesk/MyDesk/GreatVoyageVoyageState.mlua"
 ENCOUNTER_DATA = ROOT / "RootDesk/MyDesk/Combat/GreatVoyageEncounterData.mlua"
 
@@ -27,10 +30,11 @@ def bind(lua, target, path, names):
 
 
 METHODS = [
-    "GetBattleRoamPosition", "GetBattleTargetCenter", "GetBattleEnemyCenter", "GetBattleMissEndPosition", "GetBattleMissTextPosition",
+    "GetBattleRoamPosition", "GetBattleSafeRoamRect", "GetBattleShipWorldBounds", "EnsureBattleTestViewport", "GetCannonAimTarget", "GetBattleTargetCenter", "GetBattleEnemyCenter", "GetBattleMissEndPosition", "GetBattleMissTextPosition",
     "GetBattlePlayerShot", "UpdateBattleVisuals", "UpdateBattleWaveViews",
     "BattleWorldToLocal", "GetProjectileRotation", "CompletePlayerShotVisual",
-    "ReleaseBattleVisuals", "ShowBattleDamageNumber", "UpdateBattleDamageNumbers", "ReleaseLocalViews",
+    "ReleaseBattleVisuals", "ShowBattleDamageNumber", "UpdateBattleDamageNumbers", "ReleaseCannonTurret", "ReleaseShipDetails", "ReleaseShipLayerViews", "SyncLocalAvatarSorting", "RestoreLocalAvatarSorting", "ReleaseLocalViews",
+    "IsBattleTestMap", "IsBattleDeckMap", "GetBattleSnapshot", "GetBattleWave", "EnsureCannonTurret", "SyncCannonTurret",
     "PreloadBattleMonsterHitAnimations", "StartBattleHitPose", "UpdateBattleHitPoses",
 ]
 
@@ -40,13 +44,17 @@ def visual_runtime():
     lua.execute("""
         log=function(...) end
         log_warning=function(...) end
+        _CameraService={TransitionBlendTime=2}
         Vector2=function(x,y) return {x=x or 0,y=y or 0} end
         Vector3=function(x,y,z) return {x=x or 0,y=y or 0,z=z or 0} end
         Color=function(r,g,b,a) return {r=r,g=g,b=b,a=a} end
         isvalid=function(value) return value ~= nil and value.valid ~= false end
         function entity(position)
             local transform={Position=position or Vector3(0,0,0),Rotation=Vector3(0,0,0),Scale=Vector3(1,1,1)}
-            setmetatable(transform,{__index=function(self,key) if key=="WorldPosition" then return rawget(self,"ActualWorldPosition") or self.Position end end})
+            setmetatable(transform,{__index=function(self,key)
+                if key=="WorldPosition" then return rawget(self,"ActualWorldPosition") or self.Position end
+                if key=="ToWorldPoint" then return function(owner,p) return Vector3(owner.Position.x+p.x*owner.Scale.x,owner.Position.y+p.y*owner.Scale.y,owner.Position.z+p.z*owner.Scale.z) end end
+            end})
             local rendererValues={Enable=false,SpriteRUIDWrites=0}
             local renderer=setmetatable({},{
                 __index=function(self,key) return rendererValues[key] end,
@@ -62,13 +70,19 @@ def visual_runtime():
         map={Name="map_airship_deck",TransformComponent={
             ToLocalPoint=function(self,p) return Vector3(p.x,p.y,p.z) end,
             ToWorldPoint=function(self,p) return Vector3(p.x,p.y,p.z) end}}
+        map_battle_test={Name="map_battle_test",TransformComponent=map.TransformComponent}
+        map_port={Name="map_ludus_port",TransformComponent=map.TransformComponent}
         local player={valid=true,CurrentMap=map}
         _UserService={LocalPlayer=player}
         _GreatVoyageAdventureController={_T={airWave=nil},clientAirBattle=nil}
+        _GVBattleTestService={clientShip=nil,clientAirBattle=nil,clientWave=nil}
         _GreatVoyageEncounterData={definitions={
             target={hitAnimationRuid="hit1-target"},
             primary={hitAnimationRuid="hit1-primary"},
             other={hitAnimationRuid="hit1-other"}}}
+        _GreatVoyageEncounterData.GetProjectileSpeed=function(self) return 12 end
+        _GreatVoyageEncounterData.GetProjectileFlightSeconds=function(self,sx,sy,ex,ey) local dx,dy=ex-sx,ey-sy; return math.sqrt(dx*dx+dy*dy)/12 end
+        _GreatVoyageEncounterData.GetBattleProjectionPosition=function(self,uid,elapsed) local phase=uid or 1; local x=0.24+math.sin(elapsed*(0.48+(phase%5)*0.06)+phase*2.399)*0.10+math.sin(elapsed*1.13+phase*0.71)*0.035; local y=0.50+math.sin(elapsed*(0.37+(phase%7)*0.04)+phase*1.618)*0.17+math.sin(elapsed*0.91+phase*0.37)*0.055; return Vector2(-9.6+19.2*x,-5.4+10.8*y) end
         _GreatVoyageEncounterData.GetMonsterById=function(self,id) return self.definitions[id] end
         _GreatVoyageEncounterData.GetAllMonsters=function(self)
             return {{enabled=true,packId="target"},{enabled=true,packId="primary"},{enabled=false,packId="other"}}
@@ -97,6 +111,9 @@ def visual_runtime():
             shotFlightSeconds=1,lastPlayerShotSequence=0,lastEnemyShotSequence=0,
             shotElapsed=1,enemyShotElapsed=1,battleVisualElapsed=0,enemyHitFlashRemaining=0,
             appliedBattleId="",lastEnemyHp=-1}
+        TestVisual.localHullView=entity(Vector3(-3,-1,0))
+        TestVisual.localHullView.SpriteRendererComponent.SpriteRUID="test-hull"
+        TestVisual._T.shipHullSprite={IsLoadComplete=true,Width=400,Height=300,PivotPixel=Vector2(200,150),PixelPerUnit=100}
         TestVisual.GetBattleMuzzlePosition=function(self) return self._Test.muzzle end
         TestVisual.GetBattleEnemyPosition=function(self) return Vector3(0,0,0) end
         TestVisual.GetBattleShipPosition=function(self) return Vector3(-3,-1,0) end
@@ -104,7 +121,9 @@ def visual_runtime():
         TestVisual.LoadBattleEnemyCenter=function(self,ruid)
             if self._T.enemyCenterCache == nil then self._T.enemyCenterCache={} end
             if self._T.enemyCenterReady == nil then self._T.enemyCenterReady={} end
+            if self._T.enemyRouteRadius == nil then self._T.enemyRouteRadius={} end
             self._T.enemyCenterCache[ruid]=self._T.enemyCenterCache[ruid] or Vector2(0,0)
+            self._T.enemyRouteRadius[ruid]=self._T.enemyRouteRadius[ruid] or 0.75
             self._T.enemyCenterReady[ruid]=true
         end
         TestVisual.ShowBattleImpact=function(self,position)
@@ -143,6 +162,180 @@ def shot_fixture(lua, visual, *, target_uid=2, target_ruid="ruid-target", elapse
 def assert_vec(test, actual, expected, places=7):
     test.assertAlmostEqual(actual.x, expected.x, places=places)
     test.assertAlmostEqual(actual.y, expected.y, places=places)
+
+
+def bind_cannon_controller(lua):
+    lua.execute("CannonController={}")
+    bind(lua, "CannonController", TURRET, ["SetMountFacing", "UpdateBaseFootLocal"])
+
+
+def bind_hull_animation(lua):
+    lua.execute("HullAnimation={}")
+    bind(lua, "HullAnimation", HULL_ANIMATION, [
+        "Configure", "ConfigureLayers", "OnPreloadComplete", "CompleteLayerPreload",
+        "FallbackToCanonical", "SetVisible", "ApplyVisibility", "IsGenerationCurrent",
+        "SyncLayerVisuals", "SyncFrameVisual", "OnUpdate", "OnEndPlay",
+    ])
+
+
+def bind_cannon_range(lua):
+    lua.execute("CannonRange={}")
+    bind(lua, "CannonRange", RANGE, [
+        "StartRange", "SelectShip", "ConfigureShipHullFrames", "ApplyShipHullFrameVisibility",
+        "SyncLegacyShipDetails", "HasValidHullFrames", "IsFullHullAnimationReady", "ReleaseShipLayerViews", "ReleaseRange",
+    ])
+
+
+class BattleRouteAvoidanceTests(unittest.TestCase):
+    def test_route_uses_actual_hull_bounds_and_stays_clear_over_time(self):
+        lua, visual = visual_runtime()
+        visual._T.roamBounds = lua.table(x=-10, y=-5, width=20, height=10)
+        hull = visual.GetBattleShipWorldBounds(visual)
+        self.assertAlmostEqual(hull.minX, -5)
+        self.assertAlmostEqual(hull.maxX, -1)
+        self.assertAlmostEqual(hull.minY, -2.5)
+        self.assertAlmostEqual(hull.maxY, 0.5)
+        route = visual.GetBattleSafeRoamRect(visual, visual._T.roamBounds, "ruid-target")
+        self.assertEqual(route.priority, 1)
+
+        for uid in range(1, 9):
+            for step in range(101):
+                position = visual.GetBattleRoamPosition(visual, uid, step * 0.2, "ruid-target")
+                radius = 0.75
+                self.assertGreaterEqual(position.x - radius, -10 - 1e-7)
+                self.assertLessEqual(position.x + radius, 10 + 1e-7)
+                self.assertGreaterEqual(position.y - radius, -5 - 1e-7)
+                self.assertLessEqual(position.y + radius, 5 + 1e-7)
+                outside_hull = (
+                    position.x + radius <= hull.minX + 1e-7
+                    or position.x - radius >= hull.maxX - 1e-7
+                    or position.y + radius <= hull.minY + 1e-7
+                    or position.y - radius >= hull.maxY - 1e-7
+                )
+                self.assertTrue(outside_hull, (uid, step, position.x, position.y))
+
+    def test_forecast_and_visible_anchor_share_the_same_clear_route(self):
+        lua, visual = visual_runtime()
+        visual._T.roamBounds = lua.table(x=-10, y=-5, width=20, height=10)
+        for uid in (1, 4, 7):
+            for elapsed in (0, 3.25, 18):
+                anchor = visual.GetBattleRoamPosition(visual, uid, elapsed, "ruid-target")
+                forecast = visual.GetBattleTargetCenter(visual, uid, "ruid-target", elapsed)
+                expected = visual.GetBattleEnemyCenter(visual, anchor, "ruid-target")
+                assert_vec(self, forecast, expected)
+                self.assertLessEqual(anchor.x + 0.75, -5 + 1e-7)
+
+    def test_route_falls_back_below_hull_when_left_corridor_is_blocked(self):
+        lua, visual = visual_runtime()
+        visual._T.roamBounds = lua.table(x=-10, y=-5, width=20, height=10)
+        visual.localHullView.TransformComponent.Position = lua.eval("Vector3(-3,5,0)")
+        visual._T.shipHullSprite = lua.table(
+            IsLoadComplete=True, Width=1600, Height=100,
+            PivotPixel=lua.eval("Vector2(800,50)"), PixelPerUnit=100,
+        )
+        hull = visual.GetBattleShipWorldBounds(visual)
+        route = visual.GetBattleSafeRoamRect(visual, visual._T.roamBounds, "ruid-target")
+        self.assertEqual(route.priority, 2)
+        self.assertLessEqual(route.y + route.height, hull.minY - 0.75 + 1e-7)
+        for uid in (1, 2, 3):
+            for step in range(30):
+                position = visual.GetBattleRoamPosition(visual, uid, step * 0.3, "ruid-target")
+                self.assertLessEqual(position.y + 0.75, hull.minY + 1e-7)
+
+    def test_oversized_enemy_uses_outside_hull_fallback(self):
+        lua, visual = visual_runtime()
+        visual._T.roamBounds = lua.table(x=-10, y=-5, width=20, height=10)
+        visual._T.enemyRouteRadius = lua.table_from({"huge": 6})
+        hull = visual.GetBattleShipWorldBounds(visual)
+        route = visual.GetBattleSafeRoamRect(visual, visual._T.roamBounds, "huge")
+        self.assertEqual(route.priority, 5)
+        for uid in (1, 2, 3):
+            for step in range(20):
+                position = visual.GetBattleRoamPosition(visual, uid, step * 0.4, "huge")
+                self.assertLessEqual(position.x + 6, hull.minX + 1e-7)
+
+    def test_missing_hull_metadata_blocks_new_launch_but_advances_existing_shot(self):
+        lua, visual = visual_runtime()
+        battle, wave = shot_fixture(lua, visual)
+        visual.appliedBattleId = "mixed"
+        visual.localBattleShot = lua.globals().entity(lua.eval("Vector3(0,0,0)"))
+        visual.localEnemyShot = lua.globals().entity(lua.eval("Vector3(0,0,0)"))
+        visual._T.shipHullSprite = None
+        visual._T.playerShotVisuals = lua.table_from([lua.table_from({
+            "sequence": 5, "targetUid": 2, "targetRuid": "ruid-target", "hit": True,
+            "damage": 2, "critical": False, "start": lua.eval("Vector2(0,0)"),
+            "target": lua.eval("Vector2(12,0)"), "elapsed": 1, "flightSeconds": 4,
+            "impactTime": 4, "rotation": 0, "view": lua.globals().entity(lua.eval("Vector3(0,0,0)")),
+        })])
+        visual.lastPlayerShotSequence = 0
+
+        visual.UpdateBattleVisuals(visual, 0.5)
+
+        self.assertEqual(visual.lastPlayerShotSequence, 0)
+        self.assertEqual(len(visual._T.playerShotVisuals), 1)
+        self.assertAlmostEqual(visual._T.playerShotVisuals[1].elapsed, 1.5)
+        self.assertLess(visual._T.playerShotVisuals[1].elapsed, visual._T.playerShotVisuals[1].flightSeconds)
+
+
+class ProjectileSpeedTests(unittest.TestCase):
+    def test_shared_speed_yields_distance_based_flight_time_and_zero_distance_is_safe(self):
+        lua, _ = visual_runtime()
+        data = lua.globals()._GreatVoyageEncounterData
+        self.assertEqual(data.GetProjectileSpeed(data), 12)
+        self.assertAlmostEqual(data.GetProjectileFlightSeconds(data, 0, 0, 3, 4), 5 / 12)
+        self.assertAlmostEqual(data.GetProjectileFlightSeconds(data, 0, 0, 30, 40), 50 / 12)
+        self.assertEqual(data.GetProjectileFlightSeconds(data, 2, -1, 2, -1), 0)
+
+    def test_local_projectile_advances_same_world_distance_for_near_and_far_endpoints(self):
+        traveled = []
+        for endpoint, expected_flight in (((3, 2), 2 / 12), ((10, 2), 9 / 12)):
+            lua, visual = visual_runtime()
+            _, _ = shot_fixture(lua, visual, elapsed=0.9, flight=0.01, muzzle=(1, 2))
+            visual.GetBattleTargetCenter = lua.eval(
+                "function(self,uid,ruid,time) return Vector3(self._Test.endpoint.x,self._Test.endpoint.y,0) end"
+            )
+            visual._Test.endpoint = lua.eval("Vector2("+str(endpoint[0])+","+str(endpoint[1])+")")
+            visual.UpdateBattleVisuals(visual, 0.01)
+            self.assertAlmostEqual(visual.shotFlightSeconds, expected_flight, places=7)
+            visual.UpdateBattleVisuals(visual, 0.05)
+            start = visual._T.playerShotStartPosition
+            position = visual.localBattleShot.TransformComponent.Position
+            dx, dy = position.x-start.x, position.y-start.y
+            traveled.append((dx*dx+dy*dy)**0.5)
+        self.assertAlmostEqual(traveled[0], 0.6, places=7)
+        self.assertAlmostEqual(traveled[1], 0.6, places=7)
+
+
+class BattleTestSourceIsolationTests(unittest.TestCase):
+    def test_test_map_reads_sandbox_snapshot_and_wave_but_formal_and_port_keep_voyage_data(self):
+        lua, visual = visual_runtime()
+        sandbox_ship = lua.table(id="sandbox-ship", hull=120)
+        sandbox_battle = lua.table(id="sandbox-battle", phase="active")
+        sandbox_wave = lua.table(id="sandbox-wave", enemies=lua.table())
+        formal_battle = lua.table(id="formal-battle", phase="active")
+        formal_wave = lua.table(id="formal-wave", enemies=lua.table())
+        service = lua.globals()._GVBattleTestService
+        controller = lua.globals()._GreatVoyageAdventureController
+        service.clientShip = sandbox_ship
+        service.clientAirBattle = sandbox_battle
+        service.clientWave = sandbox_wave
+        controller.clientAirBattle = formal_battle
+        controller._T.airWave = formal_wave
+
+        visual.Entity.CurrentMap = lua.globals().map_battle_test
+        self.assertTrue(visual.IsBattleTestMap(visual))
+        self.assertTrue(visual.IsBattleDeckMap(visual))
+        same = lua.eval("function(a,b) return rawequal(a,b) end")
+        self.assertTrue(same(visual.GetBattleSnapshot(visual), sandbox_battle))
+        self.assertTrue(same(visual.GetBattleWave(visual), sandbox_wave))
+
+        for scene, is_deck in ((lua.globals().map, True), (lua.globals().map_port, False)):
+            visual.Entity.CurrentMap = scene
+            self.assertFalse(visual.IsBattleTestMap(visual))
+            self.assertEqual(visual.IsBattleDeckMap(visual), is_deck)
+            self.assertTrue(same(visual.GetBattleSnapshot(visual), formal_battle))
+            self.assertTrue(same(visual.GetBattleWave(visual), formal_wave))
+        self.assertEqual(service.clientShip.id, "sandbox-ship")
 
 
 class ProjectileTargetingTests(unittest.TestCase):
@@ -241,7 +434,7 @@ class ProjectileTargetingTests(unittest.TestCase):
         self.assertAlmostEqual(visual._T.playerShotRotation,rotation,places=7)
         visual.UpdateBattleVisuals(visual, 0.5)
         body = visual._T.waveViews[uid].TransformComponent.Position
-        expected_body = visual.GetBattleRoamPosition(visual,uid,visual.battleVisualElapsed)
+        expected_body = visual.GetBattleRoamPosition(visual,uid,visual.battleVisualElapsed,"ruid-target")
         assert_vec(self,body,expected_body)
         self.assertEqual(visual._T.playerShotTargetUid,2)
         self.assertEqual(visual._T.lastImpactSequence,1)
@@ -270,18 +463,59 @@ class ProjectileTargetingTests(unittest.TestCase):
         lua, visual = visual_runtime()
         battle, wave = shot_fixture(lua, visual, elapsed=0.3, flight=1)
         lua.globals()._UtilLogic.ElapsedSeconds = 11.2
+        visual._T.impacts = lua.table()
+        battle.phase = "won"
         visual.UpdateBattleVisuals(visual, 0.05)
+        shot_view = visual.localBattleShot
         self.assertEqual(visual.lastPlayerShotSequence, 1)
+        self.assertEqual(visual.shotElapsed, 0)
+        self.assertEqual(visual._T.lastImpactSequence, 0)
+        self.assertEqual(len(visual._T.impacts), 0)
+        self.assertTrue(shot_view.valid)
+        self.assertTrue(shot_view.SpriteRendererComponent.Enable)
+        for _ in range(100):
+            if visual._T.lastImpactSequence == 1:
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
         self.assertEqual(visual._T.lastImpactSequence, 1)
         self.assertEqual(len(visual._T.impacts), 1)
-        battle.phase = "won"
-        for _ in range(3):
-            visual.UpdateBattleVisuals(visual, 0.25)
-        self.assertEqual(len(visual._T.impacts), 1)
+        self.assertTrue(shot_view.valid)
+        for _ in range(30):
+            if visual.appliedBattleId == "":
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
         self.assertEqual(visual._T.completedBattleId, "mixed")
-        visual.UpdateBattleVisuals(visual, 0.1)
         self.assertEqual(len(visual._T.impacts), 1)
         self.assertEqual(visual.appliedBattleId, "")
+        visual.UpdateBattleVisuals(visual, 0.1)
+        self.assertEqual(len(visual._T.impacts), 1)
+
+    def test_sunk_battle_keeps_late_visual_and_hit_pose_until_projectile_arrives(self):
+        lua, visual = visual_runtime()
+        battle, wave = shot_fixture(lua, visual, elapsed=0.9, flight=0.01)
+        battle.phase = "sunk"
+        visual.UpdateBattleVisuals(visual, 0.05)
+        shot_view = visual.localBattleShot
+        target_view = visual._T.waveViews[2]
+        self.assertEqual(visual._T.lastImpactSequence, 0)
+        self.assertTrue(shot_view.valid)
+        self.assertTrue(shot_view.SpriteRendererComponent.Enable)
+        self.assertTrue(target_view.valid)
+        for _ in range(100):
+            if visual._T.lastImpactSequence == 1:
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
+        self.assertEqual(visual._T.lastImpactSequence, 1)
+        self.assertIsNotNone(visual._T.hitPoses[2])
+        self.assertTrue(target_view.valid)
+        self.assertEqual(len(visual._T.impacts), 1)
+        # Completion waits for the hit pose plus the terminal effects tail.
+        for _ in range(30):
+            if visual.appliedBattleId == "":
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
+        self.assertEqual(visual.appliedBattleId, "")
+        self.assertEqual(len(visual._T.impacts), 1)
 
     def test_complete_and_release_are_idempotent_without_alias_double_destroy(self):
         lua, visual = visual_runtime()
@@ -306,6 +540,86 @@ class ProjectileTargetingTests(unittest.TestCase):
         self.assertEqual(visual.localBattleEnemy, None)
 
 
+    def test_three_overlapping_shots_keep_independent_clocks_and_arrive_at_world_speed(self):
+        lua, visual = visual_runtime()
+        battle, wave = shot_fixture(lua, visual, flight=0.1)
+        visual._T.impacts = lua.table()
+        wave.enemies.playerShot.damage = 10
+        visual.GetBattleTargetCenter = lua.eval("""function(self,uid,ruid,time)
+            return Vector3(1 + (uid - 1) * 12, 2, 0)
+        end""")
+        visual.UpdateBattleVisuals(visual, 0.1)
+        starts, views = [], []
+        first = visual._T.playerShotVisuals[1]
+        starts.append(first.start)
+        views.append(first.view)
+        for sequence in (2, 3):
+            wave.enemies.playerShot = lua.table(
+                sequence=sequence, targetUid=sequence + 1, targetId="target",
+                animationRuid="ruid-target", hit=True, damage=10 * sequence,
+                flightSeconds=0.1,
+            )
+            battle.playerShotSequence = sequence
+            visual.UpdateBattleVisuals(visual, 0.1)
+            entry = visual._T.playerShotVisuals[len(visual._T.playerShotVisuals)]
+            starts.append(entry.start)
+            views.append(entry.view)
+
+        self.assertEqual(len(visual._T.playerShotVisuals), 3)
+        self.assertEqual(len(lua.globals()._DamageSkinService.calls), 0)
+        self.assertEqual(len(visual._T.impacts), 0)
+
+        # Distances are 12, 24 and 36 units. Speed 12 units/sec advances each
+        # overlapping projectile by 1.2 units during a 0.1s update.
+        before = [lua.eval("Vector3(%s,%s,%s)" % (view.TransformComponent.Position.x,view.TransformComponent.Position.y,view.TransformComponent.Position.z)) for view in views]
+        visual.UpdateBattleVisuals(visual, 0.1)
+        for previous, view in zip(before, views):
+            position = view.TransformComponent.Position
+            traveled = ((position.x-previous.x)**2+(position.y-previous.y)**2)**0.5
+            self.assertAlmostEqual(traveled, 1.2, places=6)
+        self.assertEqual(len(visual._T.impacts), 0)
+        self.assertEqual(len(lua.globals()._DamageSkinService.calls), 0)
+
+        for _ in range(30):
+            visual.UpdateBattleVisuals(visual, 0.1)
+        self.assertEqual(len(visual._T.playerShotVisuals), 0)
+        self.assertEqual(visual._T.lastImpactSequence, 3)
+        self.assertEqual(len(visual._T.impacts), 3)
+        self.assertEqual(len(lua.globals()._DamageSkinService.calls), 3)
+        for sequence in (1, 2, 3):
+            self.assertTrue(visual._T.completedPlayerShotSequences[sequence])
+
+    def test_three_enemy_projectiles_keep_independent_views_until_each_reaches_ship(self):
+        lua, visual = visual_runtime()
+        battle, wave = shot_fixture(lua, visual)
+        battle.playerShotSequence = 0
+        wave.enemies.playerShot = None
+        visual.GetBattleTargetCenter = lua.eval("""function(self,uid,ruid,time)
+            return Vector3(-15 - (uid - 1) * 12, -1, 0)
+        end""")
+        visual._T.impacts = lua.table()
+        visual.UpdateBattleVisuals(visual, 0.1)
+        views = []
+        for sequence in (1, 2, 3):
+            wave.enemies.enemyShot = lua.table(sequence=sequence,sourceUid=sequence,animationRuid="ruid-target")
+            battle.enemyShotSequence = sequence
+            visual.UpdateBattleVisuals(visual, 0.1)
+            views.append(visual._T.enemyShotVisuals[len(visual._T.enemyShotVisuals)].view)
+        self.assertEqual(len(visual._T.enemyShotVisuals), 3)
+        self.assertEqual(len(visual._T.impacts), 0)
+        before = [lua.eval("Vector3(%s,%s,%s)" % (view.TransformComponent.Position.x,view.TransformComponent.Position.y,view.TransformComponent.Position.z)) for view in views]
+        visual.UpdateBattleVisuals(visual, 0.1)
+        for previous, view in zip(before, views):
+            position=view.TransformComponent.Position
+            traveled=((position.x-previous.x)**2+(position.y-previous.y)**2)**0.5
+            self.assertAlmostEqual(traveled,1.2,places=6)
+        self.assertEqual(len(visual._T.impacts),0)
+        for _ in range(30): visual.UpdateBattleVisuals(visual,0.1)
+        self.assertEqual(len(visual._T.enemyShotVisuals),0)
+        self.assertEqual(len(visual._T.impacts),3)
+        self.assertEqual(visual._T.lastEnemyShotVisualImpactSequence,3)
+
+
 class DamageSkinVisualTests(unittest.TestCase):
     def test_hit_uses_server_damage_critical_and_anchor_survives_enemy_death(self):
         lua, visual = visual_runtime()
@@ -325,8 +639,10 @@ class DamageSkinVisualTests(unittest.TestCase):
                 return complete(self,target)
             end
         """)
-        visual.UpdateBattleVisuals(visual, 0.05)
-        visual.UpdateBattleVisuals(visual, 0.1)
+        for _ in range(100):
+            if visual._T.lastImpactSequence == 1:
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
         self.assertEqual(visual._T.lastImpactSequence, 1)
         self.assertEqual(visual._T.completionCount, 1)
         self.assertEqual(len(visual._T.impacts), 1)
@@ -362,8 +678,10 @@ class DamageSkinVisualTests(unittest.TestCase):
         visual._T.impacts = lua.table()
         visual._T.enemyCenterCache = lua.table_from({"ruid-target": lua.eval("Vector2(0.2,-0.1)")})
         visual._T.enemyCenterReady = lua.table_from({"ruid-target": True})
-        visual.UpdateBattleVisuals(visual, 0.05)
-        visual.UpdateBattleVisuals(visual, 0.1)
+        for _ in range(100):
+            if visual._T.lastImpactSequence == 1:
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
         self.assertEqual(visual._T.lastImpactSequence, 1)
         self.assertEqual(len(visual._T.impacts), 0)
         self.assertEqual(len(lua.globals()._DamageSkinService.calls), 0)
@@ -392,8 +710,10 @@ class DamageSkinVisualTests(unittest.TestCase):
         self.assertIsNone(wave.enemies.playerShot.hit)
         visual._T.enemyCenterCache = lua.table_from({"ruid-target": lua.eval("Vector2(0,0)")})
         visual._T.enemyCenterReady = lua.table_from({"ruid-target": True})
-        visual.UpdateBattleVisuals(visual, 0.05)
-        visual.UpdateBattleVisuals(visual, 0.1)
+        for _ in range(100):
+            if visual._T.lastImpactSequence == 1:
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
         self.assertEqual(visual._T.lastImpactSequence, 1)
         self.assertEqual(len(visual._T.impacts), 1)
         self.assertEqual(len(visual._T.damageNumbers or ()), 0)
@@ -435,19 +755,255 @@ class DamageSkinVisualTests(unittest.TestCase):
         self.assertEqual(len(visual._T.damageNumbers), 0)
         self.assertFalse(to_release.valid)
 
+    def test_local_avatar_sorting_is_saved_only_aboard_and_restored_on_leave(self):
+        lua, visual = visual_runtime()
+        lua.execute("""
+            local avatar={SortingLayer="MapLayer4",OrderInLayer=7,IgnoreMapLayerCheck=false}
+            local remoteAvatar={SortingLayer="MapLayer2",OrderInLayer=2,IgnoreMapLayerCheck=false}
+            _UserService.LocalPlayer.CurrentMap=map
+            _UserService.LocalPlayer.CurrentMapName="map_airship_deck"
+            _UserService.LocalPlayer.AvatarRendererComponent=avatar
+            remote={valid=true,AvatarRendererComponent=remoteAvatar}
+            visualProxy=TestVisual
+        """)
+        visual.localViewsActive = True
+        visual.GetMapSortingLayer = lua.eval("function(self) return \"MapLayer6\" end")
+        avatar = lua.globals()._UserService.LocalPlayer.AvatarRendererComponent
+        remote_avatar = lua.globals().remote.AvatarRendererComponent
+
+        visual.SyncLocalAvatarSorting(visual)
+        self.assertEqual(avatar.SortingLayer, "MapLayer6")
+        self.assertEqual(avatar.OrderInLayer, 4)
+        self.assertTrue(avatar.IgnoreMapLayerCheck)
+        self.assertEqual(remote_avatar.SortingLayer, "MapLayer2")
+        self.assertEqual(remote_avatar.OrderInLayer, 2)
+
+        lua.execute("_UserService.LocalPlayer.CurrentMap=map_port; _UserService.LocalPlayer.CurrentMapName=\"map_ludus_port\"")
+        visual.SyncLocalAvatarSorting(visual)
+        self.assertEqual(avatar.SortingLayer, "MapLayer4")
+        self.assertEqual(avatar.OrderInLayer, 7)
+        self.assertFalse(avatar.IgnoreMapLayerCheck)
+
+    def test_local_avatar_sorts_after_actual_cannon_base_and_barrel(self):
+        lua, visual = visual_runtime()
+        bind_cannon_controller(lua)
+        lua.execute("""
+            local base=entity(Vector3(0,0,0))
+            local rear=entity(Vector3(0,0,0))
+            local barrel=entity(Vector3(0,0,0))
+            local turret=entity(Vector3(0,0,0))
+            local hull=entity(Vector3(0,0,0))
+            local controller=setmetatable({ready=false,mountFacing=1,baseView=base,
+                rearBaseView=rear,rearArtworkScale=0.6,
+                _T={baseArtworkOffset=Vector3(0,0,0),rearArtworkOffset=Vector3(0,0,0)},
+                AimAt=function() end},
+                {__index=CannonController})
+            TestVisual.testTurretController=controller
+            function turret:GetChildByName(name)
+                if name=="Base" then return base end
+                if name=="RearBase" then return rear end
+                if name=="Barrel" then return barrel end
+            end
+            function turret:GetComponent(name) return controller end
+            hull.TransformComponent.ToWorldPoint=function(self,p) return Vector3(p.x,p.y,p.z) end
+            hull.TransformComponent.WorldRotation=Vector3(0,0,0)
+            local avatar={SortingLayer="MapLayer4",OrderInLayer=7,IgnoreMapLayerCheck=false}
+            _UserService.LocalPlayer.CurrentMap=map
+            _UserService.LocalPlayer.AvatarRendererComponent=avatar
+            TestVisual.localCannonTurret=turret
+            TestVisual.localHullView=hull
+            TestVisual.appliedShipId="small_sampan"
+            TestVisual._T.cannonDefinition={socket={x=50,y=20},turretScale=0.3}
+            TestVisual._T.shipHullSprite={PixelPerUnit=100,IsLoadComplete=true,PivotPixel={x=50,y=20}}
+            TestVisual.GetMapFlipX=function(self) return false end
+            TestVisual.GetCannonAimTarget=function(self) return Vector3(10,0,0) end
+            TestVisual.hullSortTarget=hull.SpriteRendererComponent
+            TestVisual.hullSortTarget.OrderInLayer=0
+            TestVisual.shipFrontSortTarget=entity(Vector3(0,0,0)).SpriteRendererComponent
+            TestVisual.shipFrontSortTarget.OrderInLayer=10
+            TestVisual.baseSortTarget=base.SpriteRendererComponent
+            TestVisual.rearSortTarget=rear.SpriteRendererComponent
+            TestVisual.barrelSortTarget=barrel.SpriteRendererComponent
+        """)
+        visual.localViewsActive = True
+        visual.GetMapSortingLayer = lua.eval("function(self) return \"MapLayer6\" end")
+        visual.SyncCannonTurret(visual, 0.016)
+        rear_order = lua.globals().TestVisual.rearSortTarget.OrderInLayer
+        base_order = lua.globals().TestVisual.baseSortTarget.OrderInLayer
+        barrel_order = lua.globals().TestVisual.barrelSortTarget.OrderInLayer
+        self.assertEqual(rear_order, 1)
+        self.assertEqual(barrel_order, 2)
+        self.assertEqual(base_order, 3)
+        self.assertFalse(lua.globals().TestVisual.rearSortTarget.Enable)
+        self.assertFalse(lua.globals().TestVisual.baseSortTarget.Enable)
+        self.assertFalse(lua.globals().TestVisual.barrelSortTarget.Enable)
+
+        lua.globals().TestVisual.testTurretController.ready = True
+        visual.SyncCannonTurret(visual, 0.016)
+        visual.SyncLocalAvatarSorting(visual)
+        hull_order = lua.globals().TestVisual.hullSortTarget.OrderInLayer
+        avatar_order = lua.globals()._UserService.LocalPlayer.AvatarRendererComponent.OrderInLayer
+        ship_front_order = lua.globals().TestVisual.shipFrontSortTarget.OrderInLayer
+        self.assertEqual(hull_order, 0)
+        self.assertEqual(rear_order, 1)
+        self.assertEqual(barrel_order, 2)
+        self.assertEqual(base_order, 3)
+        self.assertEqual(avatar_order, 4)
+        self.assertEqual(ship_front_order, 10)
+        self.assertTrue(lua.globals().TestVisual.rearSortTarget.Enable)
+        self.assertTrue(lua.globals().TestVisual.baseSortTarget.Enable)
+        self.assertTrue(lua.globals().TestVisual.barrelSortTarget.Enable)
+        self.assertGreater(avatar_order, base_order)
+        self.assertGreater(ship_front_order, avatar_order)
+
+    def test_cannon_base_mirroring_keeps_socket_pivot_fixed_and_follows_boat_flip(self):
+        lua, visual = visual_runtime()
+        bind_cannon_controller(lua)
+        lua.execute("""
+            local base=entity(Vector3(0,0,0))
+            local rear=entity(Vector3(0,0,0))
+            local barrel=entity(Vector3(0,0,0))
+            local turret=entity(Vector3(0,0,0))
+            local hull=entity(Vector3(0,0,0))
+            local controller=setmetatable({ready=true,mountFacing=1,mountHeightScale=1.15,mountLift=0.5595,baseView=base,
+                rearBaseView=rear,rearArtworkScale=0.73,mountFootPixelY=200,mountSocketPixelY=573,mountPixelPerUnit=100,
+                _T={baseArtworkOffset=Vector3(1.25,0.5,0),rearArtworkOffset=Vector3(-0.8,0.37,0)},
+                AimAt=function(self,target) self.lastAimTarget=target end},
+                {__index=CannonController})
+            TestVisual.testTurretController=controller
+            function turret:GetChildByName(name)
+                if name=="Base" then return base end
+                if name=="RearBase" then return rear end
+                if name=="Barrel" then return barrel end
+            end
+            function turret:GetComponent(name) return controller end
+            hull.TransformComponent.ToWorldPoint=function(self,p) return Vector3(p.x,p.y,p.z) end
+            hull.TransformComponent.WorldRotation=Vector3(0,0,0)
+            TestVisual.localCannonTurret=turret
+            TestVisual.localHullView=hull
+            TestVisual.appliedShipId="small_sampan"
+            TestVisual._T.cannonDefinition={socket={x=50,y=20},turretScale=0.3}
+            TestVisual._T.shipHullSprite={PixelPerUnit=100,IsLoadComplete=true,PivotPixel={x=50,y=20}}
+            TestVisual.boatFlipX=false
+            TestVisual.GetMapFlipX=function(self) return self.boatFlipX end
+            TestVisual.GetCannonAimTarget=function(self) return Vector3(10,4,0) end
+            TestVisual.baseSortTarget=base.SpriteRendererComponent
+            TestVisual.barrelSortTarget=barrel.SpriteRendererComponent
+        """)
+        visual.GetMapSortingLayer = lua.eval('function(self) return "MapLayer6" end')
+        controller = lua.globals().TestVisual.testTurretController
+        # 透過視覺同步選方向；敵方瞄準目標固定不變，砲座方向應只跟船身 FlipX。
+        visual.SyncCannonTurret(visual, 0.016)
+        self.assertEqual(controller.mountFacing, -1)
+        base_view = lua.globals().TestVisual.localCannonTurret.GetChildByName(
+            lua.globals().TestVisual.localCannonTurret, "Base"
+        )
+        rear_view = lua.globals().TestVisual.localCannonTurret.GetChildByName(
+            lua.globals().TestVisual.localCannonTurret, "RearBase"
+        )
+        base_transform = base_view.TransformComponent
+        rear_transform = rear_view.TransformComponent
+        offset = controller._T.baseArtworkOffset
+        rear_offset = controller._T.rearArtworkOffset
+        rear_scale = controller.rearArtworkScale
+        first_position = lua.eval(
+            "function(p) return Vector3(p.x,p.y,p.z) end"
+        )(base_transform.Position)
+        first_socket_x = base_transform.Position.x - offset.x * base_transform.Scale.x
+        first_socket_y = base_transform.Position.y - offset.y * controller.mountHeightScale
+        first_rear_socket_x = rear_transform.Position.x - rear_offset.x / rear_scale * rear_transform.Scale.x
+        first_rear_socket_y = rear_transform.Position.y - rear_offset.y / rear_scale * rear_transform.Scale.y
+        first_target = controller.lastAimTarget
+        self.assertAlmostEqual(first_socket_x, 0, places=7)
+        self.assertAlmostEqual(first_socket_y, controller.mountLift, places=7)
+        pivot_pixel_y = controller.mountSocketPixelY + offset.y*controller.mountPixelPerUnit
+        foot_world_y = base_transform.Position.y + (controller.mountFootPixelY-pivot_pixel_y)/controller.mountPixelPerUnit*controller.mountHeightScale
+        self.assertAlmostEqual(foot_world_y, (controller.mountFootPixelY-controller.mountSocketPixelY)/controller.mountPixelPerUnit, places=7)
+        self.assertAlmostEqual(first_rear_socket_x, 0, places=7)
+        self.assertAlmostEqual(first_rear_socket_y, controller.mountLift, places=7)
+        self.assertEqual(base_transform.Scale.x, -1)
+        first_rear_position = lua.eval("function(p) return Vector3(p.x,p.y,p.z) end")(rear_transform.Position)
+
+        # 同方向重套 production 方法時，位置必須由原始 offset 重算，不累積位移。
+        for _ in range(3):
+            controller.SetMountFacing(controller, -1)
+        self.assertAlmostEqual(base_transform.Position.x, first_position.x, places=7)
+        self.assertAlmostEqual(base_transform.Position.y, first_position.y, places=7)
+        self.assertAlmostEqual(base_transform.Position.x - offset.x * base_transform.Scale.x, 0, places=7)
+        self.assertAlmostEqual(rear_transform.Position.x, first_rear_position.x, places=7)
+        self.assertAlmostEqual(rear_transform.Position.y, first_rear_position.y, places=7)
+        self.assertAlmostEqual(rear_transform.Position.x - rear_offset.x * controller.mountFacing, 0, places=7)
+        self.assertAlmostEqual(rear_transform.Position.y - rear_offset.y * controller.mountHeightScale, controller.mountLift, places=7)
+
+        lua.globals().TestVisual.boatFlipX = True
+        visual.SyncCannonTurret(visual, 0.016)
+        self.assertEqual(controller.mountFacing, 1)
+        self.assertEqual(base_transform.Scale.x, 1)
+        self.assertAlmostEqual(base_transform.Position.x, offset.x, places=7)
+        self.assertAlmostEqual(base_transform.Position.x - offset.x * base_transform.Scale.x, 0, places=7)
+        self.assertAlmostEqual(base_transform.Position.y - offset.y * controller.mountHeightScale, controller.mountLift, places=7)
+        self.assertAlmostEqual(rear_transform.Position.x - rear_offset.x * controller.mountFacing, 0, places=7)
+        self.assertAlmostEqual(rear_transform.Position.y - rear_offset.y * controller.mountHeightScale, controller.mountLift, places=7)
+        self.assertAlmostEqual(controller.lastAimTarget.x, first_target.x, places=7)
+        self.assertAlmostEqual(controller.lastAimTarget.y, first_target.y, places=7)
+
+
+    def test_release_ship_details_destroys_owned_views_once(self):
+        lua, visual = visual_runtime()
+        first = lua.globals().entity(lua.eval("Vector3(1,2,0)"))
+        second = lua.globals().entity(lua.eval("Vector3(3,4,0)"))
+        visual._T.detailViews = lua.table_from([first, second])
+
+        visual.ReleaseShipDetails(visual)
+
+        self.assertFalse(first.valid)
+        self.assertFalse(second.valid)
+        self.assertEqual(first.destroyCount, 1)
+        self.assertEqual(second.destroyCount, 1)
+        self.assertEqual(len(visual._T.detailViews), 0)
+
+        visual.ReleaseShipDetails(visual)
+        self.assertEqual(first.destroyCount, 1)
+        self.assertEqual(second.destroyCount, 1)
+
+    def test_release_local_views_destroys_turret_and_invalidates_pending_hull_callback(self):
+        lua, visual = visual_runtime()
+        turret = lua.globals().entity(lua.eval("Vector3(1,2,0)"))
+        visual.localCannonTurret = turret
+        visual._T.shipVisualGeneration = 7
+        visual._T.shipHullSprite = lua.table()
+        visual._T.cannonDefinition = lua.table()
+        visual._T.cannonSocketReady = True
+
+        visual.ReleaseLocalViews(visual)
+
+        self.assertEqual(visual._T.shipVisualGeneration, 8)
+        self.assertIsNone(visual.localCannonTurret)
+        self.assertIsNone(visual._T.shipHullSprite)
+        self.assertIsNone(visual._T.cannonDefinition)
+        self.assertFalse(visual._T.cannonSocketReady)
+        self.assertFalse(turret.valid)
+        self.assertEqual(turret.destroyCount, 1)
+
+        visual.ReleaseLocalViews(visual)
+        self.assertEqual(turret.destroyCount, 1)
+        self.assertEqual(visual._T.shipVisualGeneration, 9)
 
 
 class HitPoseVisualTests(unittest.TestCase):
     def launch_hit_to_completion(self, *, elapsed=0.9):
         lua, visual = visual_runtime()
-        battle, wave = shot_fixture(lua, visual, elapsed=elapsed, flight=1)
+        battle, wave = shot_fixture(lua, visual, elapsed=0, flight=1)
         wave.enemies.playerShot.damage = 12
         wave.enemies.playerShot.critical = False
         wave.enemies.playerShot.hit = True
         visual._T.enemyCenterCache = lua.table_from({"ruid-target": lua.eval("Vector2(0,0)")})
         visual._T.enemyCenterReady = lua.table_from({"ruid-target": True})
-        visual.UpdateBattleVisuals(visual, 0.05)
-        visual.UpdateBattleVisuals(visual, 0.1)
+        for _ in range(100):
+            if visual._T.lastImpactSequence == 1:
+                break
+            visual.UpdateBattleVisuals(visual, 0.05)
+        self.assertEqual(visual._T.lastImpactSequence, 1)
         return lua, visual, battle, wave
 
     def test_hit_pose_uses_original_uid_clip_roams_and_restores_without_rewriting_same_clip(self):
@@ -470,6 +1026,34 @@ class HitPoseVisualTests(unittest.TestCase):
         self.assertEqual(writes_after_restore, writes_during_hit+1)
         visual.UpdateBattleVisuals(visual, 0.05)
         self.assertEqual(view.SpriteRendererComponent.SpriteRUIDWrites, writes_after_restore)
+
+    def test_hit_completion_uses_shot_animation_route_at_immutable_impact_time(self):
+        lua, visual = visual_runtime()
+        view = lua.globals().entity(lua.eval("Vector3(0,0,0)"))
+        visual._T.waveViews = lua.table_from({2: view})
+        visual._T.completingShotVisual = lua.table_from({
+            "sequence": 9, "targetUid": 2, "targetRuid": "ruid-target",
+            "targetPackId": "target", "hit": True, "damage": 12,
+            "critical": False, "impactTime": 12.75,
+            "view": lua.globals().entity(lua.eval("Vector3(0,0,0)")),
+        })
+        visual._Test = lua.table()
+        visual.GetBattleRoamPosition = lua.eval("""function(self,uid,elapsed,animationRuid)
+            self._Test.hitRouteCall={uid=uid,elapsed=elapsed,animationRuid=animationRuid}
+            if animationRuid=="ruid-target" then return Vector3(7,8,0) end
+            return Vector3(-7,-8,0)
+        end""")
+        visual.GetBattleTargetCenter = lua.eval("function(self,uid,ruid,elapsed) return Vector3(7,8,0) end")
+        visual.ShowBattleDamageNumber = lua.eval("function(self,position,shot) end")
+
+        visual.CompletePlayerShotVisual(visual, lua.eval("Vector3(7,8,0)"))
+
+        call = visual._Test.hitRouteCall
+        self.assertEqual(call.uid, 2)
+        self.assertAlmostEqual(call.elapsed, 12.75)
+        self.assertEqual(call.animationRuid, "ruid-target")
+        assert_vec(self, view.TransformComponent.Position, lua.eval("Vector3(7,8,0)"))
+        self.assertEqual(view.SpriteRendererComponent.SpriteRUID, "hit1-target")
 
     def test_miss_never_starts_hit_pose(self):
         lua, visual = visual_runtime()
@@ -740,6 +1324,171 @@ class EnemyCenterPreloadRetryTests(unittest.TestCase):
             self.visual.LoadBattleEnemyCenter(self.visual, "ruid-bad")
         self.assertEqual(self.lua.globals()._ResourceService.calls, 3)
         self.assertFalse(self.visual._T.enemyCenterReady["ruid-bad"] or False)
+
+
+
+class CannonRangeSortingTests(unittest.TestCase):
+    def test_range_named_v2_layers_stay_hidden_until_preload_and_use_ship_orders(self):
+        lua, _ = visual_runtime()
+        bind_cannon_controller(lua)
+        bind_cannon_range(lua)
+        bind_hull_animation(lua)
+        lua.execute("""
+            local base=entity(Vector3(0,0,0))
+            local rear=entity(Vector3(0,0,0))
+            local barrel=entity(Vector3(0,0,0))
+            local turret={ready=true,baseView=base,rearBaseView=rear,barrelView=barrel}
+            local cannon=entity(Vector3(0,0,0))
+            function cannon:GetComponent(name) return turret end
+            local hull=entity(Vector3(0,0,0))
+            local rearHull=entity(Vector3(0,0,0))
+            hull.TransformComponent.ToWorldPoint=function(self,p) return Vector3(p.x,p.y,p.z) end
+            local hullFrames=entity(Vector3(0,0,0))
+            function hull:AttachChild(child) child.Parent=self end
+            local hullAnimation=setmetatable({Entity=hull,ready=false,visible=true,_T={}}, {__index=HullAnimation})
+            function hull:AddComponent(name) if name=="GVShipHullAnimation" then self.hullAnimation=hullAnimation end end
+            function hull:GetComponent(name) if name=="script.GVShipHullAnimation" then return self.hullAnimation end end
+            local front=entity(Vector3(0,0,0))
+            local target=entity(Vector3(0,0,0))
+            local status=entity(Vector3(0,0,0))
+            status.TextGUIRendererComponent={}
+            local cameraView=entity(Vector3(0,0,0))
+            function cameraView:AddComponent(name) self.CameraComponent={} end
+            local rangeEntity=entity(Vector3(0,0,0))
+            rangeEntity.Name="map_cannon_test_range"
+            local testRange=setmetatable({valid=true,Entity=rangeEntity,_T={detailViews={}},selectedShip=1},
+                {__index=CannonRange})
+            function testRange:ReleaseShipDetails() self._T.detailViews={} end
+            function testRange:ResetRange() end
+            function testRange:UpdateStatus() end
+            local layerViews={
+                stern=entity(Vector3(0,0,0)), bow=entity(Vector3(0,0,0)), mast=entity(Vector3(0,0,0)),
+                sail=entity(Vector3(0,0,0)), mechanism=entity(Vector3(0,0,0)), flame=entity(Vector3(0,0,0))}
+            _GVCannonShipCatalog={
+                GetShipIds=function(self) return {"gear"} end,
+                Get=function(self,id) return {id=id,name="Gear",hullRuid="hull-thumb",foregroundRuid="bow-v2",
+                    socket={x=896,y=544},turretScale=0.38,animations={},layers={canvasPixels=Vector2(1792,1088),
+                    sourceCanvasPixels=Vector2(1608,978),frameSeconds=0.15,items={
+                        {role="stern",ruid="stern-v2",offset=Vector2(0,0),order=-2},
+                        {role="bow",ruid="bow-v2",offset=Vector2(0,0),order=5},
+                        {role="mast",ruid="mast-v2",offset=Vector2(0,0),order=3},
+                        {role="sail",frames={"sail-f0","sail-f1","sail-f2","sail-f3"},offset=Vector2(0,0),order=2},
+                        {role="mechanism",frames={"mechanism-f0","mechanism-f1","mechanism-f2","mechanism-f3"},offset=Vector2(0,0),order=2},
+                        {role="flame",frames={"flame-f0","flame-f1","flame-f2","flame-f3"},offset=Vector2(0,0),order=-3}}}} end}
+            _SpawnService.SpawnByModelId=function(self,id,name,pos,parent)
+                if name=="RangeCannonS" then return cannon end
+                if name=="RangeShipHull" then return hull end
+                if name=="RangeShipRear" then return rearHull end
+                if name=="RangeShipHullFrames" then return hullFrames end
+                if name=="RangeShipFront" then return front end
+                if name=="RangeTarget" then return target end
+                if name=="RangeStatus" then return status end
+                if name=="RangeCamera" then return cameraView end
+                if name=="RangeShipLayer_stern" then return layerViews.stern end
+                if name=="RangeShipLayer_bow" then return layerViews.bow end
+                if name=="RangeShipLayer_mast" then return layerViews.mast end
+                if name=="RangeShipLayer_sail" then return layerViews.sail end
+                if name=="RangeShipLayer_mechanism" then return layerViews.mechanism end
+                if name=="RangeShipLayer_flame" then return layerViews.flame end
+            end
+            _ResourceService.pendingShip=nil
+            _ResourceService.pendingLayers=nil
+            _ResourceService.preloadCount=0
+            _ResourceService.calls={}
+            _ResourceService.PreloadAsync=function(self,ids,callback)
+                table.insert(self.calls,ids)
+                if ids[1]=="6da58f8e04ed4b2abf7d82310efa89d7" then callback({})
+                elseif self.preloadCount==0 then self.preloadCount=1; self.pendingShip=callback
+                else self.preloadCount=self.preloadCount+1; self.pendingLayers=callback end
+            end
+            _ResourceService.LoadSpriteAndWait=function(self,ruid)
+                return {IsLoadComplete=true,Width=1608,Height=978,PixelPerUnit=100,PivotPixel=Vector2(804,489)}
+            end
+            _ResourceService.LoadAnimationClipAndWait=function(self,ruid) return nil end
+            _CameraService.GetCurrentCameraComponent=function(self) return {} end
+            _CameraService.SwitchCameraTo=function(self,camera) self.activeCamera=camera end
+            _InputService={ConnectEvent=function(self,event,callback) return {} end}
+            KeyDownEvent={}
+            _UserService.LocalPlayer.AvatarRendererComponent={SortingLayer="MapLayer4",OrderInLayer=12,IgnoreMapLayerCheck=false}
+            TestRange=testRange
+            TestCannon={cannon=cannon,hull=hull,rearHull=rearHull,hullFrames=hullFrames,front=front,base=base,rear=rear,barrel=barrel,
+                layerViews=layerViews,hullAnimation=hullAnimation}
+        """)
+
+        range = lua.globals().TestRange
+        range.StartRange(range)
+        views = lua.globals().TestCannon
+        avatar = lua.globals()._UserService.LocalPlayer.AvatarRendererComponent
+        self.assertEqual(avatar.OrderInLayer, 4)
+        self.assertFalse(views.cannon.Visible)
+        self.assertFalse(views.hull.SpriteRendererComponent.Enable)
+        self.assertFalse(views.front.SpriteRendererComponent.Enable)
+        for role in ("stern", "bow", "mast", "sail", "mechanism", "flame"):
+            self.assertFalse(views.layerViews[role].SpriteRendererComponent.Enable, role)
+
+        lua.globals()._ResourceService.pendingShip(lua.table())
+
+        # The canonical thumbnail remains the visible fallback while named resources load.
+        self.assertTrue(views.hull.SpriteRendererComponent.Enable)
+        self.assertFalse(views.front.SpriteRendererComponent.Enable)
+        self.assertTrue(views.cannon.Visible)
+        self.assertFalse(views.hullAnimation.ready)
+        self.assertIsNotNone(lua.globals()._ResourceService.pendingLayers)
+        for role in ("stern", "bow", "mast", "sail", "mechanism", "flame"):
+            self.assertFalse(views.layerViews[role].SpriteRendererComponent.Enable, role)
+
+        lua.globals()._ResourceService.pendingLayers(lua.table())
+
+        self.assertTrue(views.hullAnimation.ready)
+        self.assertFalse(views.hull.SpriteRendererComponent.Enable)
+        self.assertFalse(views.front.SpriteRendererComponent.Enable)
+        self.assertTrue(views.cannon.Visible)
+        expected_orders = {"stern": -2, "bow": 5, "mast": 3, "sail": 2, "mechanism": 2, "flame": -3}
+        for role, expected_order in expected_orders.items():
+            renderer = views.layerViews[role].SpriteRendererComponent
+            self.assertTrue(renderer.Enable, role)
+            self.assertEqual(renderer.OrderInLayer, expected_order, role)
+            self.assertEqual(renderer.SortingLayer, "MapLayer0", role)
+        self.assertEqual(avatar.OrderInLayer, 4)
+        self.assertEqual(views.base.SpriteRendererComponent.OrderInLayer, 1)
+        self.assertEqual(views.barrel.SpriteRendererComponent.OrderInLayer, 0)
+        self.assertEqual(views.rear.SpriteRendererComponent.OrderInLayer, -1)
+        self.assertEqual(views.hull.SpriteRendererComponent.OrderInLayer, 2)
+        self.assertEqual(views.front.SpriteRendererComponent.OrderInLayer, 10)
+        self.assertFalse(views.rear.SpriteRendererComponent.Enable)
+        self.assertFalse(views.barrel.SpriteRendererComponent.Enable)
+        self.assertFalse(views.base.SpriteRendererComponent.Enable)
+
+
+class BattleTestViewportGateTests(unittest.TestCase):
+    def test_first_test_viewport_waits_for_transition_and_stable_samples(self):
+        lua, visual = visual_runtime()
+        bind(lua, "TestVisual", VISUAL, ["EnsureBattleTestViewport", "GetBattleRoamPosition", "GetCannonAimTarget", "IsBattleTestMap", "GetBattleSnapshot", "GetBattleWave"])
+        lua.globals()._GreatVoyageAdventureController.currentMapName = "map_battle_test"
+        lua.globals().TestVisual.Entity.CurrentMap = lua.globals().map_battle_test
+        visual._Test = lua.table(muzzle=lua.eval("Vector3(2,3,0)"))
+        visual.GetMapFlipX = lua.eval("function(self) return false end")
+        visual.localCannonTurret = lua.eval("{TransformComponent={ToWorldPoint=function(self,p) return Vector3(p.x,p.y,p.z) end}}")
+        lua.execute("""
+            _GreatVoyageAdventureController.clientAirBattle={id="first",phase="active",enemyHp=10}
+            _GreatVoyageAdventureController._T.airWave={id="first",receivedAt=0,enemies={}}
+            _UILogic.ScreenToWorldPosition=function(self,p) return Vector3(p.x/100,p.y/100,0) end
+        """)
+        # 尚未鎖定範圍時，炮口瞄準維持閒置方向，不得提早快取舊鏡頭。
+        idle = visual.GetCannonAimTarget(visual)
+        self.assertAlmostEqual(idle.x, -10)
+        self.assertAlmostEqual(idle.y, 0)
+        self.assertIsNone(visual._T.roamBounds)
+        self.assertIsNone(visual.EnsureBattleTestViewport(visual, 0.016, "first"))
+        self.assertIsNone(visual.EnsureBattleTestViewport(visual, 1.9, "first"))
+        self.assertIsNone(visual.EnsureBattleTestViewport(visual, 0.1, "first"))
+        # 模擬 transition 完成後鏡頭仍移動；必須重設穩定樣本，不能逐幀小漂移累加通過。
+        lua.execute("_UILogic.ScreenToWorldPosition=function(self,p) return Vector3(p.x/100+0.2,p.y/100,0) end")
+        self.assertIsNone(visual.EnsureBattleTestViewport(visual, 0.1, "first"))
+        bounds = visual.EnsureBattleTestViewport(visual, 0.1, "first")
+        self.assertIsNotNone(bounds)
+        self.assertAlmostEqual(bounds.x, 0.2)
+        self.assertAlmostEqual(bounds.width, 19.2)
 
 
 if __name__ == "__main__":

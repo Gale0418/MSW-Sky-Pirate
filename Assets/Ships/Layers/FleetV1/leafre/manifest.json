@@ -1,0 +1,194 @@
+{
+  "shipId": "leafre",
+  "shipName": "Leafre Flying Wing",
+  "status": "native_verified",
+  "outputDirectory": "Assets/Ships/Layers/FleetV1/leafre",
+  "rawGenerationSource": "Builtin image_gen returned inline data:image/png;base64; no local raw-output path was returned. PNG bytes were saved without pixel processing.",
+  "references": [
+    "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+    "Assets/Ships/leafre-unarmed-v3.png"
+  ],
+  "qaNotes": [
+    "Rear f1-f3 vary exhaust only; mast f1-f3 vary membrane only. Thumbnail visually places front mast in central deck, separate from the raised bow platform. Cross-layer QA pending.",
+    "Generator dimensions recorded individually; no resizing or pixel edits."
+  ],
+  "assets": [
+    {
+      "file": "rear-f0.png",
+      "prompt": "Remove near raised gunwale/vines only; preserve all rigid structure, full canvas and alpha margins",
+      "rawGeneratedPath": "generated_images/exec-e68d1597-7367-4019-8a44-7c671c926b33.png",
+      "width": 1609,
+      "height": 977,
+      "bytes": 799775,
+      "generationTool": "built-in image_gen",
+      "workspaceCopyMethod": "byte-for-byte copy, no pixel edits"
+    },
+    {
+      "file": "rear-f1.png",
+      "prompt": "Preserve corrected rear-f0 rigid geometry, full canvas and transparency; only exhaust phase 2 changes",
+      "rawGeneratedPath": "generated_images/exec-fdfb629e-486e-463f-8cd6-984cb6acb126.png",
+      "width": 1609,
+      "height": 977,
+      "bytes": 802110,
+      "generationTool": "built-in image_gen",
+      "workspaceCopyMethod": "byte-for-byte copy; no image processing"
+    },
+    {
+      "file": "rear-f2.png",
+      "prompt": "Preserve corrected rear-f0 rigid geometry, full canvas and transparency; only exhaust phase 3 changes",
+      "rawGeneratedPath": "generated_images/exec-c70a0448-c5d7-4886-a00b-6fae0969b4e8.png",
+      "width": 1609,
+      "height": 977,
+      "bytes": 776104,
+      "generationTool": "built-in image_gen",
+      "workspaceCopyMethod": "byte-for-byte copy; no image processing"
+    },
+    {
+      "file": "rear-f3.png",
+      "prompt": "Preserve corrected rear-f0 rigid geometry, full canvas and transparency; only exhaust phase 4 changes",
+      "rawGeneratedPath": "generated_images/exec-7d1b5727-3e3e-4a71-a2f1-2abc58662db8.png",
+      "width": 1609,
+      "height": 977,
+      "bytes": 793349,
+      "generationTool": "built-in image_gen",
+      "workspaceCopyMethod": "byte-for-byte copy; no image processing"
+    },
+    {
+      "file": "mast-f0.png",
+      "prompt": "Generate independent two-mast Leafre layer on approved geometry: shorter front mast left, taller main mast right, full poles, vine details, ropes and fixed bone-ribbed red dragon-wing membrane sails; no ship body.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 611154,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f1.png",
+      "prompt": "Edit Leafre mast f0; keep all masts, ribs, fittings, ropes and rigging fixed; only red membrane cloth and leaf accents ripple slightly right.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 607404,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f2.png",
+      "prompt": "Edit Leafre mast f0; keep all rigid structure fixed; only fabric receives a moderate rightward gust/fold within same bounds.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 609807,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f3.png",
+      "prompt": "Edit Leafre mast f0; keep all rigid structure fixed; only fabric eases wind with shallow fold inside same bounds.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 612767,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "thumbnail.png",
+      "prompt": "Image-tool composite of Leafre rear/body f0, two-mast red wing-fabric sails and front shell into a complete left-bow/right-engine ship; front short mast in central deck behind the raised bow platform, all same design identity.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 1365488,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "front.png",
+      "prompt": "Use case: stylized-concept. Asset type: isolated transparent game-ship front-shell layer. Input image: Image 1 is the sole exact geometry/layout reference; retain exact hull silhouette, camera, scale, placement and proportions. Recolor/redecorate only as Leafre dragon-wing vessel: natural Leafre timber, rich red accents, subtle red dragon-scale plates along the near gunwale, a few tasteful green-gold local wood-carved details, clean crafted finish. Canvas 1572x1001; hull object approximately x=30..1085; x=1090 to right edge completely transparent and empty for separate engine. Do not enlarge, recenter, crop, extend or fill canvas. Transparent background. Front near-side hull shell only; no deck, mast, sail, wing, rigging, engine, exhaust, cannon, characters, text, shadow, scenery or watermark.",
+      "width": 1572,
+      "height": 1001,
+      "bytes": 485793,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-48acdf74-e216-4992-9c23-7f47047afd63.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "geometryReference": "Assets/Ships/Layers/EreveReview/front-shell-v2.png (sole image reference)",
+      "replaces": "front.png",
+      "previousAsset": {
+        "file": "front.png",
+        "prompt": "Generate only Leafre low curved near-side front shell on approved footprint: warm local wood, gold trim, green inset, red dragon-scale bottom, twisting branches and leaves; everything above transparent.",
+        "width": 1572,
+        "height": 1001,
+        "bytes": 714030,
+        "status": "superseded_by_authorized_redraw",
+        "reason": "Overwide hull content risked covering the dedicated right-side engine region; original was replaced per parent authorization."
+      },
+      "qa": {
+        "alpha128BoundsX": [
+          26,
+          1089
+        ],
+        "alphaRightEdge": 0,
+        "nonzeroAlphaPixelsAtX1090Plus": 74,
+        "maxAlphaAtX1090Plus": 123,
+        "visualReview": "Clean isolated near-side hull shell; engine-side canvas kept visually empty. Very-low-alpha edge residue may occur beyond x=1090 and is recorded without pixel editing."
+      },
+      "sha256": "a5cb99219e9b430611876f88981d0bd046961cc24e864df0518d544948ce9e67"
+    }
+  ],
+  "updatedAt": "2026-10-20",
+  "frontLayerStatus": "redrawn_generated_pending_QA",
+  "frontLayerRetirementNote": "Previous front.png replacement authorized by parent; pending re-upload of new front to update four-slot front reference. Previous front RUID is for parent cleanup.",
+  "revisions": [
+    {
+      "file": "rear-f0.png",
+      "previous": {
+        "file": "rear-f0.png",
+        "prompt": "Generate only Leafre rear/body on approved footprint: open warm forest-wood deck, solid integrated left bow platform, right gold inset engine with cyan-blue broken white-hot plume and small green fins; local dragon-scale red trim, twisting branches, green leaves.",
+        "width": 1609,
+        "height": 977,
+        "bytes": 845971,
+        "status": "generated_pending_QA",
+        "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+      },
+      "reason": "Native QA: remove raised near gunwale; keep flush open deck edge"
+    },
+    {
+      "file": "rear-f1.png",
+      "previous": {
+        "file": "rear-f1.png",
+        "prompt": "Edit Leafre rear f0, preserve body/engine/trim fixed; lengthen and narrow cyan-blue exhaust slightly, with broken white core and few green-white motes.",
+        "width": 1609,
+        "height": 977,
+        "bytes": 836111,
+        "status": "generated_pending_QA",
+        "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+      },
+      "reason": "Replace near raised wall with flush open deck"
+    },
+    {
+      "file": "rear-f2.png",
+      "previous": {
+        "file": "rear-f2.png",
+        "prompt": "Edit Leafre rear f0, preserve all rigid structure; short brighter cyan pulse with concentrated white-hot segments and tiny green-white motes near nozzle.",
+        "width": 1610,
+        "height": 977,
+        "bytes": 823868,
+        "status": "generated_pending_QA",
+        "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+      },
+      "reason": "Replace near raised wall with flush open deck"
+    },
+    {
+      "file": "rear-f3.png",
+      "previous": {
+        "file": "rear-f3.png",
+        "prompt": "Edit Leafre rear f0, preserve all rigid structure; shorten and soften blue-cyan plume with few fading white-hot segments and dim particles.",
+        "width": 1609,
+        "height": 977,
+        "bytes": 832229,
+        "status": "generated_pending_QA",
+        "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+      },
+      "reason": "Replace near raised wall with flush open deck"
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/leafre.png"
+}

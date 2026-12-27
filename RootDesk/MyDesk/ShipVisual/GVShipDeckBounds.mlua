@@ -40,7 +40,7 @@ method void OnUpdate(number delta)
 		if self.elapsed >= self.checkInterval then
 			self.elapsed = 0
 
-			local deckPlayers = _UserService:GetUsersByMapName("map_airship_deck")
+			local deckPlayers = _UserService:GetUsersByMapName(self.Entity.Name)
 			local presentPlayers = {}
 			if deckPlayers ~= nil then
 				for _, playerEntity in pairs(deckPlayers) do
@@ -128,7 +128,7 @@ method void TrackDeckPlayer(Entity playerEntity, table presentPlayers)
 		if safePosition == nil then
 			safePosition = Vector2(self.recoveryX, self.recoveryY)
 		end
-		player:MoveToMapPosition("map_airship_deck", safePosition)
+		player:MoveToMapPosition(self.Entity.Name, safePosition)
 		log("[GVShipDeckBounds] recovered player to deck safe position")
 		self.fallTimerByEntity[playerEntity] = 0
 	end
@@ -138,7 +138,7 @@ end
 method void UpdateLocalClientPlayer()
 	-- Apply collision settings only to the local player while aboard this deck.
 	local localPlayer = _UserService.LocalPlayer
-	if localPlayer == nil or not isvalid(localPlayer) or localPlayer.CurrentMapName ~= "map_airship_deck" then
+	if localPlayer == nil or not isvalid(localPlayer) or localPlayer.CurrentMap ~= self.Entity then
 		self:RestoreClientFlags()
 		return
 	end

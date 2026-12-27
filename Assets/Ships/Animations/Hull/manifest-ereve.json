@@ -1,0 +1,54 @@
+{
+  "shipId": "ereve",
+  "frames": [
+    "be1343bcbd6342f9ad23ada3b6864145",
+    "06af7ab5701941fcb42f64aa8843c5b3",
+    "90e16649289745f1a3f1a4b36729155a",
+    "ea7e28472cb0469480a5bf93ff880a1a"
+  ],
+  "frameFiles": [
+    "ereve-f0.png",
+    "ereve-f1.png",
+    "ereve-f2.png",
+    "ereve-f3.png"
+  ],
+  "frameSeconds": 0.15,
+  "frameScale": 1.1137352392790554,
+  "frameOffset": {
+    "x": 1.72,
+    "y": -0.01
+  },
+  "sourceCanvas": [
+    1448,
+    1086
+  ],
+  "requestedCanvas": [
+    1792,
+    1088
+  ],
+  "actualCanvases": [
+    [
+      1609,
+      977
+    ],
+    [
+      1609,
+      978
+    ],
+    [
+      1609,
+      977
+    ],
+    [
+      1609,
+      977
+    ]
+  ],
+  "sourceTool": "built-in imagegen, every frame independently generated; PNGs copied unchanged, no programmatic editing",
+  "prompts": [
+    "Use case: precise-object-edit. Image1 clean airship is the EDIT TARGET. Image2 is owner's black-marked explanation, only a structural/occlusion reference; NEVER reproduce black paint strokes or damaged areas. Correct ONLY the bow interior structure and the short forward white mast/post. Key requirements: (1) The near and far side shells are the two matching sides of ONE symmetric boat hull, with matching bow upsweep/profile, thickness and design, seen in proper low 3/4 side perspective; the far side must not become an unrelated flat horizontal wooden bar. Keep the recognizable white/cyan/gold near outer hull and its original silhouette. (2) The short white forward post carrying the rope (left of the tall sail mast) is planted into the CENTERLINE of the interior DECK, BETWEEN the two side shells. It is NOT attached to either side gunwale, and does not float. Show its lower stem correctly entering the interior plank floor with a modest mounting ring; use overlap to make its central placement clear. (3) There is a FLAT built-in cannon platform inside the BOW. It is integral to the boat and its deep support extends down/left INTO THE HULL, not a wooden box sitting on deck and not a hollow passage. CRITICALLY, from this LOW side-view camera the near upcurved bow shell OCCLUDES ALMOST ALL OF THE SMALL PLATFORM. Only a narrow level strip/sliver of its top is visible behind the near bow shell. Remove the currently oversized exposed box/table and the exposed diagonal brace. The flat platform must not stand prominently ABOVE the rail. Its buried support is hidden by the near shell, do not open a cutaway or make transparent wood. No stairs are required. Keep central deck walking height unchanged. Preserve exact exterior hull, gems, long sail mast, sail, ropes, engine nozzle, feather fins, cyan-white official-style engine jet, all rigid overall scale/positions and 1609x977 canvas. No cannon or character, text or diagram. Genuine transparent background, full single ship sprite. Prioritize physically coherent symmetry and occlusion; small platform mostly HIDDEN, short forward post CENTERED ON DECK.",
+    "Use case: precise-object-edit. This supplied image is the locked full-ship ANIMATION MASTER frame0. Make frame1 (quarter-cycle) of a four-frame seamless loop. CHANGE ONLY these two soft animated regions: 1) the white SAIL CLOTH folds/free edges gently flex inward by a few pixels while ALL gold attachment endpoints, sail ribs/borders, mast and ropes remain exactly fixed; 2) the WHITE HOT PACKETS INSIDE THE CYAN ENGINE JET shift right a quarter-step, with a few tail spark positions changing. KEEP ALL OTHER PIXELS, shapes and exact rigid positions identical: symmetrical near/far hull profiles, short forward post anchored to the centerline deck, mostly-hidden flat bow platform, deck planks, exterior hull, cyan gunwale, jewels, engine nozzle, feather fins (do NOT move fins), gold edging. No re-drawing, resizing, translating, perspective/camera change or additions. Exact same 1609x977 canvas and alpha transparency. Preserve jet's same compact envelope/length/brightness and official MSW cyan/white style, no flame pulsing or magic-comet tongue. No cannon or people. Entire boat and its effects in ONE standalone full-frame PNG, not a sheet. This is a gentle frame-to-frame EDIT, not a new ship illustration.",
+    "Use case: precise-object-edit. Supplied image is LOCKED full-airship animation MASTER f0. Create frame f2, HALF CYCLE of a four-frame loop: white sail fabric gently billows outward with changed shallow shading; white heat packets advance halfway through the cyan exhaust and tiny sparks flow rightward. MODIFY ONLY SAIL CLOTH fold shading/free cloth edges (a gentle few pixels; never the fixed gold sail corners/rigging) and INNER WHITE HEAT PACKETS/sparks of the ENGINE JET. Absolutely keep all rigid outlines and pixel positions unchanged: short forward post mounted on centerline deck, matching near/far hulls, tiny visible FLAT bow platform mostly occluded by bow hull, entire exterior hull, gold rail and jewels, wood deck/supports, mast, ropes, engine nozzle, feather fins (static). Same exact 1609x977 transparent canvas, no scale, camera movement, recentering, additions, redrawing of rigid areas or background. The jet's same outer envelope/length/width/brightness stays stable; internal flow changes, it must not pulse in size or become a magic fireball. No cannon, person, labels or extra object. One complete full-ship PNG, not sprite sheet. Preserve mother geometry so an unchanged foreground hull mask still aligns. Crisp polished MapleStory fantasy sprite, genuine alpha transparent exterior.",
+    "Use case: precise-object-edit. Supplied image is LOCKED full-airship animation MASTER f0. Create frame f3, THREE QUARTER CYCLE of a four-frame loop: white sail fabric eases gently back toward the master, with a faint downward ripple; white hot packets advance three quarters through cyan exhaust, preparing seamless return to master. MODIFY ONLY SAIL CLOTH fold shading/free cloth edges (a gentle few pixels; never the fixed gold sail corners/rigging) and INNER WHITE HEAT PACKETS/sparks of the ENGINE JET. Absolutely keep all rigid outlines and pixel positions unchanged: short forward post mounted on centerline deck, matching near/far hulls, tiny visible FLAT bow platform mostly occluded by bow hull, entire exterior hull, gold rail and jewels, wood deck/supports, mast, ropes, engine nozzle, feather fins (static). Same exact 1609x977 transparent canvas, no scale, camera movement, recentering, additions, redrawing of rigid areas or background. The jet's same outer envelope/length/width/brightness stays stable; internal flow changes, it must not pulse in size or become a magic fireball. No cannon, person, labels or extra object. One complete full-ship PNG, not sprite sheet. Preserve mother geometry so an unchanged foreground hull mask still aligns. Crisp polished MapleStory fantasy sprite, genuine alpha transparent exterior."
+  ]
+}

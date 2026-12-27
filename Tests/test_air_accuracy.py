@@ -34,6 +34,7 @@ def runtime(rolls=0):
     lua.execute("""
         log=function(...) end
         log_warning=function(...) end
+        Vector2=function(x,y) return {x=x,y=y} end
         _UtilLogic={
             ServerElapsedSeconds=0,
             rolls={},
@@ -52,9 +53,9 @@ def runtime(rolls=0):
     """)
     roll_values = rolls if isinstance(rolls, (list, tuple)) else [rolls]
     lua.globals()._UtilLogic["rolls"] = lua.table_from(roll_values)
-    bind(lua, "Encounter", ENCOUNTER, ["GetMonsterHitChance", "GetPlayerHitChance"])
+    bind(lua, "Encounter", ENCOUNTER, ["GetMonsterHitChance", "GetPlayerHitChance", "GetBattleProjectionPosition", "GetProjectileSpeed", "GetProjectileFlightSeconds"])
     bind(lua, "Voyage", STATE, [
-        "RefreshBattleRoster", "ClaimMonsterBounty", "FinalizeAirBattle",
+        "RefreshBattleRoster", "ClaimMonsterBounty", "FinalizeAirBattle", "ApplyShipDamage",
         "AdvanceAirBattle", "BeginAirBattle", "CalculateShipUpgrades",
         "ApplyShipUpgrades", "PublishAirBattleSnapshot",
     ])
@@ -136,7 +137,7 @@ class AirAccuracyTests(unittest.TestCase):
         self.assertAlmostEqual(upgrades_one.stats.accuracyBonus, 0.05)
         self.assertAlmostEqual(upgrades_three.stats.accuracyBonus, 0.15)
 
-    def test_formal_battle_hit_and_miss_each_roll_once_at_launch_and_land_after_06(self):
+    def test_formal_battle_hit_and_miss_land_at_distance_based_flight_time(self):
         for rolls, expected_hit, expected_damage in (([0, 0, 0.99], True, 18), ([0, 1, 0.99], True, 22), ([1], False, 0)):
             with self.subTest(expected_hit=expected_hit, expected_damage=expected_damage):
                 lua, voyage = runtime(rolls)
@@ -152,13 +153,15 @@ class AirAccuracyTests(unittest.TestCase):
                 self.assertFalse(battle.lastPlayerShotCritical)
                 self.assertEqual(enemy.hp, 12)
                 self.assertEqual(state.pendingBounty or 0, 0)
-                self.assertAlmostEqual(battle.playerImpactAt, 1.6)
+                impact_at = battle.playerImpactAt
+                self.assertGreater(impact_at, 1)
+                self.assertAlmostEqual(impact_at - 1, battle.lastPlayerFlightSeconds)
 
-                voyage.AdvanceAirBattle(voyage, "captain", state, 1.59)
+                voyage.AdvanceAirBattle(voyage, "captain", state, impact_at - 0.001)
                 self.assertEqual(enemy.hp, 12)
                 self.assertEqual(lua.globals()._UtilLogic.rollCount, 3 if expected_hit else 1)
 
-                voyage.AdvanceAirBattle(voyage, "captain", state, 1.6)
+                voyage.AdvanceAirBattle(voyage, "captain", state, impact_at)
                 self.assertEqual(lua.globals()._UtilLogic.rollCount, 3 if expected_hit else 1)
                 if expected_hit:
                     self.assertEqual(enemy.hp, 0)
@@ -170,6 +173,100 @@ class AirAccuracyTests(unittest.TestCase):
                     self.assertEqual(battle.kills, 0)
                     self.assertEqual(state.pendingBounty or 0, 0)
                     self.assertEqual(battle.phase, "active")
+
+    def test_overlapping_player_shots_keep_immutable_uid_damage_and_land_once(self):
+        lua, voyage = runtime([0] * 30)
+        state, battle = begin_battle(lua, voyage)
+        target = battle.enemies[1]
+        target.hp = 100
+        battle.playerAttackIntervalSeconds = 0.05
+        battle.damageVariance = 0
+        battle.critChance = 0
+        for damage in (10, 20, 30):
+            battle.playerDamage = damage
+            launch_at = battle.nextPlayerAttackAt
+            voyage.AdvanceAirBattle(voyage, "captain", state, launch_at)
+        battle.nextPlayerAttackAt = 100
+
+        shots = [battle.pendingPlayerImpacts[index] for index in range(1, 4)]
+        self.assertEqual(battle.playerShotSequence, 3)
+        self.assertEqual(len(shots), 3)
+        self.assertTrue(all(shot.flightSeconds > battle.playerAttackIntervalSeconds for shot in shots))
+        self.assertEqual([shot.sequence for shot in shots], [1, 2, 3])
+        self.assertEqual([shot.targetUid for shot in shots], [target.uid] * 3)
+        self.assertEqual([shot.damage for shot in shots], [10, 20, 30])
+        self.assertTrue(all(shot.hit for shot in shots))
+        self.assertEqual(target.hp, 100)
+
+        expected_hp = target.hp
+        for shot in sorted(shots, key=lambda item: item.impactAt):
+            voyage.AdvanceAirBattle(voyage, "captain", state, shot.impactAt)
+            expected_hp -= shot.damage
+            self.assertEqual(target.hp, expected_hp)
+        self.assertEqual(target.hp, 40)
+        self.assertEqual(len(battle.pendingPlayerImpacts), 0)
+        self.assertIsNone(battle.playerImpactAt)
+        self.assertEqual(battle.phase, "active")
+
+    def test_queued_same_uid_overkill_cannot_claim_bounty_twice(self):
+        lua, voyage = runtime([0] * 30)
+        state, battle = begin_battle(lua, voyage)
+        target = battle.enemies[1]
+        target.hp = 12
+        battle.playerAttackIntervalSeconds = 0.05
+        battle.damageVariance = 0
+        battle.critChance = 0
+        for damage in (10, 20, 30):
+            battle.playerDamage = damage
+            voyage.AdvanceAirBattle(voyage, "captain", state, battle.nextPlayerAttackAt)
+        battle.nextPlayerAttackAt = 100
+        shots = [battle.pendingPlayerImpacts[index] for index in range(1, 4)]
+        self.assertTrue(all(shot.targetUid == target.uid for shot in shots))
+        self.assertEqual([shot.damage for shot in shots], [10, 20, 30])
+
+        for shot in sorted(shots, key=lambda item: item.impactAt):
+            voyage.AdvanceAirBattle(voyage, "captain", state, shot.impactAt)
+            if battle.phase == "won":
+                break
+        self.assertEqual(target.hp, 0)
+        self.assertTrue(target.claimed)
+        self.assertEqual(battle.kills, 1)
+        self.assertEqual(state.pendingBounty, 150)
+        self.assertEqual(battle.phase, "won")
+        voyage.AdvanceAirBattle(voyage, "captain", state, max(shot.impactAt for shot in shots) + 1)
+        self.assertEqual(state.pendingBounty, 150)
+        self.assertEqual(battle.kills, 1)
+
+    def test_overlapping_enemy_shots_keep_damage_and_impact_after_source_dies(self):
+        lua, voyage = runtime([0] * 20)
+        state, battle = begin_battle(lua, voyage)
+        enemy = battle.enemies[1]
+        enemy.active = True
+        enemy.interval = 0.05
+        enemy.nextAttackAt = 1
+        battle.nextPlayerAttackAt = 100
+        state.ship.shield = 0
+        state.ship.armor = 0
+        state.shipRevision = 0
+        state.hullDamage = 0
+
+        for damage in (3, 5, 7):
+            enemy.damage = damage
+            voyage.AdvanceAirBattle(voyage, "captain", state, enemy.nextAttackAt)
+        shots = [enemy.pendingImpacts[index] for index in range(1, 4)]
+        self.assertEqual(battle.enemyShotSequence, 3)
+        self.assertEqual(len(shots), 3)
+        self.assertTrue(all(shot.flightSeconds > enemy.interval for shot in shots))
+        self.assertEqual([shot.damage for shot in shots], [3, 5, 7])
+
+        enemy.hp = 0
+        enemy.active = False
+        for shot in sorted(shots, key=lambda item: item.impactAt):
+            voyage.AdvanceAirBattle(voyage, "captain", state, shot.impactAt)
+        self.assertEqual(state.ship.hull, 85)
+        self.assertEqual(len(enemy.pendingImpacts), 0)
+        self.assertIsNone(enemy.impactAt)
+        self.assertEqual(battle.phase, "active")
 
     def test_snapshot_carries_result_and_legacy_fixture_without_chance_is_guaranteed_hit(self):
         lua, voyage = runtime([1])

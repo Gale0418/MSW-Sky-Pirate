@@ -82,11 +82,11 @@ script GreatVoyageVoyageState extends Logic
 				end
 			elseif state.status == "sailing" and now - state.startedAt > 5 then
 				local player = _UserService:GetUserEntityByUserId(playerId)
-				if player == nil or player.CurrentMapName ~= "map_airship_deck" then
+				if state.battleTestPaused ~= true and (player == nil or player.CurrentMapName ~= "map_airship_deck") then
 					self:AbandonVoyage(playerId, state, player == nil)
 				end
 			end
-			if state.status == "sailing" and state.airBattle ~= nil and state.airBattle.phase == "active" then
+			if state.status == "sailing" and state.battleTestPaused ~= true and state.airBattle ~= nil and state.airBattle.phase == "active" then
 				self:AdvanceAirBattle(playerId, state, now)
 			end
 			if state.status == "sunk" and state.settlementRetryAt ~= nil and now >= state.settlementRetryAt then
@@ -191,7 +191,7 @@ script GreatVoyageVoyageState extends Logic
 	@ExecSpace("ServerOnly")
 	method boolean PersistSettledVoyage(string playerId, any state, string safePortId)
 		-- 抵港或沉船先封鎖其他交易，再把安全資產用同步 CAS 寫穩。
-		if state == nil or state.profileCode == nil or _GreatVoyageProfileStore == nil then return false end
+		if state == nil or state.testMode == true or state.profileCode == nil or _GreatVoyageProfileStore == nil then return false end
 		state.persistencePending = true
 		self:SettleMonsterBounties(state)
 		state.safePortId = safePortId
@@ -382,14 +382,14 @@ script GreatVoyageVoyageState extends Logic
 		local shotTarget = battle and battle.lastPlayerShotTarget or nil
 		if shotTarget ~= nil then
 			active.playerShot = {sequence=playerShotSequence, targetUid=shotTarget.uid, targetId=shotTarget.id,
-				animationRuid=shotTarget.animationRuid, elapsed=playerShotElapsed, flightSeconds=battle.flightSeconds,
+				animationRuid=shotTarget.animationRuid, elapsed=playerShotElapsed, flightSeconds=battle.lastPlayerFlightSeconds or 0,
 				hit=battle.lastPlayerShotHit ~= false, hitChance=battle.lastPlayerShotHitChance or 1,
 				critical=battle.lastPlayerShotCritical == true, damage=battle.lastPlayerShotDamage or battle.playerDamage}
 		end
 		local shotSource = battle and battle.lastEnemyShotSource or nil
 		if shotSource ~= nil then
 			active.enemyShot = {sequence=enemyShotSequence, sourceUid=shotSource.uid, animationRuid=shotSource.animationRuid,
-				elapsed=enemyShotElapsed, flightSeconds=battle.flightSeconds}
+				elapsed=enemyShotElapsed, flightSeconds=battle.lastEnemyFlightSeconds or 0}
 		end
 		local ship = state.ship or {}
 		-- 同一封快照帶齊隊伍、炮彈目標與戰況；不依賴兩種 RPC 的抵達順序。
@@ -588,6 +588,12 @@ script GreatVoyageVoyageState extends Logic
 		if _GreatVoyageVoyageData == nil then self:CompleteShipRequest(playerId, state, "船隻資料尚未就緒。") return end
 		local definition = _GreatVoyageVoyageData:GetShipById(shipId)
 		if definition == nil then self:CompleteShipRequest(playerId, state, "未知船型，購買已拒絕。") return end
+		local portOffer = _GreatVoyageVoyageData:GetShipOfferForPort(portId)
+		if portOffer == nil or portOffer.id ~= shipId then
+			log("[VRF] BuyShip rejected wrong-port player=" .. playerId .. " port=" .. portId .. " ship=" .. shipId)
+			self:CompleteShipRequest(playerId, state, "這座港口沒有販售這艘船喔！")
+			return
+		end
 		if state.ownedShips[shipId] ~= nil then self:CompleteShipRequest(playerId, state, "已持有「" .. definition.name .. "」，不會重複扣款。") return end
 		if state.money < definition.price then self:CompleteShipRequest(playerId, state, "金幣不足，購買「" .. definition.name .. "」需要 " .. tostring(definition.price) .. " G。") return end
 		local ownedShip = self:CreateOwnedShip(definition)
@@ -597,6 +603,7 @@ script GreatVoyageVoyageState extends Logic
 		state.economyMessage = "購買「" .. definition.name .. "」，花費 " .. tostring(definition.price) .. " G。"
 		self:CompleteShipRequest(playerId, state, state.economyMessage)
 		self:ReceiveTransactionFeedback("ship_buy", shipId, state.shipRevision, playerId)
+		log("[VRF] BuyShip accepted port=" .. portId .. " ship=" .. shipId .. " cost=" .. tostring(definition.price))
 		log("[Ship] purchased player=" .. playerId .. " ship=" .. shipId .. " cost=" .. tostring(definition.price))
 	end
 
@@ -878,7 +885,7 @@ script GreatVoyageVoyageState extends Logic
 
 	@ExecSpace("ServerOnly")
 	method void ApplyShipDamage(any state, number damage)
-		-- 船體受損後維持航程快照的衍生損傷與船況一致。
+		-- 船體受損後維持航程快照的衍生損傷與船況一致；沙盒只持有 detached ship。
 		local ship = state.ship
 		local stats = ship.stats or {}
 		if (stats.dodgeChance or 0) > 0 and math.random() < stats.dodgeChance then
@@ -1294,23 +1301,27 @@ script GreatVoyageVoyageState extends Logic
 			id = playerId .. "_voyage_" .. tostring(state.voyageSequence or 1) .. "_battle_" .. tostring(state.airBattleCount),
 			phase = "active", outcome = "", airspaceId = segment.airspaceId, enemies = {}, kills = 0, bounty = 0,
 			screenLimit = prepared.screenLimit, playerDamage = math.max(1, math.floor(profile.cannonDamage * (state.ship.cannonMultiplier or 1) + 0.5)),
-			playerAttackIntervalSeconds = profile.cannonInterval, flightSeconds = 0.6, damageVariance = 0.10,
+			playerAttackIntervalSeconds = profile.cannonInterval, damageVariance = 0.10,
 			critChance = math.max(0, math.min(1, profile.critChance or 0.05)), critMultiplier = profile.critMultiplier or 1.5,
 			playerShotSequence = 0, enemyShotSequence = 0, nextPlayerAttackAt = now + profile.cannonInterval,
-			startedAt = now, segmentIndex = segmentIndex, settled = false
+			pendingPlayerImpacts = {}, startedAt = now, segmentIndex = segmentIndex, settled = false
 		}
 		for index, monster in ipairs(definitions) do
 			table.insert(battle.enemies, {uid=index, id=monster.packId, name=monster.name, hp=monster.maxHp, maxHp=monster.maxHp,
 				damage=math.max(1, math.floor(monster.attackDamage * (1 + ((state.ship.stats or {}).incomingDamageMultiplier or 0)) + 0.5)),
 				interval=monster.attackIntervalSeconds, bounty=monster.bounty, animationRuid=monster.animationRuid,
 				hitChance=_GreatVoyageEncounterData:GetPlayerHitChance(state.ship.tier or (shipDefinition or {}).tier or 0, monster.packId, accuracyBonus),
-				claimed=false, active=false})
+				claimed=false, active=false, pendingImpacts={}})
 		end
 		state.airBattle = battle
 		self:RefreshBattleRoster(battle, now)
 		state.lastReason = "進入" .. (segment.shortName or "空域") .. "，遭遇 " .. tostring(#definitions) .. " 隻混編敵人！"
 		log("[VRF] wave start n=" .. tostring(#definitions) .. " tier=" .. tostring(state.ship.tier or 0) .. " cargoValue=" .. tostring(state.encounterCargoValue or 0))
-		self:PublishSnapshot(playerId, state)
+		if state.testMode == true then
+			if _GVBattleTestService ~= nil then _GVBattleTestService:PublishBattleSnapshot(playerId, state) end
+		else
+			self:PublishSnapshot(playerId, state)
+		end
 	end
 	@ExecSpace("ServerOnly")
 	method void FinalizeAirBattle(string playerId, any state, any battle, string phase, number now)
@@ -1320,6 +1331,13 @@ script GreatVoyageVoyageState extends Logic
 		battle.phase = phase
 		battle.outcome = phase
 		battle.endedAt = now
+		if state.testMode == true then
+			state.status = "test_complete"
+			state.lastReason = phase == "won" and "測試完成：敵隊全滅。" or "測試完成：測試船沉沒。"
+			if _GVBattleTestService ~= nil then _GVBattleTestService:PublishBattleSnapshot(playerId, state) end
+			log("[VRF] sandbox battle settled id=" .. battle.id .. " outcome=" .. phase)
+			return
+		end
 		if phase == "sunk" then
 			state.status = "sunk"
 			state.cargo = _GreatVoyageVoyageData:CopyCargo(nil)
@@ -1343,49 +1361,75 @@ script GreatVoyageVoyageState extends Logic
 	method void AdvanceAirBattle(string playerId, any state, number now)
 		-- 依絕對時間處理炮彈命中與每隻怪各自攻擊；只有全滅才獲勝，沒有超時送勝利。
 		local battle = state.airBattle
-		if state.status ~= "sailing" or battle == nil or battle.phase ~= "active" or battle.settled then return end
+		if (state.status ~= "sailing" and not (state.testMode == true and state.status == "testing")) or battle == nil or battle.phase ~= "active" or battle.settled then return end
 		local iterations = 0
 		local changed = false
 		while battle.phase == "active" and iterations < 128 do
 			if state.ship.hull <= 0 then self:FinalizeAirBattle(playerId, state, battle, "sunk", now) return end
-			local nextEventAt = now + 1
+			local nextEventAt = now + 1000000000
 			local nextEvent = ""
 			local eventEnemy = nil
-			-- 同時命中保留玩家先處理；已離膛敵彈仍可命中，未離膛的死亡敵人不再攻擊。
-			if battle.playerImpactAt ~= nil then nextEventAt = battle.playerImpactAt nextEvent = "player_impact" end
-			for _, enemy in ipairs(battle.enemies) do
-				if enemy.impactAt ~= nil and enemy.impactAt < nextEventAt - 0.000001 then nextEventAt = enemy.impactAt nextEvent = "enemy_impact" eventEnemy = enemy end
+			local eventImpact = nil
+			local eventImpactIndex = nil
+			-- 每發離膛彈保存獨立命中時間與結果；同時命中仍由玩家彈優先處理。
+			for index, impact in ipairs(battle.pendingPlayerImpacts or {}) do
+				if impact.impactAt < nextEventAt - 0.000001 then
+					nextEventAt = impact.impactAt nextEvent = "player_impact" eventImpact = impact eventImpactIndex = index
+				end
 			end
-			if battle.nextPlayerAttackAt < nextEventAt - 0.000001 then nextEventAt = battle.nextPlayerAttackAt nextEvent = "player_launch" eventEnemy = nil end
 			for _, enemy in ipairs(battle.enemies) do
-				if enemy.active and enemy.hp > 0 and enemy.nextAttackAt < nextEventAt - 0.000001 then nextEventAt = enemy.nextAttackAt nextEvent = "enemy_launch" eventEnemy = enemy end
+				for index, impact in ipairs(enemy.pendingImpacts or {}) do
+					if impact.impactAt < nextEventAt - 0.000001 then
+						nextEventAt = impact.impactAt nextEvent = "enemy_impact" eventEnemy = enemy eventImpact = impact eventImpactIndex = index
+					end
+				end
+			end
+			if battle.nextPlayerAttackAt < nextEventAt - 0.000001 then nextEventAt = battle.nextPlayerAttackAt nextEvent = "player_launch" eventEnemy = nil eventImpact = nil eventImpactIndex = nil end
+			for _, enemy in ipairs(battle.enemies) do
+				if enemy.active and enemy.hp > 0 and enemy.nextAttackAt < nextEventAt - 0.000001 then nextEventAt = enemy.nextAttackAt nextEvent = "enemy_launch" eventEnemy = enemy eventImpact = nil eventImpactIndex = nil end
 			end
 			if nextEvent == "" or nextEventAt > now then break end
 			iterations = iterations + 1 changed = true
 			if nextEvent == "enemy_impact" then
+				table.remove(eventEnemy.pendingImpacts, eventImpactIndex)
 				eventEnemy.impactAt = nil
-				self:ApplyShipDamage(state, eventEnemy.damage)
+				for _, pending in ipairs(eventEnemy.pendingImpacts) do
+					if eventEnemy.impactAt == nil or pending.impactAt < eventEnemy.impactAt then eventEnemy.impactAt = pending.impactAt end
+				end
+				self:ApplyShipDamage(state, eventImpact.damage)
 				state.hullDamage = math.max(0, state.ship.maxHull - state.ship.hull)
 			elseif nextEvent == "player_impact" then
+				table.remove(battle.pendingPlayerImpacts, eventImpactIndex)
 				battle.playerImpactAt = nil
-				local target = battle.playerTarget
-				if battle.lastPlayerShotHit ~= false and target ~= nil and target.hp > 0 then
-					local impactDamage = battle.playerPendingDamage or battle.lastPlayerShotDamage or battle.playerDamage
-					target.hp = math.max(0, target.hp - impactDamage)
+				for _, pending in ipairs(battle.pendingPlayerImpacts) do
+					if battle.playerImpactAt == nil or pending.impactAt < battle.playerImpactAt then battle.playerImpactAt = pending.impactAt end
+				end
+				local target = eventImpact.target
+				if eventImpact.hit ~= false and target ~= nil and target.hp > 0 then
+					target.hp = math.max(0, target.hp - eventImpact.damage)
 					if target.hp <= 0 then
 						self:ClaimMonsterBounty(state, battle, target)
 						target.active = false
 					end
 				end
-				battle.playerPendingDamage = nil
-				battle.playerTarget = nil
 				self:RefreshBattleRoster(battle, nextEventAt)
 				if battle.kills == #battle.enemies then self:FinalizeAirBattle(playerId, state, battle, "won", now) return end
 			elseif nextEvent == "enemy_launch" then
 				battle.enemyShotSequence = battle.enemyShotSequence + 1
 				battle.lastEnemyShotAt = nextEventAt
 				battle.lastEnemyShotSource = eventEnemy
-				eventEnemy.impactAt = nextEventAt + battle.flightSeconds
+				local source = _GreatVoyageEncounterData:GetBattleProjectionPosition(eventEnemy.uid, nextEventAt-(battle.startedAt or nextEventAt))
+				local flightSeconds = _GreatVoyageEncounterData:GetProjectileFlightSeconds(source.x, source.y, 6.2, 0.5)
+				local pendingImpacts = eventEnemy.pendingImpacts or {}
+				eventEnemy.pendingImpacts = pendingImpacts
+				table.insert(pendingImpacts, {sequence=battle.enemyShotSequence, sourceUid=eventEnemy.uid,
+					impactAt=nextEventAt + flightSeconds, damage=eventEnemy.damage, flightSeconds=flightSeconds})
+				eventEnemy.flightSeconds = flightSeconds
+				eventEnemy.impactAt = nil
+				for _, pending in ipairs(pendingImpacts) do
+					if eventEnemy.impactAt == nil or pending.impactAt < eventEnemy.impactAt then eventEnemy.impactAt = pending.impactAt end
+				end
+				battle.lastEnemyFlightSeconds = flightSeconds
 				eventEnemy.nextAttackAt = nextEventAt + eventEnemy.interval
 			else
 				battle.playerShotSequence = battle.playerShotSequence + 1
@@ -1416,13 +1460,36 @@ script GreatVoyageVoyageState extends Logic
 				battle.lastPlayerShotCritical = isCritical
 				battle.lastPlayerShotDamage = shotDamage
 				battle.playerPendingDamage = shotDamage
-				battle.playerImpactAt = nextEventAt + battle.flightSeconds
+				local launchElapsed = nextEventAt-(battle.startedAt or nextEventAt)
+				local flightSeconds = 0
+				local projectedTarget = nil
+				for _ = 1, 4 do
+					projectedTarget = _GreatVoyageEncounterData:GetBattleProjectionPosition(battle.primary.uid, launchElapsed+flightSeconds)
+					flightSeconds = _GreatVoyageEncounterData:GetProjectileFlightSeconds(-6.2, 0.5, projectedTarget.x, projectedTarget.y)
+				end
+				battle.lastPlayerFlightSeconds = flightSeconds
+				local pendingImpacts = battle.pendingPlayerImpacts or {}
+				battle.pendingPlayerImpacts = pendingImpacts
+				table.insert(pendingImpacts, {sequence=battle.playerShotSequence, target=battle.primary,
+					targetUid=battle.primary and battle.primary.uid or nil, hit=didHit, damage=shotDamage,
+					critical=isCritical, hitChance=hitChance or 1, launchedAt=nextEventAt,
+					flightSeconds=flightSeconds, impactAt=nextEventAt + flightSeconds})
+				battle.playerImpactAt = nil
+				for _, pending in ipairs(pendingImpacts) do
+					if battle.playerImpactAt == nil or pending.impactAt < battle.playerImpactAt then battle.playerImpactAt = pending.impactAt end
+				end
 				battle.nextPlayerAttackAt = nextEventAt + battle.playerAttackIntervalSeconds
 				log("[VRF] air shot hitChance=" .. tostring(battle.lastPlayerShotHitChance) .. " hit=" .. tostring(didHit) .. " critical=" .. tostring(isCritical) .. " damage=" .. tostring(shotDamage) .. " uid=" .. tostring(battle.primary and battle.primary.uid or ""))
 			end
 		end
 		if state.ship.hull <= 0 then self:FinalizeAirBattle(playerId, state, battle, "sunk", now) return end
-		if changed then self:PublishSnapshot(playerId, state) end
+		if changed then
+			if state.testMode == true then
+				if _GVBattleTestService ~= nil then _GVBattleTestService:PublishBattleSnapshot(playerId, state) end
+			else
+				self:PublishSnapshot(playerId, state)
+			end
+		end
 	end
 	method string GetShopMerchantPath(string portId)
 		-- 商人路徑隨港口目錄擴充，仍由 Server 驗證距離。
@@ -1649,6 +1716,7 @@ script GreatVoyageVoyageState extends Logic
 		local state = self:GetOrCreateState(playerId)
 		if state == nil or state.persistencePending == true then return end
 		local now = _UtilLogic.ServerElapsedSeconds
+		if state.battleTestPaused == true then state.lastAdvanceAt = now return end
 		if state.settlementRetryAt ~= nil and now < state.settlementRetryAt then return end
 		if state.status ~= "sailing" or state.route == nil then
 			state.lastReason = "目前沒有進行中的航程"
@@ -1787,7 +1855,7 @@ script GreatVoyageVoyageState extends Logic
 		enemy.claimed = true
 		battle.kills = battle.kills + 1
 		battle.bounty = battle.bounty + enemy.bounty
-		state.pendingBounty = (state.pendingBounty or 0) + enemy.bounty
+		if state.testMode ~= true then state.pendingBounty = (state.pendingBounty or 0) + enemy.bounty end
 		log("[VRF] monster killed uid=" .. tostring(enemy.uid) .. " species=" .. enemy.id .. " bounty=" .. tostring(enemy.bounty))
 		return true
 	end
@@ -1795,6 +1863,7 @@ script GreatVoyageVoyageState extends Logic
 	@ExecSpace("ServerOnly")
 	method void SettleMonsterBounties(any state)
 		-- 安全港結算與資產同一份 CAS；滿錢包的餘額留下，不丟棄固定賞金。
+		if state == nil or state.testMode == true then return end
 		local total = (state.bountyCredit or 0) + (state.pendingBounty or 0)
 		if total <= 0 then return end
 		local paid = math.min(total, math.max(0, 2147483647 - state.money))

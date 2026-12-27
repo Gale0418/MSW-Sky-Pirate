@@ -1,0 +1,97 @@
+{
+  "shipId": "merchant",
+  "status": "native_verified",
+  "generationTool": "built-in image_gen",
+  "referenceTemplates": {
+    "rear": "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "mast": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "front": "Assets/Ships/Layers/EreveReview/front-shell-v2.png"
+  },
+  "assets": {
+    "rear-f0.png": {
+      "source": "generated_images/exec-49ece1d7-2397-4868-89e0-48393b50cb2d.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Old Merchant ship design ref + approved rear template geometry; low open-deck T1 hull, left raised platform, right engine with cyan plume, restrained desert caravan fabric/containers; transparent, no mast/person/gun/text."
+    },
+    "mast-f0.png": {
+      "source": "generated_images/exec-f57dba49-d1e9-440c-9a4d-0ec9ff276c5d.png",
+      "size": [
+        1609,
+        977
+      ],
+      "prompt": "Old merchant ship theme + approved isolated mast template. Preserve two poles, ropes, fittings, fixed registration; desert trade striped/woven fabric, neutral billow; transparent, no body/engine/person/gun/text."
+    },
+    "front.png": {
+      "source": "generated_images/exec-3aeccfd9-4093-4f8d-bcea-30364d5660b8.png",
+      "size": [
+        1572,
+        1001
+      ],
+      "prompt": "Strict exact-geometry recolor and decoration edit of Image 1 only. Keep its canvas exactly 1572x1001 and preserve the original shell rail curve, silhouette, position and scale. The foreground shell content must occupy x≈30..1085 only; the entire right third x≈1090..1572 stays empty transparent. Keep that right-side negative space empty; do not extend any part of the shell into it. Theme: Merchant / Nahisa desert caravan ship, sun-warmed ochre and terracotta wood, restrained brass, small dyed-cloth geometric bands and a few tiny sand-caravan container motifs engraved on the shell; elegant, modest trade-craft details. Change material colors and small surface decoration only; preserve exact original shape and geometry. This is a lower foreground shell layer only. Transparent background. No mast, deck, engine, plume, people, gun, text, crop, recenter, or widening.",
+      "notes": "Replaced overwide previous front with template-only geometry; right-side transparent negative space constrained explicitly."
+    },
+    "rear-f1.png": {
+      "source": "generated_images/exec-e4553e13-6c43-4548-bba9-1b84d7c6dd82.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Strict plume animation on isolated Merchant rear-f0. Preserve hull, platform, all cargo/textiles, engine and nozzle; only subtle upward curl in blue-cyan exhaust edge; same broken white-hot core and sparks; transparent, no crop."
+    },
+    "rear-f2.png": {
+      "source": "generated_images/exec-63df6d60-0e8c-454b-8480-f3441c6956ea.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Isolated rear f0; exact fixed hull/platform/cargo/textiles/engine/nozzle/registration; only blue-cyan exhaust wisps dip slightly downward with white-hot core and fine sparks. Transparent; no other change."
+    },
+    "rear-f3.png": {
+      "source": "generated_images/exec-7f170209-6d3e-4b1f-9b3d-a6271e8f1884.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Isolated rear f0; preserve hull/platform/cargo/textiles/engine/nozzle/registration. Only cyan-blue exhaust outer lobes curl inward and slightly fewer sparks; keep broken white-hot core. Transparent."
+    },
+    "mast-f1.png": {
+      "source": "generated_images/exec-d2e2764b-c547-4a50-99a6-e95a8928b0f8.png",
+      "size": [
+        1609,
+        977
+      ],
+      "prompt": "Isolated merchant mast-f0; poles, ropes, fittings, ornament patterns and registration fixed; only woven striped sail cloth makes subtle upward-breeze ripple, continuous and opaque; transparent."
+    },
+    "mast-f2.png": {
+      "source": "generated_images/exec-388e002c-abdb-40d5-ae1e-9c41c4c4aaf9.png",
+      "size": [
+        1609,
+        977
+      ],
+      "prompt": "Isolated merchant mast-f0; exact poles/rigging/fittings/spars/attachments/registration fixed. Change only woven striped fabric to smooth modest downward wave with center billow; opaque and continuous, tassels attached; transparent."
+    },
+    "mast-f3.png": {
+      "source": "generated_images/exec-5e176555-083a-4538-bb83-a14e06290797.png",
+      "size": [
+        1609,
+        977
+      ],
+      "prompt": "Isolated merchant mast-f0; exact pole/rigging/fitting/spar/attachment position and registration. Only cloth changes to gentle sideways flutter, small ripple across woven red/teal/ivory fabric; attached and opaque, transparent."
+    },
+    "thumbnail.png": {
+      "source": "generated_images/exec-4965cc36-3409-4b97-98a2-04cfa4507445.png",
+      "size": [
+        1774,
+        887
+      ],
+      "prompt": "Create one complete left-facing static Merchant/Nahisa caravan ship thumbnail from rear/body, mast/sails, and front shell references. Faithfully preserve registration, scale, open deck, right-side fixed engine, hull, and ochre/terracotta/brass theme. Short forward pole on low main deck immediately right of raised bow platform, shaft descends behind front shell to low deck and foot not on platform. Tall mast central. Full uncropped transparent landscape, static plume. No people, weapons, extra sails, text or watermark.",
+      "notes": "Selected candidate 1 (engine correctly on image right). Short mast/pole appears close to raised platform; its base visually meets the aft edge/deck boundary. Cross-QA requested from root; rejected mirrored candidate 2 retained only in generated source, not saved."
+    }
+  },
+  "lastUpdated": "2026-10-19T19:38:57.288Z",
+  "thumbnailQA": "generated_pending_QA; visually inspected. First candidate keeps short pole to the right of platform on low deck but foot/deck contact may need parent review; later candidate put pole over platform and was rejected.",
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/merchant.png"
+}

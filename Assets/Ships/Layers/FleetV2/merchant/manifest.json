@@ -1,0 +1,273 @@
+{
+  "id": "merchant",
+  "version": "FleetV2",
+  "sourceFiles": {
+    "stern": "FleetV1/merchant/rear-f0.png",
+    "mast": "FleetV1/merchant/mast-f0.png",
+    "bow": "FleetV1/merchant/front.png"
+  },
+  "assetDimensions": {
+    "stern.png": {
+      "width": 1608,
+      "height": 978,
+      "bytes": 897919
+    },
+    "mast.png": {
+      "width": 1610,
+      "height": 977,
+      "bytes": 417234
+    },
+    "sail-f0.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 898994
+    },
+    "sail-f1.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 876362
+    },
+    "sail-f2.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 817259
+    },
+    "sail-f3.png": {
+      "width": 1609,
+      "height": 977,
+      "bytes": 937048
+    },
+    "bow.png": {
+      "width": 1572,
+      "height": 1001,
+      "bytes": 502987
+    }
+  },
+  "assets": {
+    "stern": {
+      "source": "FleetV1/merchant/rear-f0.png",
+      "prompt": "固定商隊船尾：移除藍色焰尾，保留沙色木甲板、左前平臺、甲板織物貨品、陶罐與淡藍引擎殼；做實心延伸後舷並保留透視曲線。",
+      "qa": "焰尾已移除；平台、織物、陶罐和引擎殼均可見；船殼弧線保留。"
+    },
+    "mast": {
+      "source": "FleetV1/merchant/mast-f0.png",
+      "prompt": "移除帆布，只保留淺木桅杆、金色帽環、全部曲索與配件原位；帆區透明，無灰影。",
+      "qa": "目視桅杆與索具完整，帆布去除。"
+    },
+    "bow": {
+      "source": "FleetV1/merchant/front.png",
+      "method": "byte-copy, unchanged."
+    },
+    "sailFrames": [
+      {
+        "file": "sail-f0.png",
+        "source": "FleetV1/merchant/mast-f0.png",
+        "prompt": "保留沙漠商隊帆錨點與右側波瓣剪影，去除桅杆索具並產生奶油/赭石織面、藍綠與磚橘幾何織帶、駱駝足跡、下緣彩色布流蘇；帆外透明。",
+        "qa": "預覽具多色織帶、足跡紋與流蘇，幀間布形差異清楚；真實保存PNG皆已依result.output_hint精確複製，輸出檔SHA與來源相同。"
+      },
+      {
+        "file": "sail-f1.png",
+        "source": "sail-f0.png",
+        "prompt": "保持同一帆剪影與圖樣，中央布面鼓起，流蘇輕向後飄。",
+        "qa": "預覽具多色織帶、足跡紋與流蘇，幀間布形差異清楚；真實保存PNG皆已依result.output_hint精確複製，輸出檔SHA與來源相同。"
+      },
+      {
+        "file": "sail-f2.png",
+        "source": "sail-f0.png",
+        "prompt": "保持同一帆剪影與圖樣，下緣波瓣上揚，流蘇回擺。",
+        "qa": "預覽具多色織帶、足跡紋與流蘇，幀間布形差異清楚；真實保存PNG皆已依result.output_hint精確複製，輸出檔SHA與來源相同。"
+      },
+      {
+        "file": "sail-f3.png",
+        "source": "sail-f0.png",
+        "prompt": "保持同一帆剪影與圖樣，上層拉緊、下層成柔褶，流蘇外飄。",
+        "qa": "預覽具多色織帶、足跡紋與流蘇，幀間布形差異清楚；真實保存PNG皆已依result.output_hint精確複製，輸出檔SHA與來源相同。"
+      }
+    ]
+  },
+  "landmarksApprox": {
+    "coordinateSpace": "source merchant rear/mast canvas approx 1609x977",
+    "platformTopCenter": [
+      390,
+      584
+    ],
+    "engineExitCenter": [
+      1225,
+      634
+    ],
+    "mastBottom": [
+      852,
+      845
+    ],
+    "sailAttachments": {
+      "upperLeft": [
+        866,
+        220
+      ],
+      "lowerLeft": [
+        865,
+        535
+      ],
+      "trailingUpper": [
+        1100,
+        290
+      ],
+      "trailingMid": [
+        1300,
+        405
+      ],
+      "trailingLower": [
+        1405,
+        500
+      ]
+    }
+  },
+  "registration": {
+    "stern": "canvas dimensions to compare from assetDimensions; visual aft curve retained.",
+    "mast": "near source canvas size; inspect exact dimensions in assetDimensions.",
+    "sails": "generation silhouette substantially larger than original sail envelope and shifted; approximate anisotropic affine fit sx≈.55, sy≈.50, tx≈+550, ty≈+160; parent to verify by landmarks."
+  },
+  "qaIssues": [
+    "Per prompt, decorative tassels are attached to cloth layer. Verify layering over static rope stays does not create small visual collisions."
+  ],
+  "thumbnailPrompt": "Create one complete polished game asset thumbnail of the assembled Merchant-region sampan. Reference roles: V1 thumbnail only as full transparent canvas/composition and scale guide; FleetV2 merchant stern for the new curved rear hull and deck; FleetV2 merchant bow for the near/front hull shell; FleetV2 merchant mast for static rigging; FleetV2 merchant sail-f0 for its regional cloth. Use the new FleetV2 hull with compact solid flat deck platform, retaining the curved stern profile. Desert caravan identity: woven sand-gold, turquoise and rust-red textiles, tassel fringe, patchwork sunshade panels, painted ceramic jars and small tied cargo bundles integrated into the ship, brass charms, weathered desert wood. Make the sail a broad asymmetric caravan canopy with a stepped lower edge and layered woven fabric panels, tassels, and a small fabric pennant; its silhouette must read distinct from a plain triangle. Keep a tiny aft engine flame at the same position and scale as the V1 thumbnail. Preserve the full V1 canvas, ship placement/orientation and sprite-art scale; transparent background, no crop, resize or reposition. Render only the complete ship without people, cannons/turrets, text or frame. Integrate the references naturally without doubled mast or sail.",
+  "thumbnailSourceFilename": "generated_images/exec-16530dcb-f659-42ea-81a9-21b0144fbe9d.png",
+  "thumbnailDimensions": {
+    "width": 1774,
+    "height": 887
+  },
+  "thumbnailTransparencyEditPrompt": "Edit this existing Merchant caravan sampan thumbnail only to make its background truly transparent. Preserve the complete ship, broad desert textile canopy with tassels and camels, ceramic cargo, curved hull, engine glow, colors, linework, position, orientation and scale as faithfully as possible. Remove the opaque gray checkerboard completely to real alpha transparency. Do not leave any checker pattern, gray, white fringe, matte, or background; keep the ship and blue flame opaque with clean edges. Do not crop or redesign the ship, do not change the current canvas framing, and add nothing. Output a PNG with actual transparency.",
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1572,
+      "height": 1001,
+      "sha256": "a3222a8d923eb6857a27088ead83b1a73537faedbe56672126d15454cb680c12"
+    },
+    {
+      "file": "mast.png",
+      "width": 1610,
+      "height": 977,
+      "sha256": "c607de40db14b15af5e95e7d7f9d0eb2c22fefa04ac611057928d2201af63642"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "0abc965d8160a045998f0208b2be5632cf19a17b5ab9a6080479efa5f7840966"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "29525805fe345da50c0fe3df6246fb4112be64500e0ac3aa3cbb907d9fdd8aae"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "1804aaf4c92c2d461a52bbc69d9864c82a9f9f6c650083dd292bbd8f3545f479"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "92c4302b477d2c9ce3ca3ad3a216c6e7ac108e72a0a180cf3ef01cb7a59c27fc"
+    },
+    {
+      "file": "thumbnail.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "dfb01deccf68aa9b143622528b44a6ee82c79f90aa5f004bfe072148d5e95cc4"
+    },
+    {
+      "file": "../../SharedHullV3/merchant/rear.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "a82351a99cfb375373f0da39a4ff462d4961b8ce8b6b9c6d2115d70e4cd57eab"
+    }
+  ],
+  "currentStern": {
+    "file": "../../SharedHullV3/merchant/rear.png",
+    "ruid": "24761ff44b534ff68f91a44931703e9b",
+    "width": 1608,
+    "height": 978,
+    "sha256": "a82351a99cfb375373f0da39a4ff462d4961b8ce8b6b9c6d2115d70e4cd57eab",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  },
+  "currentMast": {
+    "file": "mast-v3.png",
+    "ruid": "a507e59ea4c549bfaeacbc77157f15b1",
+    "width": 1609,
+    "height": 977,
+    "sha256": "1bf83ffab721bc2acab78f8e55baa8b9fdda6e67581228cf20c12919cc3efc58",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only",
+    "provenance": "generated-a.json"
+  },
+  "currentSails": [
+    {
+      "file": "sail-v3-f0.png",
+      "ruid": "a7a9400171c845618afdf54dc3d05ad0",
+      "width": 1609,
+      "height": 977,
+      "sha256": "1c9b720f3f3f7f59fc1e3b0e6e0b5665af01b412f542b6c146b47eecda4614ba",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f1.png",
+      "ruid": "e5bc69f32f5b4ffea5a8f057f27878b3",
+      "width": 1609,
+      "height": 978,
+      "sha256": "549ebfa303d548429cb195d06f164b1c3f8dcbc8a1be695f9fc3e29de0de54dd",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f2.png",
+      "ruid": "276b9429f4f34a1db8d472486ec2bec2",
+      "width": 1610,
+      "height": 977,
+      "sha256": "c489e7dab97f80f6596f5d50f3ec5afb29b61a11ee7aa60b406eb801afec61e5",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f3.png",
+      "ruid": "200b58a5ff774f77893509c7aef615f1",
+      "width": 1609,
+      "height": 977,
+      "sha256": "ba5616dabf00f88f4a14534159b65eb47d96c356274de0e4a70207cd0ea59bce",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 0.65,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 24.33
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "files": {
+    "stern": {
+      "path": "../../SharedHullV3/merchant/rear.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    }
+  }
+}

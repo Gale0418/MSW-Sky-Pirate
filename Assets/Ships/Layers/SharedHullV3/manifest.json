@@ -1,0 +1,1806 @@
+{
+  "status": "runtime-56-frame-verified",
+  "canonicalCanvas": [
+    1792,
+    1088
+  ],
+  "sharedPlatform": {
+    "file": "platform-v2.png",
+    "ruid": "bebb9291622341898d79853200a84f66",
+    "contact": [
+      850,
+      418
+    ]
+  },
+  "ships": {
+    "small_sampan": {
+      "rear": {
+        "file": "../../SharedHullV3/rear-mother.png",
+        "ruid": "09438dd47fef4d1e9b36304ec0028a22",
+        "width": 1608,
+        "height": 978,
+        "sha256": "d9a719b7484613d28e10dda820f6b88c50bdf8d2adbfd41028899dd51744f8e0",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v4.png",
+        "ruid": "b491e3b3aeac435ab513532b8ab12f70",
+        "width": 1605,
+        "height": 980,
+        "sha256": "d0d17a4c6a076987a51ff30c7ded5b55be934558273b8dec89d57efab736d494",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-a.json"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "9da08098971d45deb0e3b2b7e50564de",
+          "width": 1608,
+          "height": 978,
+          "sha256": "cb4556b985afcaf631644c531e25686ffd70e4edabf748558bba28371e9fe331",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "8dcb96d41cc44090a6f069e4459129e7",
+          "width": 1608,
+          "height": 978,
+          "sha256": "10a5c09ddf6a5418db7b317c04b26ffced7d489ef99d506914efec15f1a10f30",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "cf5ec3883fe744569c5ae2ceede59706",
+          "width": 1608,
+          "height": 978,
+          "sha256": "dfa31a893aaa26785b2db52d636e3f3c03a6b1c3503b0cdc770d726e087b9074",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "16d882eb79494bd8b93f7457e05c842f",
+          "width": 1608,
+          "height": 978,
+          "sha256": "5fb9af205663dbb528af6648494c1b38b9a8f980e56a50a8826be81e23f60e64",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/small_sampan/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 111,
+          "engineRight": 1311,
+          "engineCenterY": 691.5,
+          "floorBottom": 888,
+          "plateauY": [
+            675,
+            708
+          ]
+        },
+        "scale": [
+          1,
+          0.8575063613231553
+        ],
+        "offset": [
+          0,
+          -1.0961694687709767
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "b491e3b3aeac435ab513532b8ab12f70",
+        "scale": [
+          0.9987554449284382,
+          1.0010214504596526
+        ],
+        "offset": [
+          9.947598300641404e-16,
+          0.19084498978
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 421,
+            "y": 669.5,
+            "confidence": 0.94
+          },
+          "mainShaftCenter": {
+            "x": 777,
+            "y": 669.5,
+            "confidence": 0.94
+          },
+          "foreFootBottom": {
+            "x": 421,
+            "y": 669,
+            "confidence": 0.96
+          },
+          "mainFootBottom": {
+            "x": 777,
+            "y": 670,
+            "confidence": 0.96
+          },
+          "mainMastTop": {
+            "x": 777,
+            "y": 29,
+            "confidence": 0.89
+          },
+          "upperStayTie": {
+            "x": 742,
+            "y": 134,
+            "confidence": 0.76
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "forest": {
+      "rear": {
+        "file": "../../SharedHullV3/forest/rear.png",
+        "ruid": "8b0de93c3dee459d93a61713375348d3",
+        "width": 1608,
+        "height": 978,
+        "sha256": "c8ef47ea0b60b38a111dc57a6cc443cfdb4a9e58805e7e76f33867197a2226bd",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "561f700b96c3414691cc69bd4799337f",
+        "width": 1608,
+        "height": 978,
+        "sha256": "840ee5b4dd69ebc90aad2fe32e0fdcfffb72027378a2ce5b05287dc493582dbc",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-a.json"
+      },
+      "sails": [
+        {
+          "file": "sail-v3-f0.png",
+          "ruid": "ebceac1a69eb402cba1a142172b7c75f",
+          "width": 1608,
+          "height": 978,
+          "sha256": "86f5fdd62c35e1822e488bce36bf7ab5d1ca8453d4c2d2f696012d71ff7f8301",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f1.png",
+          "ruid": "6748eefdae724af2a6ba883ce355d277",
+          "width": 1608,
+          "height": 978,
+          "sha256": "8899c776bb3cbb917d19cef65046548fa1ba8d42ecd48af7b8d62f92ad976c17",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f2.png",
+          "ruid": "eecf71b8c53b44c9ad2310ed47496577",
+          "width": 1608,
+          "height": 978,
+          "sha256": "b8bcc8294823e3ee6c3bcb1ddb3f195c91f6657af7990d93e28fea046f3e33d6",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f3.png",
+          "ruid": "4c48edef127b4c5686a96c0d2f3bd253",
+          "width": 1608,
+          "height": 978,
+          "sha256": "af3e9355a8625a1606b40822f13e05c9aa6c7da80e27da884087dc5c379a9f74",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/forest/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 110,
+          "engineRight": 1312,
+          "engineCenterY": 691.5,
+          "floorBottom": 889,
+          "plateauY": [
+            672,
+            711
+          ]
+        },
+        "scale": [
+          0.9983361064891847,
+          0.8531645569620254
+        ],
+        "offset": [
+          -0.0017244890356867982,
+          -1.1295699308845233
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "561f700b96c3414691cc69bd4799337f",
+        "scale": [
+          0.8656659314768846,
+          0.8892922320786552
+        ],
+        "offset": [
+          -0.8197767815624377,
+          1.1150936842186672
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 448,
+            "y": 845.5,
+            "confidence": 0.91
+          },
+          "mainShaftCenter": {
+            "x": 859.5,
+            "y": 845.5,
+            "confidence": 0.91
+          },
+          "foreFootBottom": {
+            "x": 448,
+            "y": 846,
+            "confidence": 0.91
+          },
+          "mainFootBottom": {
+            "x": 859.5,
+            "y": 845,
+            "confidence": 0.91
+          },
+          "mainMastTop": {
+            "x": 859.5,
+            "y": 126,
+            "confidence": 0.82
+          },
+          "upperStayTie": {
+            "x": 812,
+            "y": 211,
+            "confidence": 0.65
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "red": {
+      "rear": {
+        "file": "../../SharedHullV3/red/rear.png",
+        "ruid": "2d7b5355ddfc4927ba59075b867acbb4",
+        "width": 1608,
+        "height": 978,
+        "sha256": "640e02da276aa7043cfa550cc4df794696103bb3273ad8a7f40ab83007c64526",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "2354ed6e105f4ffaab530904b104852f",
+        "width": 1609,
+        "height": 977,
+        "sha256": "32be09d1c85333bfb7ae91b8704411bc66936206a967813e204c3ecfed6e964f",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-a.json"
+      },
+      "sails": [
+        {
+          "file": "sail-v3-f0.png",
+          "ruid": "9e11be01a6fe481eb0bc382cef319d9b",
+          "width": 1609,
+          "height": 977,
+          "sha256": "8a50051ed748d07514708601642314af013c3f66185dd173e58398c28d3cd75a",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f1.png",
+          "ruid": "1803a047e05f4194b35f4893304db7fc",
+          "width": 1609,
+          "height": 977,
+          "sha256": "f8bcf4e8767919f84a1a19be87f637e4ef713435e91e4e4b6eae65496386208b",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f2.png",
+          "ruid": "a76255c4972340579311de7ca06d611c",
+          "width": 1609,
+          "height": 977,
+          "sha256": "a90fd2e42bb045b458126cb9258a9078078dced97084b744bbf7711e50a0329f",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f3.png",
+          "ruid": "69f350e45d6245e58702d1b7ef1fd5bf",
+          "width": 1610,
+          "height": 977,
+          "sha256": "604ef537c5eb5be2415b321d26868e61ea8debe080d4d224c8134eb77f9e9380",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/red/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 111,
+          "engineRight": 1341,
+          "engineCenterY": 697.5,
+          "floorBottom": 897,
+          "plateauY": [
+            677,
+            718
+          ]
+        },
+        "scale": [
+          0.975609756097561,
+          0.8446115288220551
+        ],
+        "offset": [
+          -0.18836548962504573,
+          -1.1389898058028507
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "2354ed6e105f4ffaab530904b104852f",
+        "scale": [
+          0.9581802731330002,
+          0.9604681021204883
+        ],
+        "offset": [
+          -0.8766292631029552,
+          1.3338950515965546
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 488,
+            "y": 802.5,
+            "confidence": 0.91
+          },
+          "mainShaftCenter": {
+            "x": 860,
+            "y": 802.5,
+            "confidence": 0.91
+          },
+          "foreFootBottom": {
+            "x": 488,
+            "y": 803,
+            "confidence": 0.91
+          },
+          "mainFootBottom": {
+            "x": 860,
+            "y": 802,
+            "confidence": 0.91
+          },
+          "mainMastTop": {
+            "x": 860,
+            "y": 137,
+            "confidence": 0.81
+          },
+          "upperStayTie": {
+            "x": 820,
+            "y": 220,
+            "confidence": 0.64
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "gear": {
+      "rear": {
+        "file": "../../SharedHullV3/gear/rear.png",
+        "ruid": "42e55f9125a24633a2f80b25bde150d0",
+        "width": 1608,
+        "height": 978,
+        "sha256": "6c3ecf9e412931085af50ca8d2a5be7c4c608c47218b8c0b322b4b8a1743e821",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "30091bf69329427ca0559a21a9477819",
+        "width": 1608,
+        "height": 978,
+        "sha256": "4f0cc6d1b20560d5c31bfafee6eabd8ba9e67a22773f3cd0f042524ba10b72e4",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-a.json"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "347e85d87c3f4925b2971001cbef5645",
+          "width": 1608,
+          "height": 978,
+          "sha256": "aeb6a9cdc48d91beff0cf43e26d7b76fc959fb8d855017e052e2f758fc88cf13",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "9055435620f14e428a2cc6e5e67a7f06",
+          "width": 1608,
+          "height": 978,
+          "sha256": "683ee5db543f56d4aed3591de002685560885463d5f6215e1da767ec701a084b",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "f453d85b52954b1fbbc42713faf9698b",
+          "width": 1608,
+          "height": 978,
+          "sha256": "3c171f19af7d2d49a5b0cfe731d1b98899a99b741633c59e30eb7e49ada62c4e",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "2aa0e39dcb1d4892ae0ef16265527705",
+          "width": 1608,
+          "height": 978,
+          "sha256": "ca66a1b2ceaa026e5f017d2b20181fdf9734da3e97aa6c37d950266fff183612",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/gear/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 110,
+          "engineRight": 1312,
+          "engineCenterY": 691.5,
+          "floorBottom": 890,
+          "plateauY": [
+            672,
+            711
+          ]
+        },
+        "scale": [
+          0.9983361064891847,
+          0.8488664987405542
+        ],
+        "offset": [
+          -0.0017244890356867982,
+          -1.1626338644125418
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "30091bf69329427ca0559a21a9477819",
+        "scale": [
+          0.9398984981602588,
+          0.9279851500806271
+        ],
+        "offset": [
+          -0.907588140933546,
+          1.16933023578364
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 484.5,
+            "y": 815.5,
+            "confidence": 0.9
+          },
+          "mainShaftCenter": {
+            "x": 863.5,
+            "y": 815.5,
+            "confidence": 0.9
+          },
+          "foreFootBottom": {
+            "x": 484.5,
+            "y": 816,
+            "confidence": 0.91
+          },
+          "mainFootBottom": {
+            "x": 863.5,
+            "y": 815,
+            "confidence": 0.91
+          },
+          "mainMastTop": {
+            "x": 863.5,
+            "y": 126,
+            "confidence": 0.82
+          },
+          "upperStayTie": {
+            "x": 817,
+            "y": 219,
+            "confidence": 0.65
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "merchant": {
+      "rear": {
+        "file": "../../SharedHullV3/merchant/rear.png",
+        "ruid": "24761ff44b534ff68f91a44931703e9b",
+        "width": 1608,
+        "height": 978,
+        "sha256": "a82351a99cfb375373f0da39a4ff462d4961b8ce8b6b9c6d2115d70e4cd57eab",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "a507e59ea4c549bfaeacbc77157f15b1",
+        "width": 1609,
+        "height": 977,
+        "sha256": "1bf83ffab721bc2acab78f8e55baa8b9fdda6e67581228cf20c12919cc3efc58",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-a.json"
+      },
+      "sails": [
+        {
+          "file": "sail-v3-f0.png",
+          "ruid": "a7a9400171c845618afdf54dc3d05ad0",
+          "width": 1609,
+          "height": 977,
+          "sha256": "1c9b720f3f3f7f59fc1e3b0e6e0b5665af01b412f542b6c146b47eecda4614ba",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f1.png",
+          "ruid": "e5bc69f32f5b4ffea5a8f057f27878b3",
+          "width": 1609,
+          "height": 978,
+          "sha256": "549ebfa303d548429cb195d06f164b1c3f8dcbc8a1be695f9fc3e29de0de54dd",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f2.png",
+          "ruid": "276b9429f4f34a1db8d472486ec2bec2",
+          "width": 1610,
+          "height": 977,
+          "sha256": "c489e7dab97f80f6596f5d50f3ec5afb29b61a11ee7aa60b406eb801afec61e5",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f3.png",
+          "ruid": "200b58a5ff774f77893509c7aef615f1",
+          "width": 1609,
+          "height": 977,
+          "sha256": "ba5616dabf00f88f4a14534159b65eb47d96c356274de0e4a70207cd0ea59bce",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/merchant/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 109,
+          "engineRight": 1309,
+          "engineCenterY": 691.5,
+          "floorBottom": 889,
+          "plateauY": [
+            672,
+            711
+          ]
+        },
+        "scale": [
+          1,
+          0.8531645569620254
+        ],
+        "offset": [
+          0.02228855721393035,
+          -1.1295699308845233
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "a507e59ea4c549bfaeacbc77157f15b1",
+        "scale": [
+          0.8073455529002855,
+          0.8111567537578488
+        ],
+        "offset": [
+          -0.7069654632443975,
+          0.5731424755600615
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 410,
+            "y": 866,
+            "confidence": 0.91
+          },
+          "mainShaftCenter": {
+            "x": 851.5,
+            "y": 866,
+            "confidence": 0.91
+          },
+          "foreFootBottom": {
+            "x": 410,
+            "y": 866,
+            "confidence": 0.93
+          },
+          "mainFootBottom": {
+            "x": 851.5,
+            "y": 866,
+            "confidence": 0.93
+          },
+          "mainMastTop": {
+            "x": 851.5,
+            "y": 78,
+            "confidence": 0.82
+          },
+          "upperStayTie": {
+            "x": 802,
+            "y": 210,
+            "confidence": 0.66
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "sky": {
+      "rear": {
+        "file": "../../SharedHullV3/sky/rear.png",
+        "ruid": "3068b6a06fcb4b72bc46e7adcaceb4b9",
+        "width": 1607,
+        "height": 979,
+        "sha256": "8bab43e69b173bb7a5291073a3097fdde21781430d5cd7f71c0ce01a1f8a4f4e",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v4.png",
+        "ruid": "c63fa88589914ab9a34149fbf95de69c",
+        "width": 1608,
+        "height": 978,
+        "sha256": "3ceb8acf26cd6b82ca6650324dbd4791eb4993d78840a8f549fa794fc1e6d531",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-a.json"
+      },
+      "sails": [
+        {
+          "file": "sail-v3-f0.png",
+          "ruid": "71c89858113d4acbb285c039a53272e8",
+          "width": 1610,
+          "height": 977,
+          "sha256": "219e50769bb6f2f1b4d050d8cc252c9bc6a5a2312185e3b911f31c9e69b37010",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f1.png",
+          "ruid": "a3d564af6db14115b0f9baf38e29716b",
+          "width": 1610,
+          "height": 977,
+          "sha256": "f5d0a9540d7b1f1adbcece82dcfe7e476d799941d20836fd2d2303df11990136",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f2.png",
+          "ruid": "0215b880ec4e435caa04f7bcac09441d",
+          "width": 1610,
+          "height": 977,
+          "sha256": "bb9c53a452c66a8d6ea57be8cbc6fc7de8490ddc4435e824218469681662f16d",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-v3-f3.png",
+          "ruid": "6c9ce39a38db4dd591771a6d9b39ef85",
+          "width": 1609,
+          "height": 977,
+          "sha256": "b2c9fb011e4f4dc37b5499400c1920d07d9c000c34a8817eb3d4013ca2c9fc05",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/sky/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1607,
+            979
+          ],
+          "leftDeck": 88,
+          "engineRight": 1447,
+          "engineCenterY": 695,
+          "floorBottom": 911,
+          "plateauY": [
+            671,
+            719
+          ]
+        },
+        "scale": [
+          0.8824530767794582,
+          0.780890233280315
+        ],
+        "offset": [
+          -0.6821626964515167,
+          -1.6613209119139591
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "c63fa88589914ab9a34149fbf95de69c",
+        "scale": [
+          1.2455298279816016,
+          0.9521514300306435
+        ],
+        "offset": [
+          -1.0686059677721145,
+          1.3514987180741775
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 574.5,
+            "y": 812,
+            "confidence": 0.91
+          },
+          "mainShaftCenter": {
+            "x": 860.5,
+            "y": 812,
+            "confidence": 0.91
+          },
+          "foreFootBottom": {
+            "x": 574.5,
+            "y": 812,
+            "confidence": 0.92
+          },
+          "mainFootBottom": {
+            "x": 860.5,
+            "y": 812,
+            "confidence": 0.92
+          },
+          "mainMastTop": {
+            "x": 860.5,
+            "y": 140,
+            "confidence": 0.82
+          },
+          "upperStayTie": {
+            "x": 821,
+            "y": 236,
+            "confidence": 0.64
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "maple": {
+      "rear": {
+        "file": "../../SharedHullV3/maple/rear.png",
+        "ruid": "13088ed2f4a949a383b509c49cfcdeff",
+        "width": 1608,
+        "height": 978,
+        "sha256": "971122ebbfe27a91607a88b54af708f79c3472d3409dbaed4be6a8401da2ad0a",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "9cbb5b90059f4bdb8f6b06ff3a2e14be",
+        "width": 1608,
+        "height": 978,
+        "sha256": "02dde603aa4454897f7b1c11e2fa19df66b63df260a713ffd08c3f2d2a8528fb",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-b.json"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "d655cfc5ba0d46b29ca706a2282340f5",
+          "width": 1620,
+          "height": 971,
+          "sha256": "6d76a36bd367987c352a2aff8311fb0bb9a5bd6755ec541cb56f6f93ecd9abfe",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "84fd9732ad0f43eeb4927b894e8e0774",
+          "width": 1619,
+          "height": 971,
+          "sha256": "6d2d615c7193ea16826ab7a34c926aa7bc52ff828b4a344940908d942c0c55d1",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "d634bcd2ed13407a884a22c85e33762d",
+          "width": 1619,
+          "height": 971,
+          "sha256": "83204f50e9f5db35714002e5dcd882978a3bf170ee5cfe9aeef97d2275fbbe90",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "5937bd2e2221407eb9f51004ade881f2",
+          "width": 1619,
+          "height": 971,
+          "sha256": "a2b8b29de102d5941084d7362d7288ea2892826fda1d32320de1771412f2e273",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/maple/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 50,
+          "engineRight": 1501,
+          "engineCenterY": 646,
+          "floorBottom": 889,
+          "plateauY": [
+            625,
+            667
+          ]
+        },
+        "scale": [
+          0.8270158511371468,
+          0.6934156378600823
+        ],
+        "offset": [
+          -0.7737478013104702,
+          -2.7094704065574318
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "9cbb5b90059f4bdb8f6b06ff3a2e14be",
+        "scale": [
+          0.8522046191453063,
+          0.8457974368547156
+        ],
+        "offset": [
+          -1.276813939016801,
+          0.5648436814052539
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 490.5,
+            "y": 830.5,
+            "confidence": 0.91
+          },
+          "mainShaftCenter": {
+            "x": 908.5,
+            "y": 830.5,
+            "confidence": 0.91
+          },
+          "foreFootBottom": {
+            "x": 490.5,
+            "y": 831,
+            "confidence": 0.91
+          },
+          "mainFootBottom": {
+            "x": 908.5,
+            "y": 830,
+            "confidence": 0.91
+          },
+          "mainMastTop": {
+            "x": 908.5,
+            "y": 74,
+            "confidence": 0.82
+          },
+          "upperStayTie": {
+            "x": 860,
+            "y": 196,
+            "confidence": 0.64
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "lith": {
+      "rear": {
+        "file": "../../SharedHullV3/lith/rear.png",
+        "ruid": "2474e4d97af147da88e85b857333919c",
+        "width": 1608,
+        "height": 978,
+        "sha256": "f07b0d815c85b6fad9a8e37ca6f0d45113d8aede1c8aeb7ff588615335ad3bf5",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "e375c92baed84d79bfb3f0c28a49782c",
+        "width": 1608,
+        "height": 978,
+        "sha256": "347ecfc8875059d69be8857a025824b1bfd06f63a7aa94a45f979d9afd85abb6",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-b.json"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "e1ab94faf3344989be00030bd24a3e08",
+          "width": 1620,
+          "height": 971,
+          "sha256": "41c273bccdcc1abb92e30c1bc3cad527c26857b6acba3adb6fda534eec6ffef5",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "411d8837a3db421c8c4b1f422ec5a06f",
+          "width": 1619,
+          "height": 971,
+          "sha256": "dce2838800e4749e157cc53e87fbdaf6b81753897b6b1be81eb18f84fc9e877b",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "2b879965c4ae4c7cacc0d77e71da9e06",
+          "width": 1620,
+          "height": 971,
+          "sha256": "2d6ffe9c308a86bdc75a26e3cd20e2d55c17a64d36e424b5903fde6fd819fa43",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "9684955309d1454fa4ff483d408efb22",
+          "width": 1619,
+          "height": 971,
+          "sha256": "dd2c65becfdf791a4f8d31d46b6981b92f1424a91e55d18d8efc1145967d441d",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/lith/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 117,
+          "engineRight": 1378,
+          "engineCenterY": 660.5,
+          "floorBottom": 866,
+          "plateauY": [
+            638,
+            683
+          ]
+        },
+        "scale": [
+          0.9516256938937351,
+          0.8199513381995134
+        ],
+        "offset": [
+          -0.43722513522790524,
+          -1.6678454962956337
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "e375c92baed84d79bfb3f0c28a49782c",
+        "scale": [
+          0.6465000559033359,
+          0.7626290357337215
+        ],
+        "offset": [
+          -1.527179930815385,
+          0.12307853304433167
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 425.5,
+            "y": 869,
+            "confidence": 0.91
+          },
+          "mainShaftCenter": {
+            "x": 976.5,
+            "y": 869,
+            "confidence": 0.91
+          },
+          "foreFootBottom": {
+            "x": 425.5,
+            "y": 869,
+            "confidence": 0.93
+          },
+          "mainFootBottom": {
+            "x": 976.5,
+            "y": 869,
+            "confidence": 0.93
+          },
+          "mainMastTop": {
+            "x": 976.5,
+            "y": 30,
+            "confidence": 0.84
+          },
+          "upperStayTie": {
+            "x": 930,
+            "y": 142,
+            "confidence": 0.64
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "ereve": {
+      "rear": {
+        "file": "../../SharedHullV3/ereve/rear.png",
+        "ruid": "458ab6d0de0d47c38db2ac1df94639ac",
+        "width": 1608,
+        "height": 978,
+        "sha256": "a5311e6ce48389d92a08046b079b29e4ea67517196512d20f3619e364aed1e0e",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "e6565e0082934ae883225107f0ec7770",
+        "width": 1610,
+        "height": 977,
+        "sha256": "2debd20d2eef55f62bca8af3c791e41c0b8b3b3111e17b38cbedd5f9430be83b",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "generated-b.json"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "f9c0f76895164c9db24f1a6aa67d1ae8",
+          "width": 1619,
+          "height": 971,
+          "sha256": "b4d2d8e9f874fb4e1f2242a930d2ee5473a10ead7db27edf0831b6854fd13cc9",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "03e0e1fc3523481a9a922e827bfebf6f",
+          "width": 1619,
+          "height": 971,
+          "sha256": "43a9f50e339dcb2d23b4fe694ba26232365ee40b260589d464e824fe8647fb2d",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "00de568632be47e8ba66e2ddf328a1c8",
+          "width": 1619,
+          "height": 971,
+          "sha256": "836a80d027518dee2f01c768f538a448a8bbda0efe671bb2dab16c3240863afc",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "2114957bf1de4cb3b5af20146929cda1",
+          "width": 1620,
+          "height": 971,
+          "sha256": "8b43e31fe24bde8bf357fb6b9ff105481979269ff0912e06c56b8ff31fb4a8f7",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/ereve/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 111,
+          "engineRight": 1320,
+          "engineCenterY": 693.5,
+          "floorBottom": 888,
+          "plateauY": [
+            671,
+            716
+          ]
+        },
+        "scale": [
+          0.9925558312655088,
+          0.8663239074550129
+        ],
+        "offset": [
+          -0.05749120402947904,
+          -1.0090629320632316
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "e6565e0082934ae883225107f0ec7770",
+        "scale": [
+          0.9549252808787526,
+          0.9788537855454592
+        ],
+        "offset": [
+          -0.8848793889517816,
+          1.470951608559984
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 488,
+            "y": 800,
+            "confidence": 0.89
+          },
+          "mainShaftCenter": {
+            "x": 861.5,
+            "y": 800,
+            "confidence": 0.89
+          },
+          "foreFootBottom": {
+            "x": 488,
+            "y": 800,
+            "confidence": 0.93
+          },
+          "mainFootBottom": {
+            "x": 861.5,
+            "y": 800,
+            "confidence": 0.93
+          },
+          "mainMastTop": {
+            "x": 861.5,
+            "y": 147,
+            "confidence": 0.82
+          },
+          "upperStayTie": {
+            "x": 818,
+            "y": 238,
+            "confidence": 0.65
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "rien": {
+      "rear": {
+        "file": "../../SharedHullV3/rien/rear.png",
+        "ruid": "5c4e9832ab7841689fd25fce0cb21c32",
+        "width": 1608,
+        "height": 978,
+        "sha256": "b026f6b6968a38cedeabec1aa3ba1fcc28454ec0d9ed6c335c072ae0cdd0c95e",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast.png",
+        "ruid": "80fd1358987148e7bda7222e289e7133",
+        "width": 1609,
+        "height": 977,
+        "sha256": "e1cd041dfa158f583f43d2b9a4a43ce3cb7fcee5550804b675737640b9633e83",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "074b8fb5170e4c7399ad409685a24391",
+          "width": 1608,
+          "height": 978,
+          "sha256": "7640f6adf90adf46d849dbc2548e0317b7b807078d96239a25dc24f54bbb3c12",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "cbbc5017b5f74b12a747f3d2f9d5d795",
+          "width": 1608,
+          "height": 978,
+          "sha256": "2502cc72d515022d321c57d8ffd57a97a7266d5891816cb7fc28c74ed57fbea1",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "deae2716367d4ac8926c6ba368f40780",
+          "width": 1608,
+          "height": 978,
+          "sha256": "b72450eb2b7f89e91ed1dbe44791f6f2f17847c38b052d8399658ff9b095f22a",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "251d0f04a8f74585870d1b9795953046",
+          "width": 1608,
+          "height": 978,
+          "sha256": "c0c4e05e538f5f07b77492efbe8af580f56402b75b1a890159322ef79f6fb55a",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/rien/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 86,
+          "engineRight": 1390,
+          "engineCenterY": 687,
+          "floorBottom": 896,
+          "plateauY": [
+            662,
+            712
+          ]
+        },
+        "scale": [
+          0.9202453987730062,
+          0.8062200956937801
+        ],
+        "offset": [
+          -0.35955681714128723,
+          -1.5310629054510223
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "80fd1358987148e7bda7222e289e7133",
+        "scale": [
+          0.9556114252157536,
+          0.8637723269745741
+        ],
+        "offset": [
+          -0.9016488519563357,
+          1.099799411004084
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 489.5,
+            "y": 868,
+            "confidence": 0.87
+          },
+          "mainShaftCenter": {
+            "x": 862.5,
+            "y": 868,
+            "confidence": 0.87
+          },
+          "foreFootBottom": {
+            "x": 489.5,
+            "y": 868,
+            "confidence": 0.9
+          },
+          "mainFootBottom": {
+            "x": 862.5,
+            "y": 868,
+            "confidence": 0.9
+          },
+          "mainMastTop": {
+            "x": 862.5,
+            "y": 128,
+            "confidence": 0.72
+          },
+          "upperStayTie": {
+            "x": 822,
+            "y": 247,
+            "confidence": 0.58
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "leafre": {
+      "rear": {
+        "file": "../../SharedHullV3/leafre/rear.png",
+        "ruid": "938cf88201ec40a5aca593183f1a1761",
+        "width": 1608,
+        "height": 978,
+        "sha256": "8c25a73ba8c2f6c770dd8a65fb1be8e6208277ca5a5feb8f25f19dec7f6a3cec",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast-v3.png",
+        "ruid": "f7991502b53643e485a229763d978bac",
+        "width": 1608,
+        "height": 978,
+        "sha256": "e213fb930d4f6783039ab3ab45a9287acecc3c11cf6476c48e37fe422bb384b4",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only",
+        "provenance": "audit-c.md"
+      },
+      "sails": [
+        {
+          "file": "../../SharedHullV3/leafre/sail-f0.png",
+          "ruid": "80a975f27ea04759925494a05046f3c8",
+          "width": 1608,
+          "height": 978,
+          "sha256": "778088aa13dcdfb11cc604f2d4a05b1ab86e905f2135cd2f48fcf3999942facb",
+          "method": "built-in image_gen, original PNG bytes; native Transform registration only",
+          "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+        },
+        {
+          "file": "../../SharedHullV3/leafre/sail-f1.png",
+          "ruid": "268b49f54bd3465c85fae32fc9cd0eaf",
+          "width": 1608,
+          "height": 978,
+          "sha256": "cfa87dab519991f0159b83c781821655ff3b7ea52ed2c53c2e8ad71f14a85fe1",
+          "method": "built-in image_gen, original PNG bytes; native Transform registration only",
+          "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+        },
+        {
+          "file": "../../SharedHullV3/leafre/sail-f2.png",
+          "ruid": "74fefb49c4224911a4e0eeeddf66d73a",
+          "width": 1608,
+          "height": 978,
+          "sha256": "6fb20684c551f51b80f8bb25f343771f8a4635e30f635481ad2da0b4cf477fd6",
+          "method": "built-in image_gen, original PNG bytes; native Transform registration only",
+          "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+        },
+        {
+          "file": "../../SharedHullV3/leafre/sail-f3.png",
+          "ruid": "00108b484b3547d98c7a8366bbccc4eb",
+          "width": 1608,
+          "height": 978,
+          "sha256": "69162d98eeae60497cdb06ee1fb04cee4e47ab9c75e5170cf708d6e02bb0cc6f",
+          "method": "built-in image_gen, original PNG bytes; native Transform registration only",
+          "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+        }
+      ],
+      "front": "../FleetV2/leafre/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 80,
+          "engineRight": 1396,
+          "engineCenterY": 682.5,
+          "floorBottom": 897,
+          "plateauY": [
+            660,
+            705
+          ]
+        },
+        "scale": [
+          0.9118541033434651,
+          0.7855477855477856
+        ],
+        "offset": [
+          -0.36572880279453784,
+          -1.7283807399144826
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "f7991502b53643e485a229763d978bac",
+        "scale": [
+          0.9436331941794386,
+          0.9166844713189003
+        ],
+        "offset": [
+          -0.9626451163576558,
+          1.071906829971295
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 491,
+            "y": 816,
+            "confidence": 0.7
+          },
+          "mainShaftCenter": {
+            "x": 868.5,
+            "y": 816,
+            "confidence": 0.7
+          },
+          "foreFootBottom": {
+            "x": 491,
+            "y": 816,
+            "confidence": 0.88
+          },
+          "mainFootBottom": {
+            "x": 868.5,
+            "y": 816,
+            "confidence": 0.88
+          },
+          "mainMastTop": {
+            "x": 868.5,
+            "y": 118,
+            "confidence": 0.73
+          },
+          "upperStayTie": {
+            "x": 820,
+            "y": 230,
+            "confidence": 0.57
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "edelstein": {
+      "rear": {
+        "file": "../../SharedHullV3/edelstein/rear.png",
+        "ruid": "8d0f10ba4cb34f4bb16f4e66be83ee9b",
+        "width": 1608,
+        "height": 978,
+        "sha256": "539af1bc6519e315f05751fc7c2b030c7c33780a25a2385581ebe0fa577689e8",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast.png",
+        "ruid": "6ffcd15e846b4329a2bcdaa5e0cb0875",
+        "width": 1609,
+        "height": 978,
+        "sha256": "9948f3682b848afc468d325e87c18c5f227fac306b2f6374d5fb00870f6b305a",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "ba900d9b4c754cc0ab758a0a1f771a6c",
+          "width": 1607,
+          "height": 979,
+          "sha256": "4fb2f2846d8257561ce44b72f66ff08f08893a31b3b703e3d8a5bf8b57d75d5e",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "7eabee9ac3d8427c8533d380b72bb016",
+          "width": 1606,
+          "height": 979,
+          "sha256": "c5ce2fdaef3a86aabcc42edc89e123c95166c639143187a9158c81473c300f9a",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "a0982bfa49834178a85508a613089d67",
+          "width": 1607,
+          "height": 979,
+          "sha256": "fec1b35fb5cf3edc3d7aff05432b161f9e519e782efea018a348ded86bb8efa5",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "c2e7e3f8d15244669fc9b61b547911eb",
+          "width": 1607,
+          "height": 979,
+          "sha256": "57dedf1104c92c4ce3ed9714775f9862136dc1d5a75cdf5f7114681d79b67503",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/edelstein/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 110,
+          "engineRight": 1326,
+          "engineCenterY": 692,
+          "floorBottom": 889,
+          "plateauY": [
+            671,
+            713
+          ]
+        },
+        "scale": [
+          0.9868421052631577,
+          0.8553299492385787
+        ],
+        "offset": [
+          -0.09062058130400766,
+          -1.1081544226796638
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "6ffcd15e846b4329a2bcdaa5e0cb0875",
+        "scale": [
+          0.7511971793582216,
+          0.7774553596361997
+        ],
+        "offset": [
+          -0.8198021957413636,
+          0.6556152254831066
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 394,
+            "y": 914,
+            "confidence": 0.9
+          },
+          "mainShaftCenter": {
+            "x": 868.5,
+            "y": 914,
+            "confidence": 0.9
+          },
+          "foreFootBottom": {
+            "x": 394,
+            "y": 914,
+            "confidence": 0.94
+          },
+          "mainFootBottom": {
+            "x": 868.5,
+            "y": 914,
+            "confidence": 0.94
+          },
+          "mainMastTop": {
+            "x": 868.5,
+            "y": 91,
+            "confidence": 0.84
+          },
+          "upperStayTie": {
+            "x": 833,
+            "y": 205,
+            "confidence": 0.66
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "herbtown": {
+      "rear": {
+        "file": "../../SharedHullV3/herbtown/rear.png",
+        "ruid": "209a9085e65e4bc19b1bdcda4fd1f74a",
+        "width": 1608,
+        "height": 978,
+        "sha256": "90efa1d3dfa63f9448cb9dc56c913657e0f22dc72136d44eccb419e7715be73c",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast.png",
+        "ruid": "ec5f2147d4144c8a94fbd1b3765d19d6",
+        "width": 1609,
+        "height": 977,
+        "sha256": "98fa2b31758e8aebe96a6a3282ad489754e0a9d7fff17c1c9d06ad9f842fd478",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "89f4729e814d4237bcb265282a59bafd",
+          "width": 1608,
+          "height": 978,
+          "sha256": "246c2fec1ec7a6d811ede7e7468e8aa5137cca55b48f40fc6d44cce6dd27b980",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "7bccdae206d84053be0866b1cb5078a6",
+          "width": 1608,
+          "height": 978,
+          "sha256": "fd0d19db5cd322d0f7162f72f3c0ac38fc22a8a1bef761101770c2205183d29f",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "615fcec452de4fa393c1743d9db6994e",
+          "width": 1608,
+          "height": 978,
+          "sha256": "94fb48a6995d493674571e06b385f2f97bc80b62b17a6dc8662806d7c505ccb9",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "e666598bce77455c8621109847e68fef",
+          "width": 1608,
+          "height": 978,
+          "sha256": "6693f9b3a1ef693b3ab31d44483b6981e87a5745cab527f1a64cfa0d0a08c095",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/herbtown/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 107,
+          "engineRight": 1394,
+          "engineCenterY": 663.5,
+          "floorBottom": 876,
+          "plateauY": [
+            643,
+            684
+          ]
+        },
+        "scale": [
+          0.9324009324009325,
+          0.7929411764705884
+        ],
+        "offset": [
+          -0.4805028470700107,
+          -1.8398494887525565
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "ec5f2147d4144c8a94fbd1b3765d19d6",
+        "scale": [
+          0.7364526066228845,
+          0.7502247910342545
+        ],
+        "offset": [
+          -0.9036169238918561,
+          0.4032514407431846
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 396,
+            "y": 916,
+            "confidence": 0.76
+          },
+          "mainShaftCenter": {
+            "x": 880,
+            "y": 916,
+            "confidence": 0.76
+          },
+          "foreFootBottom": {
+            "x": 396,
+            "y": 916,
+            "confidence": 0.86
+          },
+          "mainFootBottom": {
+            "x": 880,
+            "y": 916,
+            "confidence": 0.86
+          },
+          "mainMastTop": {
+            "x": 880,
+            "y": 64,
+            "confidence": 0.78
+          },
+          "upperStayTie": {
+            "x": 840,
+            "y": 185,
+            "confidence": 0.6
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    },
+    "aqua": {
+      "rear": {
+        "file": "../../SharedHullV3/aqua/rear.png",
+        "ruid": "b261f4d90bb84b729834257ae02225c2",
+        "width": 1608,
+        "height": 978,
+        "sha256": "9facfc64939223af6a11f55f2552576846bb69a1a33897ae0d6e62b049478e66",
+        "method": "image_gen exact bytes; native Transform registration only",
+        "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+      },
+      "mast": {
+        "file": "mast.png",
+        "ruid": "c959c76b704c4ef69f1e5df2408a8873",
+        "width": 1608,
+        "height": 978,
+        "sha256": "9f4656930ab8ec0dd8f4e05dad6dd241b20b855e5fa11ddc84836db55f61bc9c",
+        "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+        "method": "built-in image_gen exact-byte copy; native Transform registration only"
+      },
+      "sails": [
+        {
+          "file": "sail-f0.png",
+          "ruid": "35ff1ec4acca4f3db31257bef8227db6",
+          "width": 1608,
+          "height": 978,
+          "sha256": "217e52468af74be157ad074fddf59b89ffffd6665524393d711c570e3411d13c",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f1.png",
+          "ruid": "bc7672e999dc4b759a0f573fc28671a2",
+          "width": 1608,
+          "height": 978,
+          "sha256": "41c4e697d30b863d1b2ded29739a9cd1dabe88638824977d483b1e6c79950e8f",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f2.png",
+          "ruid": "ad6a23516797460b8ea4a0b1d38a636e",
+          "width": 1608,
+          "height": 978,
+          "sha256": "f928c734aa313b20287b7a54bf5663ed3da8755ec4705594a1c405c2e6e0ef36",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        },
+        {
+          "file": "sail-f3.png",
+          "ruid": "e5619e58df2a4eb4b910af2c1c8e71cf",
+          "width": 1608,
+          "height": 978,
+          "sha256": "c806730cdf95a2b494fcf0faa0353d2b0de330aeee131ecd9b88ed4a77145493",
+          "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+          "method": "built-in image_gen exact-byte copy; native Transform registration only"
+        }
+      ],
+      "front": "../FleetV2/aqua/bow.png",
+      "rearRegistration": {
+        "sourceAnchors": {
+          "size": [
+            1608,
+            978
+          ],
+          "leftDeck": 97,
+          "engineRight": 1362,
+          "engineCenterY": 681.5,
+          "floorBottom": 887,
+          "plateauY": [
+            660,
+            703
+          ]
+        },
+        "scale": [
+          0.9486166007905138,
+          0.8199513381995134
+        ],
+        "offset": [
+          -0.24883015751283144,
+          -1.4762887664880415
+        ]
+      },
+      "mastRegistration": {
+        "ruid": "c959c76b704c4ef69f1e5df2408a8873",
+        "scale": [
+          0.937425081059837,
+          0.9024622862913857
+        ],
+        "offset": [
+          -2.77594785969279,
+          1.163673370255169
+        ],
+        "semantic": {
+          "foreShaftCenter": {
+            "x": 662.5,
+            "y": 838,
+            "confidence": 0.91
+          },
+          "mainShaftCenter": {
+            "x": 1042.5,
+            "y": 838,
+            "confidence": 0.91
+          },
+          "foreFootBottom": {
+            "x": 662.5,
+            "y": 838,
+            "confidence": 0.94
+          },
+          "mainFootBottom": {
+            "x": 1042.5,
+            "y": 838,
+            "confidence": 0.94
+          },
+          "mainMastTop": {
+            "x": 1042.5,
+            "y": 129,
+            "confidence": 0.82
+          },
+          "upperStayTie": {
+            "x": 1005,
+            "y": 222,
+            "confidence": 0.62
+          }
+        }
+      },
+      "platformRuid": "bebb9291622341898d79853200a84f66"
+    }
+  },
+  "geometryEvidence": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+}

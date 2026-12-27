@@ -1,0 +1,39 @@
+{
+  "tool": "built-in image_gen",
+  "outputMime": "image/png",
+  "canvas": {
+    "width": 1608,
+    "height": 978
+  },
+  "copyMethod": "Node fs.copyFile only; no crop/resize/pixel edits",
+  "validation": "visual inspection only; dimensions read from PNG header; pixel-level overlay/alignment not tested",
+  "sourceMother": "Assets/Ships/Layers/SharedHullV3/rear-mother.png",
+  "styleSourceConvention": "Assets/Ships/Layers/FleetV2/<ship>/manifest.json had no currentStern; fallback stern.png used",
+  "resourceRegistration": {
+    "method": "mcp asset_create_account_resource_storage_item",
+    "metadataReadback": "asset_get_account_resource_metadata_bulk",
+    "category": "sprite",
+    "subcategory": "object"
+  },
+  "ship": "leafre",
+  "generatedSource": "generated_images/exec-d0fcc7d8-bf6b-499b-82a5-46f7b6f764fc.png",
+  "styleReference": "Assets/Ships/Layers/FleetV2/leafre/stern.png",
+  "bytes": 828885,
+  "sha256": "8c25a73ba8c2f6c770dd8a65fb1be8e6208277ca5a5feb8f25f19dec7f6a3cec",
+  "ruid": "938cf88201ec40a5aca593183f1a1761",
+  "name": "GreatVoyage_ShipRear_Leafre",
+  "description": "Great Voyage shared-hull rear layer, Leafre forest green and ivory leaf/feather motifs with deep teal and gold engine details. Transparent PNG, 1608x978.",
+  "visualIssues": [
+    "未做逐像素疊圖比對；木板明暗與紋理僅目視判斷，可能有細微生成差異。"
+  ],
+  "prompt": "Use case: precise-object-edit\nAsset type: MapleStory Worlds transparent PNG ship rear sprite\nPrimary request: Apply the Leafre forest-dragon regional skin only to selected existing surfaces of Image 1.\nInput images: Image 1 is the exact geometry master. Image 2 is style reference only for emerald leaves, red scale motifs, teal engine parts, ivory feather accents and gold.\nSubject: the same stern-only ship graphic.\nStyle/medium: retain Image 1's polished hand-painted sprite look.\nConstraints: exact 1608x978 canvas, transparency, shape and pixel placement. Preserve the whole broad brown wooden plank field below the far-side wall down to the bottom curved edge; keep its wood color, texture, plank lines, lighting and outline unchanged. Only edit the inside face of the existing far/rear wall (deep forest green with small leaf engravings painted within the existing wall face), existing engine/coupling surfaces (dark teal and gold with small leaf details), and the existing two large fins (green and ivory feather-like accents within the original fin shapes). No other area may change.\nAvoid: added geometry or surface, any change to the deck or hull wood, front wall, near-side shell, lower hull trim, front rail, platform, box, cannon, mast, sail, rope, flame/exhaust, person, flag, scenery, text, watermark. Do not copy Image 2's boat contours, platform or underside.",
+  "outputPath": "Assets/Ships/Layers/SharedHullV3/leafre/rear.png",
+  "registeredMetadataReadback": {
+    "ruid": "938cf88201ec40a5aca593183f1a1761",
+    "resourceType": "sprite",
+    "displayName": "GreatVoyage_ShipRear_Leafre",
+    "subCategory": "object",
+    "version": "6ad88943dc41fdd4de673a2e",
+    "serverMd5": "52fb7f9c5e40810e5da631e69d0f9b24"
+  }
+}

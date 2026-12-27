@@ -1,0 +1,164 @@
+{
+  "shipId": "aqua",
+  "shipName": "Aqua Tide-tail ship",
+  "status": "native_verified",
+  "outputDirectory": "Assets/Ships/Layers/FleetV1/aqua",
+  "rawGenerationSource": "Builtin image_gen returned inline data:image/png;base64 results with no filesystem raw-output path; final files saved byte-for-byte from returned PNG data URLs. No pixel processing.",
+  "references": [
+    "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+    "Assets/Ships/aqua-unarmed-v3.png"
+  ],
+  "qaNotes": [
+    "Accepted mast f0 has both masts on exact 1608x978 canvas; short foremast lies just to the right of raised bow platform on low central deck.",
+    "Initial mast-f0 was rejected because the short mast sat on the raised platform; preserved in rejectedAssets.",
+    "Rear sequence varies exhaust only; ship structure is intended to remain rigid.",
+    "Thumbnail composite visually reads as the complete left-facing ship; all layers match 1608x978 canvas.",
+    "Independent cross-QA of layer overlap and animation consistency remains pending."
+  ],
+  "assets": [
+    {
+      "file": "rear-f0.png",
+      "prompt": "Aqua Tide-tail rear/body only on approved layer geometry: open deck, small solid raised left bow platform with supports into hull, right compact seahorse-tail spiral engine with blue-cyan segmented broken white-hot exhaust, deep teal/gold wood/metal, ocean-fiber accents; no mast, near-side shell, person, turret, text, or unsupported coral.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 810907,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f1.png",
+      "prompt": "Strict rear f1 edit from f0: preserve exact hull/deck/platform/supports/engine/nozzle fixed; vary only blue-cyan segmented exhaust and tiny particles.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 787961,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f2.png",
+      "prompt": "Strict rear f2 edit from f0: preserve exact hull/deck/platform/supports/engine/nozzle fixed; vary only exhaust length/intensity and tiny particles.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 772397,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f3.png",
+      "prompt": "Strict rear f3 edit from f0: preserve exact hull/deck/platform/supports/engine/nozzle fixed; vary only exhaust length/intensity and tiny particles.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 763024,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f0.png",
+      "prompt": "Aqua two-mast sail layer on approved geometry. Short foremast planted in low central deck to right of raised bow platform; tall aft mast further right; fixed rigging. Deep ocean blue/teal seal-hide sail fabric, seahorse spiral motif, ocean-fiber rope; no hull/engine/text.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 465779,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f1.png",
+      "prompt": "Mast f1 edit: preserve full canvas, mast positions, poles, ocean-rope rigging and endpoints; subtly flutter sail cloth only.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 459995,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f2.png",
+      "prompt": "Mast f2 edit: preserve full canvas, mast positions, poles, ocean-rope rigging and endpoints; alternate subtle sail cloth fold only.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 461596,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f3.png",
+      "prompt": "Only cyan sail folds ease wind; preserve f0 pole coordinates 665/1045, full canvas and all rigid geometry",
+      "rawGeneratedPath": "generated_images/exec-b7cb993d-98c0-4975-a942-1f21743c5056.png",
+      "width": 1608,
+      "height": 978,
+      "bytes": 454291,
+      "generationTool": "built-in image_gen",
+      "workspaceCopyMethod": "byte-for-byte copy; no image processing"
+    },
+    {
+      "file": "thumbnail.png",
+      "prompt": "Imagegen composite from rear-f0, mast-f0, front: complete left-facing ship on same full canvas; foremast base in low central deck to right of bow platform, rear mast spaced aft, foreground hull covers lower shell; no people/turret/text/coral.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 1163546,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "front.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent MSW front hull layer. Sole reference Image 1. Preserve its exact near-side hull outline, camera, scale, and placement. Recolor to Aqua: deep ocean-blue and aqua boards, a restrained seahorse-tail spiral engraving on the hull, marine braided rope and processed seal-hide trim fully contained inside the reference outline. No coral. Canvas 1572x1001. Entire ship content x=30..1085 only. Region x=1090..1571 must be 100% transparent and empty with no pixel artifacts. Preserve reference size; do not enlarge, crop, shift, recenter or stretch. Transparent background. Front shell only, no deck/mast/sail/rigging/engine/exhaust/cannon/animal/person/text/shadow/scenery/watermark. No ornament outside the hull outline.",
+      "width": 1572,
+      "height": 1001,
+      "bytes": 481678,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-87354569-7afa-43f3-8d3a-2fff663bb0eb.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "geometryReference": "Assets/Ships/Layers/EreveReview/front-shell-v2.png (sole image reference)",
+      "replaces": "front.png",
+      "previousAsset": {
+        "file": "front.png",
+        "prompt": "Aqua near-side front shell only: curved teal/deep blue hull boards, gold edge, marine-fiber rope and subtle shell spiral details; no deck, mast, raised platform or engine.",
+        "width": 1608,
+        "height": 978,
+        "bytes": 736140,
+        "status": "superseded_by_authorized_redraw",
+        "reason": "Overwide hull content risked covering the dedicated right-side engine region; original was replaced per parent authorization."
+      },
+      "qa": {
+        "alpha128BoundsX": [
+          29,
+          1088
+        ],
+        "alphaRightEdge": 0,
+        "nonzeroAlphaPixelsAtX1090Plus": 98,
+        "maxAlphaAtX1090Plus": 6,
+        "visualReview": "Clean isolated near-side hull shell; engine-side canvas kept visually empty. Very-low-alpha edge residue may occur beyond x=1090 and is recorded without pixel editing."
+      },
+      "sha256": "f29a70f53c7fec105b9bc3d545af9394049a683211db8d37c186a0d7925c46e1"
+    }
+  ],
+  "rejectedAssets": [
+    {
+      "file": "mast-f0-rejected-platform.png",
+      "reason": "Rejected: short foremast was planted on the raised bow platform instead of low central deck.",
+      "width": 1446,
+      "height": 1087,
+      "bytes": 588512
+    }
+  ],
+  "updatedAt": "2026-10-20",
+  "frontLayerStatus": "redrawn_generated_pending_QA",
+  "frontLayerRetirementNote": "Previous front.png replacement authorized by parent; pending re-upload of new front to update four-slot front reference. Previous front RUID is for parent cleanup.",
+  "revisions": [
+    {
+      "file": "mast-f3.png",
+      "previous": {
+        "file": "mast-f3.png",
+        "prompt": "Mast f3 edit: preserve full canvas, mast positions, poles, ocean-rope rigging and endpoints; subtle alternate sail cloth flutter only.",
+        "width": 1608,
+        "height": 978,
+        "bytes": 462478,
+        "status": "generated_pending_QA",
+        "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+      },
+      "reason": "Fix confirmed 17-18px rigid mast X phase drift using f0-only image edit"
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/aqua.png"
+}

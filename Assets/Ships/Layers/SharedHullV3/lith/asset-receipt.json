@@ -1,0 +1,17 @@
+{
+  "asset": "lith/rear.png",
+  "source": "SharedHullV3/rear-mother.png (sole geometry master); FleetV2/lith/stern.png (style reference)",
+  "prompt": "Edit mother as sole geometry master; use Lith ref only for navy/white/gold style. Preserve transparent framing and exact geometry. Full wide continuous wooden deck, all planks and curved lower edge unchanged and unobstructed. Preserve gunwale, supports, engine position/joint, bottom and tail-fin outlines/joints. Change only existing far-wall inset panels, engine bands and tail-fin faces to deep maritime navy, cobalt blue, ivory and polished gold; minimal star emblems inside existing surfaces. Empty deck. No near-side wall, front shell, hull plating, platform, cargo box, cannon, mast, sail, flames, people, water, text, logos, background, or geometry changes.",
+  "generatedFrom": "image_gen edit; generated_images/exec-ae5431e3-5d85-4726-b750-f270bd96a482.png",
+  "dimensions": "1608x978",
+  "bytes": 745848,
+  "sha256": "F07B0D815C85B6FAD9A8E37CA6F0D45113D8AEDE1C8AEB7FF588615335AD3BF5",
+  "alphaBounds": "97,37,1514,938",
+  "ruid": "2474e4d97af147da88e85b857333919c",
+  "uploadReadback": {
+    "modSize": 745927,
+    "version": "6ad88c2d1433710a88d14d8b",
+    "md5": "5c8d9d6a7b32ca87cd175710212f7e60"
+  },
+  "review": "Viewed final: wooden deck remains continuous, no near-side wall, geometry stable; exact canvas dimensions."
+}

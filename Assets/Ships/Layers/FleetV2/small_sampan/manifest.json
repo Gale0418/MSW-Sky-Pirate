@@ -1,0 +1,225 @@
+{
+  "status": "prototype-awaiting-runtime-verification",
+  "canvas": {
+    "width": 1608,
+    "height": 978
+  },
+  "structure": "固定前殼、後舷甲板引擎、桅杆；獨立帆布與焰尾四幀；僅小平台檯面平整，船舷弧線",
+  "files": {
+    "stern": {
+      "path": "../../SharedHullV3/rear-mother.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "bow": {
+      "path": "bow.png",
+      "provenance": "generated_images/exec-c582cf7a-159c-4286-93e7-16ab6c4e7e9f.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "mast": {
+      "path": "mast.png",
+      "provenance": "generated_images/exec-6d11ad1e-97cb-41ec-80f6-1fe896c0a6dc.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "sail-f0": {
+      "path": "sail-f0.png",
+      "provenance": "generated_images/exec-eafccaf6-a067-41ef-afbe-3f0e9e2f9b17.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "sail-f1": {
+      "path": "sail-f1.png",
+      "provenance": "generated_images/exec-05730f2a-39df-4e00-a6f7-04c7546cf158.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "sail-f2": {
+      "path": "sail-f2.png",
+      "provenance": "generated_images/exec-c964fab5-262c-46cc-86ee-c3c9840f3406.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "sail-f3": {
+      "path": "sail-f3.png",
+      "provenance": "generated_images/exec-5e94c611-8bda-4342-ba15-8abbb05d150f.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "flame-f0": {
+      "path": "flame-f0.png",
+      "provenance": "generated_images/exec-50e7acd4-f629-40ee-a95a-b1845730b49c.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "flame-f1": {
+      "path": "flame-f1.png",
+      "provenance": "generated_images/exec-4dc62e68-5eeb-4788-ba1f-8b64804259fa.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "flame-f2": {
+      "path": "flame-f2.png",
+      "provenance": "generated_images/exec-ce59b3f6-afa0-4b97-ab44-9d56db031f6f.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    },
+    "flame-f3": {
+      "path": "flame-f3.png",
+      "provenance": "generated_images/exec-289336ec-ee23-444e-8ac0-a92092020224.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    }
+  },
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "58ffa60ef1011160f2115471fccfc67b26c2cef4d94c6f2925be65ac0c036349"
+    },
+    {
+      "file": "flame-f0.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "dc920808549765e3bc7ffca4965df74d66d973602406a427fa605ebe9ab9e03d"
+    },
+    {
+      "file": "flame-f1.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "48ee19e64208bdc5ce375e8f53fa0990a945b8ca25f49b864735925bc4aaab32"
+    },
+    {
+      "file": "flame-f2.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "9b0861237118027c818419be478abb9f94dd5f421cde6d7513d406e15eb2e13b"
+    },
+    {
+      "file": "flame-f3.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "85afbcc469644a67fbe5bc4301092cd79aee154d2214b9e302970ae0446adb3f"
+    },
+    {
+      "file": "mast.png",
+      "width": 1607,
+      "height": 979,
+      "sha256": "3f3ed213f42631c5e4d0ec4e404a5e9cd9b5f835bed86e4bfe2f61c80218efa1"
+    },
+    {
+      "file": "mother.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "e215a94d55851d9fae038fb16583f99317d4ee0ebc2c8b0ea1e413001c532dfb"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "cb4556b985afcaf631644c531e25686ffd70e4edabf748558bba28371e9fe331"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "10a5c09ddf6a5418db7b317c04b26ffced7d489ef99d506914efec15f1a10f30"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "dfa31a893aaa26785b2db52d636e3f3c03a6b1c3503b0cdc770d726e087b9074"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "5fb9af205663dbb528af6648494c1b38b9a8f980e56a50a8826be81e23f60e64"
+    },
+    {
+      "file": "../../SharedHullV3/rear-mother.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "d9a719b7484613d28e10dda820f6b88c50bdf8d2adbfd41028899dd51744f8e0"
+    }
+  ],
+  "currentMast": {
+    "file": "mast-v4.png",
+    "ruid": "b491e3b3aeac435ab513532b8ab12f70",
+    "width": 1605,
+    "height": 980,
+    "sha256": "d0d17a4c6a076987a51ff30c7ded5b55be934558273b8dec89d57efab736d494",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only",
+    "provenance": "generated-a.json"
+  },
+  "currentSails": [
+    {
+      "file": "sail-f0.png",
+      "ruid": "9da08098971d45deb0e3b2b7e50564de",
+      "width": 1608,
+      "height": 978,
+      "sha256": "cb4556b985afcaf631644c531e25686ffd70e4edabf748558bba28371e9fe331",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f1.png",
+      "ruid": "8dcb96d41cc44090a6f069e4459129e7",
+      "width": 1608,
+      "height": 978,
+      "sha256": "10a5c09ddf6a5418db7b317c04b26ffced7d489ef99d506914efec15f1a10f30",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f2.png",
+      "ruid": "cf5ec3883fe744569c5ae2ceede59706",
+      "width": 1608,
+      "height": 978,
+      "sha256": "dfa31a893aaa26785b2db52d636e3f3c03a6b1c3503b0cdc770d726e087b9074",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f3.png",
+      "ruid": "16d882eb79494bd8b93f7457e05c842f",
+      "width": 1608,
+      "height": 978,
+      "sha256": "5fb9af205663dbb528af6648494c1b38b9a8f980e56a50a8826be81e23f60e64",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 1,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 17.155
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "currentStern": {
+    "file": "../../SharedHullV3/rear-mother.png",
+    "ruid": "09438dd47fef4d1e9b36304ec0028a22",
+    "width": 1608,
+    "height": 978,
+    "sha256": "d9a719b7484613d28e10dda820f6b88c50bdf8d2adbfd41028899dd51744f8e0",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  }
+}

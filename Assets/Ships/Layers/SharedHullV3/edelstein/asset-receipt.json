@@ -1,0 +1,39 @@
+{
+  "tool": "built-in image_gen",
+  "outputMime": "image/png",
+  "canvas": {
+    "width": 1608,
+    "height": 978
+  },
+  "copyMethod": "Node fs.copyFile only; no crop/resize/pixel edits",
+  "validation": "visual inspection only; dimensions read from PNG header; pixel-level overlay/alignment not tested",
+  "sourceMother": "Assets/Ships/Layers/SharedHullV3/rear-mother.png",
+  "styleSourceConvention": "Assets/Ships/Layers/FleetV2/<ship>/manifest.json had no currentStern; fallback stern.png used",
+  "resourceRegistration": {
+    "method": "mcp asset_create_account_resource_storage_item",
+    "metadataReadback": "asset_get_account_resource_metadata_bulk",
+    "category": "sprite",
+    "subcategory": "object"
+  },
+  "ship": "edelstein",
+  "generatedSource": "generated_images/exec-e617df64-7f5c-4c66-8bea-527b12efefe1.png",
+  "styleReference": "Assets/Ships/Layers/FleetV2/edelstein/stern.png",
+  "bytes": 722731,
+  "sha256": "539af1bc6519e315f05751fc7c2b030c7c33780a25a2385581ebe0fa577689e8",
+  "ruid": "8d0f10ba4cb34f4bb16f4e66be83ee9b",
+  "name": "GreatVoyage_ShipRear_Edelstein",
+  "description": "Great Voyage shared-hull rear layer, Edelstein charcoal steel and copper with cyan gear and engine details. Transparent PNG, 1608x978.",
+  "visualIssues": [
+    "未做逐像素疊圖比對；木板明暗與紋理僅目視判斷，可能有細微生成差異。"
+  ],
+  "prompt": "Use case: precise-object-edit\nAsset type: MapleStory Worlds transparent PNG ship rear sprite\nPrimary request: Apply the Edelstein industrial-engineering skin only to selected existing surfaces of Image 1.\nInput images: Image 1 is the exact geometry master. Image 2 is style reference only for dark metal, copper, cyan lights and small gear motifs.\nSubject: the same stern-only ship graphic.\nStyle/medium: retain Image 1's polished hand-painted sprite look.\nConstraints: exact 1608x978 canvas, transparency, silhouette, geometry and pixel placement. Preserve the entire brown wooden plank area below the far-side wall down to the bottom curved edge, including its wood color, plank lines, shading and outline. Edit only: inside face of the existing far/rear wall, recolored dark charcoal steel with subtle cyan inset panels and tiny gear marks; existing engine/coupling surfaces, using dark metal, copper and cyan glow details; existing two large fins, recolored dark teal steel with restrained cyan accents while keeping their exact original shapes. Do not alter any area outside these three regions.\nAvoid: any new geometry, objects or surface; no deck or hull edits; no front wall, near-side shell, lower hull trim, gold front rail, platform, box, cannon, mast, sail, rope, flame/exhaust, person, flag, scenery, text, watermark. Do not copy Image 2's boat contours, platform or components.",
+  "outputPath": "Assets/Ships/Layers/SharedHullV3/edelstein/rear.png",
+  "registeredMetadataReadback": {
+    "ruid": "8d0f10ba4cb34f4bb16f4e66be83ee9b",
+    "resourceType": "sprite",
+    "displayName": "GreatVoyage_ShipRear_Edelstein",
+    "subCategory": "object",
+    "version": "6ad8898c726e4cff9656a695",
+    "serverMd5": "c7b724065ac09e4d073ea0aec1317056"
+  }
+}

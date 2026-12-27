@@ -1,0 +1,204 @@
+{
+  "ships": [
+    {
+      "id": "small_sampan",
+      "key": "starter",
+      "name": "小風帆",
+      "hullRuid": "a1a7c69e35dd47e19312b877a3407e3a",
+      "x": 340,
+      "y": 556,
+      "front": "90ab86820946481da03cf9880f8c216b",
+      "engineX": 1430,
+      "engineY": 381
+    },
+    {
+      "id": "forest",
+      "key": "forest",
+      "name": "森芽號",
+      "hullRuid": "b5f6db5e931247ae8dda2998d88b22c7",
+      "x": 330,
+      "y": 611,
+      "front": "114e37b9d4ce4c44943cec46abf47a2e",
+      "engineX": 1410,
+      "engineY": 381
+    },
+    {
+      "id": "red",
+      "key": "red",
+      "name": "赤帆號",
+      "hullRuid": "812ae5f8d061475686b530b4221758b2",
+      "x": 385,
+      "y": 586,
+      "front": "86838173f97140d1911c35bac0cd9b4a",
+      "engineX": 1430,
+      "engineY": 381
+    },
+    {
+      "id": "gear",
+      "key": "gear",
+      "name": "齒輪號",
+      "hullRuid": "e3f9ed78cf9843eb8a89644917ab61f9",
+      "x": 340,
+      "y": 611,
+      "front": "4bbf5312bf874748b374af1598be7e5f",
+      "engineX": 1430,
+      "engineY": 455
+    },
+    {
+      "id": "merchant",
+      "key": "merchant",
+      "name": "行商號",
+      "hullRuid": "57c58a69edda4cbcb0a4d37d54343ba4",
+      "x": 300,
+      "y": 631,
+      "front": "7ee37e4f9ded46799b17416bd1c9867c",
+      "engineX": 1430,
+      "engineY": 436
+    },
+    {
+      "id": "sky",
+      "key": "sky",
+      "name": "星航號",
+      "hullRuid": "dab204cbdcee42a2b0ffd86e265e453d",
+      "front": "0bcd576014074af8a07577c97d648148",
+      "x": 350,
+      "y": 536,
+      "engineX": 1510,
+      "engineY": 341
+    },
+    {
+      "id": "maple",
+      "key": "maple",
+      "name": "蝸殼號",
+      "hullRuid": "4e5ffdf8586045538a5269155463cd56",
+      "front": "956938725e4d4727a49922de598e8b20",
+      "x": 350,
+      "y": 506,
+      "engineX": 1510,
+      "engineY": 286
+    },
+    {
+      "id": "lith",
+      "key": "lith",
+      "name": "緞帆號",
+      "hullRuid": "dec6b34416c64b30b0a963e8e9364211",
+      "front": "6e6a662740114e63a438497be867449a",
+      "x": 350,
+      "y": 536,
+      "engineX": 1510,
+      "engineY": 336
+    },
+    {
+      "id": "ereve",
+      "key": "ereve",
+      "name": "羽翼號",
+      "hullRuid": "dcc2126494f6419b958adf78cb4f349d",
+      "front": "28a420168ff64cd58c3c86f45eeac45d",
+      "x": 350,
+      "y": 536,
+      "engineX": 1540,
+      "engineY": 306
+    },
+    {
+      "id": "rien",
+      "key": "rien",
+      "name": "雪港號",
+      "hullRuid": "8407e67f151e42f287915f2e9f946417",
+      "front": "fd2d40ff7b2f41a5b7abdba7e0b50581",
+      "x": 350,
+      "y": 536,
+      "engineX": 1470,
+      "engineY": 306
+    },
+    {
+      "id": "leafre",
+      "key": "leafre",
+      "name": "飛翼號",
+      "hullRuid": "cda97a9749224c4e8a328dec4acc055d",
+      "front": "792898598202459a9086077d979deb03",
+      "x": 385,
+      "y": 511,
+      "engineX": 1530,
+      "engineY": 351
+    },
+    {
+      "id": "edelstein",
+      "key": "edelstein",
+      "name": "磁核號",
+      "hullRuid": "e95af32b8eeb4c74b4b27b7c7b4dbc85",
+      "front": "c80b0cda76724d589ec176fdbab6b0b9",
+      "x": 350,
+      "y": 566,
+      "engineX": 1520,
+      "engineY": 356
+    },
+    {
+      "id": "herbtown",
+      "key": "herbtown",
+      "name": "藥露號",
+      "hullRuid": "6ee265270f8647d9ac6bb4087e81791f",
+      "front": "598b7aab40a84b779104afc14cecf9b5",
+      "x": 350,
+      "y": 536,
+      "engineX": 1500,
+      "engineY": 351
+    },
+    {
+      "id": "aqua",
+      "key": "aqua",
+      "name": "潮尾號",
+      "hullRuid": "f092246666fd42448c63c43cbc1962ba",
+      "front": "e2f7611a286e46a3993ac5f1c668a704",
+      "x": 350,
+      "y": 536,
+      "engineX": 1500,
+      "engineY": 356
+    }
+  ],
+  "animations": [
+    {
+      "id": "gear-1",
+      "ruid": "7b8eefbe9d10415aa64426770ff29d26"
+    },
+    {
+      "id": "gear-2",
+      "ruid": "4a7e7443d936469f9595c84671d8ee98"
+    },
+    {
+      "id": "gear-3",
+      "ruid": "0d088190581e4cb0a42c493a4cdce719"
+    },
+    {
+      "id": "gear-4",
+      "ruid": "0dfc2d78744d420491ad5537a537b683"
+    },
+    {
+      "id": "engine-1",
+      "ruid": "2e83576329394a7095a4381e7e9f9e9a"
+    },
+    {
+      "id": "engine-2",
+      "ruid": "0f0a786f79b3422c8a1f042829a4d823"
+    },
+    {
+      "id": "engine-3",
+      "ruid": "c2a36c105ca044ff9a711eb7c897d754"
+    },
+    {
+      "id": "engine-4",
+      "ruid": "3bfe5b33dbb649c8a975d4c9e2cd2572"
+    }
+  ],
+  "animationRuids": {
+    "engine": [
+      "ac55175921384eea94f19e8ed2ab8622",
+      "48a43b8c6c824590ac4e66c729153fa2",
+      "313812596a09420798b300f51df4aff8",
+      "85cc3c0f52ac44b5939e20f1be27627f"
+    ],
+    "gear": [
+      "d2f09e02f0404d8aaa66230f40512b8a"
+    ]
+  },
+  "gearRotationDegreesPerSecond": -36
+}

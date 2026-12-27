@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "coordinateConvention": "PNG pixel coordinates, origin at top-left, x right, y down; transforms map each frame's own canvas pixels to that vessel's sail-f0 canvas pixels.",
+  "method": "Visual estimates from full-image viewing. Two left-side mast/boom attachment landmarks only; right leech/tips intentionally excluded because they are animated. Per-frame native PNG dimensions are recorded. This is an estimated axis-aligned scale+translation fit through the two landmarks, not a pixel-perfect registration.",
+  "ships": {
+    "forest": {
+      "frames": [
+        {
+          "frame": 0,
+          "file": "sail-f0.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 978
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 564,
+              "y": 163
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 617,
+              "y": 774
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.000000 * x + 0.000",
+            "yPrime": "1.000000 * y + 0.000",
+            "coefficients": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 1,
+          "file": "sail-f1.png",
+          "imageSize": {
+            "width": 1608,
+            "height": 978
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 562,
+              "y": 163
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 617,
+              "y": 776
+            }
+          },
+          "transformToF0": {
+            "xPrime": "0.963636 * x + 22.436",
+            "yPrime": "0.996737 * y + 0.532",
+            "coefficients": {
+              "a": 0.9636363636363636,
+              "b": 22.436363636363694,
+              "c": 0.9967373572593801,
+              "d": 0.531810766721037
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 2,
+          "file": "sail-f2.png",
+          "imageSize": {
+            "width": 1608,
+            "height": 978
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 562,
+              "y": 161
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 617,
+              "y": 774
+            }
+          },
+          "transformToF0": {
+            "xPrime": "0.963636 * x + 22.436",
+            "yPrime": "0.996737 * y + 2.525",
+            "coefficients": {
+              "a": 0.9636363636363636,
+              "b": 22.436363636363694,
+              "c": 0.9967373572593801,
+              "d": 2.5252854812398198
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 3,
+          "file": "sail-f3.png",
+          "imageSize": {
+            "width": 1608,
+            "height": 978
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 561,
+              "y": 161
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 617,
+              "y": 776
+            }
+          },
+          "transformToF0": {
+            "xPrime": "0.946429 * x + 33.054",
+            "yPrime": "0.993496 * y + 3.047",
+            "coefficients": {
+              "a": 0.9464285714285714,
+              "b": 33.053571428571445,
+              "c": 0.9934959349593496,
+              "d": 3.047154471544701
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        }
+      ],
+      "visualQA": "Left edge anchors are visually stable; most motion occurs at right leech, so two-point correction should not suppress intended flutter."
+    },
+    "red": {
+      "frames": [
+        {
+          "frame": 0,
+          "file": "sail-f0.png",
+          "imageSize": {
+            "width": 1610,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 629,
+              "y": 159
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 615,
+              "y": 720
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.000000 * x + 0.000",
+            "yPrime": "1.000000 * y + 0.000",
+            "coefficients": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 1,
+          "file": "sail-f1.png",
+          "imageSize": {
+            "width": 1610,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 628,
+              "y": 155
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 615,
+              "y": 723
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.076923 * x + -47.308",
+            "yPrime": "0.987676 * y + 5.910",
+            "coefficients": {
+              "a": 1.0769230769230769,
+              "b": -47.307692307692264,
+              "c": 0.9876760563380281,
+              "d": 5.910211267605632
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 2,
+          "file": "sail-f2.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 625,
+              "y": 156
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 612,
+              "y": 723
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.076923 * x + -44.077",
+            "yPrime": "0.989418 * y + 4.651",
+            "coefficients": {
+              "a": 1.0769230769230769,
+              "b": -44.076923076923094,
+              "c": 0.9894179894179894,
+              "d": 4.650793650793645
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 3,
+          "file": "sail-f3.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 627,
+              "y": 152
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 612,
+              "y": 720
+            }
+          },
+          "transformToF0": {
+            "xPrime": "0.933333 * x + 43.800",
+            "yPrime": "0.987676 * y + 8.873",
+            "coefficients": {
+              "a": 0.9333333333333333,
+              "b": 43.799999999999955,
+              "c": 0.9876760563380281,
+              "d": 8.873239436619713
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        }
+      ],
+      "visualQA": "Left mast-side corners stay close; right paired dragon-wing tips change visibly between frames and should remain free to animate."
+    },
+    "merchant": {
+      "frames": [
+        {
+          "frame": 0,
+          "file": "sail-f0.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 578,
+              "y": 128
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 739,
+              "y": 743
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.000000 * x + 0.000",
+            "yPrime": "1.000000 * y + 0.000",
+            "coefficients": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 1,
+          "file": "sail-f1.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 577,
+              "y": 126
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 743,
+              "y": 742
+            }
+          },
+          "transformToF0": {
+            "xPrime": "0.969880 * x + 18.380",
+            "yPrime": "0.998377 * y + 2.205",
+            "coefficients": {
+              "a": 0.9698795180722891,
+              "b": 18.379518072289216,
+              "c": 0.9983766233766234,
+              "d": 2.2045454545454533
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 2,
+          "file": "sail-f2.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 577,
+              "y": 127
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 739,
+              "y": 749
+            }
+          },
+          "transformToF0": {
+            "xPrime": "0.993827 * x + 4.562",
+            "yPrime": "0.988746 * y + 2.429",
+            "coefficients": {
+              "a": 0.9938271604938271,
+              "b": 4.5617283950617775,
+              "c": 0.9887459807073955,
+              "d": 2.4292604501607684
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 3,
+          "file": "sail-f3.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 575,
+              "y": 125
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 740,
+              "y": 750
+            }
+          },
+          "transformToF0": {
+            "xPrime": "0.975758 * x + 16.939",
+            "yPrime": "0.984000 * y + 5.000",
+            "coefficients": {
+              "a": 0.9757575757575757,
+              "b": 16.939393939393995,
+              "c": 0.984,
+              "d": 5
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        }
+      ],
+      "visualQA": "Wide asymmetric canopy has a slanted leading edge and tassel fringe; selected anchors are the top-left apex and lower-left sail-body corner above the fringe. Frame deformation is more than rigid movement, so the affine is approximate."
+    },
+    "sky": {
+      "frames": [
+        {
+          "frame": 0,
+          "file": "sail-f0.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 335,
+              "y": 75
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 335,
+              "y": 742
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.000000 * x + 0.000",
+            "yPrime": "1.000000 * y + 0.000",
+            "coefficients": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 1,
+          "file": "sail-f1.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 335,
+              "y": 72
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 335,
+              "y": 742
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.000000 * x + 0.000",
+            "yPrime": "0.995522 * y + 3.322",
+            "coefficients": {
+              "a": 1,
+              "b": 0,
+              "c": 0.9955223880597015,
+              "d": 3.3223880597014954
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 2,
+          "file": "sail-f2.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 334,
+              "y": 73
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 334,
+              "y": 742
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.000000 * x + 1.000",
+            "yPrime": "0.997010 * y + 2.218",
+            "coefficients": {
+              "a": 1,
+              "b": 1,
+              "c": 0.9970104633781763,
+              "d": 2.218236173393123
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        },
+        {
+          "frame": 3,
+          "file": "sail-f3.png",
+          "imageSize": {
+            "width": 1609,
+            "height": 977
+          },
+          "landmarksEstimatePx": {
+            "upperLeftMastAttachment": {
+              "x": 333,
+              "y": 71
+            },
+            "lowerLeftBoomAttachment": {
+              "x": 333,
+              "y": 742
+            }
+          },
+          "transformToF0": {
+            "xPrime": "1.000000 * x + 2.000",
+            "yPrime": "0.994039 * y + 4.423",
+            "coefficients": {
+              "a": 1,
+              "b": 2,
+              "c": 0.9940387481371088,
+              "d": 4.42324888226527
+            },
+            "fit": "two landmark exact fit (estimated inputs)"
+          }
+        }
+      ],
+      "visualQA": "Leading edge is nearly vertical, so x-scale cannot be inferred reliably from the two anchors; use a=1 and x translation only, while y-scale/translation aligns the top and lower-left edge."
+    }
+  }
+}

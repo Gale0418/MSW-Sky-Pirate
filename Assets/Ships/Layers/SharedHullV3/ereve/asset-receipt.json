@@ -1,0 +1,37 @@
+{
+  "tool": "built-in image_gen",
+  "outputMime": "image/png",
+  "canvas": {
+    "width": 1608,
+    "height": 978
+  },
+  "copyMethod": "Node fs.copyFile only; no crop/resize/pixel edits",
+  "validation": "visual inspection only; dimensions read from PNG header; pixel-level overlay/alignment not tested",
+  "resourceRegistration": {
+    "method": "mcp asset_create_account_resource_storage_item; subsequent updates via asset_update_resource_storage_data",
+    "metadataReadback": "asset_get_account_resource_metadata_bulk",
+    "category": "sprite",
+    "subcategory": "object"
+  },
+  "ship": "ereve",
+  "file": "rear.png",
+  "generatedSource": "generated_images/exec-3845264f-6335-413c-9f88-583332df77b1.png",
+  "styleReference": "Assets/Ships/Layers/FleetV2/ereve/stern.png",
+  "bytes": 733639,
+  "sha256": "a5311e6ce48389d92a08046b079b29e4ea67517196512d20f3619e364aed1e0e",
+  "ruid": "458ab6d0de0d47c38db2ac1df94639ac",
+  "visualIssues": [
+    "未做逐像素疊圖比對；木板明暗與紋理僅目視判斷，可能有細微生成差異。"
+  ],
+  "prompt": "Use case: precise-object-edit\nAsset type: MapleStory Worlds transparent ship rear layer\nPrimary request: Apply the Ereve skin only to selected existing surfaces of Image 1.\nInput images: Image 1 is the locked base and geometry master. Image 2 is style reference only for ivory, silver, feather, and restrained blue-gold heraldic motifs.\nSubject: Image 1's stern-only boat sprite.\nStyle/medium: preserve the original polished hand-painted sprite.\nConstraints: Preserve Image 1's exact 1608x978 canvas, alpha, silhouette, geometry, pixel positions, and shading. The entire wood-plank deck/hull area below the far-side wall, including the full broad wooden field down to its bottom curved edge, must remain visually identical in color, texture, and shape to Image 1. Do not recolor or decorate that area. Do not change the bottom outline. The ONLY editable regions are: (1) the inside face of the existing far-side rear wall/rail, recolored ivory and silver with small blue-gold feather emblems painted flat within the existing face; (2) existing engine/coupling surfaces, recolored silver/blue with small gold accents; (3) existing two large fins, recolored ivory/silver with subtle sky-blue feather pattern while exactly retaining their original shapes. Keep every gold frame edge and connector position unchanged.\nAvoid: any new geometry or added surface; no front wall, outer/near-side shell, lower hull trim, gold front rail, platform, box, cannon, mast, sail, rope, flame/exhaust, person, flag, scenery, text, watermark. Do not borrow Image 2 geometry.",
+  "sourceMother": "Assets/Ships/Layers/SharedHullV3/rear-mother.png",
+  "outputPath": "Assets/Ships/Layers/SharedHullV3/ereve/rear.png",
+  "registeredMetadataReadback": {
+    "ruid": "458ab6d0de0d47c38db2ac1df94639ac",
+    "resourceType": "sprite",
+    "displayName": "GreatVoyage_ShipRear_Ereve",
+    "subCategory": "object",
+    "version": "6ad888834d4cb431f4324a75",
+    "serverMd5": "dcb48a464bd36579fe22e932727ae282"
+  }
+}

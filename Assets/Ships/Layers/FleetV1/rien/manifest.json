@@ -1,0 +1,136 @@
+{
+  "shipId": "rien",
+  "shipName": "Rien Snow Harbor winter airship",
+  "status": "native_verified",
+  "outputDirectory": "Assets/Ships/Layers/FleetV1/rien",
+  "rawGenerationSource": "Builtin image_gen returned inline data:image/png;base64; no local raw-output path was returned. PNG bytes were saved without pixel processing.",
+  "references": [
+    "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+    "Assets/Ships/rien-unarmed-v2.png"
+  ],
+  "qaNotes": [
+    "Rear/mast animation frames visually retain rigid geometry; exhaust and cloth/pennant vary only. Composite short forward mast is planted mid-deck, behind bow platform; cross-layer QA pending.",
+    "Generator canvas dimensions recorded per file; no resize or pixel edits."
+  ],
+  "assets": [
+    {
+      "file": "rear-f0.png",
+      "prompt": "Generate Rien snow-harbor rear/body layer on approved geometry: open deck and aft plank wall, integrated raised bow platform at left, gold deck machinery and ice-wing engine at right; blue-cyan broken white-hot wake. Brown winter wood, ice-blue/silver trim, restrained Muru-fur fittings. No mast/sails/characters/text.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 784853,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f1.png",
+      "prompt": "Edit rear f0; preserve all ship geometry/position; change only exhaust to slightly longer narrow blue-cyan wake, broken white core and few ice-bright right-trailing particles.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 774119,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f2.png",
+      "prompt": "Edit rear f0; preserve all parts fixed; change only exhaust to short stronger cyan pulse with concentrated white-hot segments and a few bright ice motes by nozzle.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 761110,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f3.png",
+      "prompt": "Edit rear f0; preserve all ship geometry fixed; change only wake to shortened softened blue-cyan tail and few fading white-blue motes.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 780178,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f0.png",
+      "prompt": "Generate independent Rien two-mast layer on approved geometry: shorter left forward mast, taller right main mast, full poles and rigging; white Muru-fur-edged cream felt sails, navy snowflake pennant, ice-blue fittings. No hull/deck/engine.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 612711,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f1.png",
+      "prompt": "Edit mast f0; preserve all rigid masts/rigging; only gentle rightward ripple of felt sails and snowflake pennant; fur edge attached.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 608220,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f2.png",
+      "prompt": "Edit mast f0; preserve all rigid masts/rigging; only one slightly stronger rightward gust/fold in felt sails and small pennant flutter.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 615932,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f3.png",
+      "prompt": "Edit mast f0; preserve all rigid masts/rigging; ease gust, shallow cloth fold and pennant settling, same sail bounds and fur edge.",
+      "width": 1609,
+      "height": 977,
+      "bytes": 600595,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "thumbnail.png",
+      "prompt": "Image-tool composite of rear/body f0, mast/sail f0 and front shell. Full small Rien ship left-bow/right-ice-engine, align sails over open deck and near hull in front. Short forward mast planted in low central deck behind raised bow platform, lower portion obscured by shell; fixed mast spacing. Transparent canvas, no people/turret/text.",
+      "width": 1608,
+      "height": 978,
+      "bytes": 1206610,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "front.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent MSW front hull layer. Sole image reference: Image 1. Copy its exact hull outline, scale, camera and placement. Recolor only to Rien snow harbor: ice-blue and white boards, compact soft seal-fur trim following the top gunwale strictly inside the reference outline, cool blue rope knots. Canvas 1572x1001. Entire ship content x=30..1085 only. Area x=1090..1571 must be fully transparent, empty, no pixels. Preserve reference scale; do not enlarge, crop, shift, recenter or stretch. Transparent beyond hull. Front shell only; no deck/mast/sail/rigging/engine/exhaust/cannon/person/text/shadow. No fur, rope, ornament or accessory beyond the exact reference silhouette.",
+      "width": 1572,
+      "height": 1001,
+      "bytes": 451837,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-4753026a-26d5-4f82-8834-ad799184b000.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "geometryReference": "Assets/Ships/Layers/EreveReview/front-shell-v2.png (sole image reference)",
+      "replaces": "front.png",
+      "previousAsset": {
+        "file": "front.png",
+        "prompt": "Generate only Rien near-side low curved hull shell on approved footprint, brown planks, ice-blue/silver gunwale, snow caps, small Muru-fur trim, rope ties and pale blue gem; everything above transparent; no deck/mast/engine.",
+        "width": 1608,
+        "height": 978,
+        "bytes": 613071,
+        "status": "superseded_by_authorized_redraw",
+        "reason": "Overwide hull content risked covering the dedicated right-side engine region; original was replaced per parent authorization."
+      },
+      "qa": {
+        "alpha128BoundsX": [
+          29,
+          1084
+        ],
+        "alphaRightEdge": 0,
+        "nonzeroAlphaPixelsAtX1090Plus": 13,
+        "maxAlphaAtX1090Plus": 1,
+        "visualReview": "Clean isolated near-side hull shell; engine-side canvas kept visually empty. Very-low-alpha edge residue may occur beyond x=1090 and is recorded without pixel editing."
+      },
+      "sha256": "1bf68a673918537aa666e833c1dbab277e8c6294f42bda1e26ef2442cc1a405c"
+    }
+  ],
+  "updatedAt": "2026-10-20",
+  "frontLayerStatus": "redrawn_generated_pending_QA",
+  "frontLayerRetirementNote": "Previous front.png replacement authorized by parent; pending re-upload of new front to update four-slot front reference. Previous front RUID is for parent cleanup.",
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/rien.png"
+}

@@ -1,0 +1,233 @@
+@Component
+script GVShipDetailAnimation extends Component
+
+	property Entity hullEntity = nil
+	property number frameSeconds = 0.15
+	property number frameElapsed = 0
+	property number widthPixels = 200
+	property number layerOffset = 1
+	property integer frameIndex = 1
+	property boolean mirrorWithHull = true
+	property boolean ready = false
+
+	@ExecSpace("ClientOnly")
+	method void Configure(Entity hull, table definition)
+		-- Start a fresh async load generation so stale callbacks cannot replace this ship's frames.
+		self._T.generation = (self._T.generation or 0) + 1
+		local generation = self._T.generation
+		self.ready = false
+		self._T.hullLost = false
+		self.frameElapsed = 0
+		self.frameIndex = 1
+		self._T.frameApplied = false
+		self._T.rotationAngle = 0
+		self._T.rotationSpeed = definition ~= nil and definition.rotationSpeed or 0
+		self.hullEntity = hull
+		self._T.frames = nil
+		self._T.frameSprites = nil
+		self._T.hullSprite = nil
+		self._T.socket = nil
+		self._T.canvasPixels = definition ~= nil and definition.canvasPixels or nil
+		self._T.canvasScaleX = definition ~= nil and (definition.canvasScaleX or definition.canvasScale) or 1
+		self._T.canvasScaleY = definition ~= nil and (definition.canvasScaleY or definition.canvasScale) or 1
+		if not isvalid(hull) or definition == nil or definition.frames == nil or #definition.frames ~= 4 then
+			log_warning("[GVShipDetailAnimation] Configure requires a valid hull and exactly four frames")
+			return
+		end
+		local hullRenderer = hull.SpriteRendererComponent
+		local overlayRenderer = self.Entity.SpriteRendererComponent
+		if hullRenderer == nil or overlayRenderer == nil or hullRenderer.SpriteRUID == "" then
+			log_warning("[GVShipDetailAnimation] Configure missing hull or overlay SpriteRenderer")
+			return
+		end
+		local frames = {}
+		local resources = { hullRenderer.SpriteRUID }
+		for i = 1, 4 do
+			local ruid = definition.frames[i]
+			if type(ruid) ~= "string" or ruid == "" then
+				log_warning("[GVShipDetailAnimation] Configure has an empty frame RUID")
+				return
+			end
+			frames[i] = ruid
+			table.insert(resources, ruid)
+		end
+		local socket = definition.socket
+		if socket == nil or definition.widthPixels == nil or definition.widthPixels <= 0 then
+			log_warning("[GVShipDetailAnimation] Configure requires socket and positive widthPixels")
+			return
+		end
+		self._T.frames = frames
+		self._T.socket = Vector2(socket.x, socket.y)
+		self.widthPixels = definition.widthPixels
+		self.frameSeconds = math.max(0.01, definition.frameSeconds or 0.15)
+		self.layerOffset = definition.order or 0
+		self.mirrorWithHull = definition.mirrorWithHull == true
+		_ResourceService:PreloadAsync(resources, function(statuses)
+			self:OnPreloadComplete(generation)
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnPreloadComplete(integer generation)
+		-- Snapshot one immutable Configure generation before any sprite load can yield.
+		if not isvalid(self) or not isvalid(self.Entity) then return end
+		local hullEntity = self.hullEntity
+		local frames = self._T.frames
+		if generation ~= self._T.generation or not isvalid(hullEntity) or frames == nil then return end
+		local hullRenderer = hullEntity.SpriteRendererComponent
+		if hullRenderer == nil then return end
+		local hullRuid = hullRenderer.SpriteRUID
+		if hullRuid == "" then return end
+		local hullSprite = _ResourceService:LoadSpriteAndWait(hullRuid)
+		if not self:IsLoadGenerationCurrent(generation, hullEntity, frames, hullRuid) then return end
+		if hullSprite == nil or hullSprite.Width <= 0 or hullSprite.PixelPerUnit <= 0 then
+			log_warning("[GVShipDetailAnimation] failed to load hull sprite metadata")
+			return
+		end
+		local sprites = {}
+		for i = 1, 4 do
+			local frameRuid = frames[i]
+			local sprite = _ResourceService:LoadSpriteAndWait(frameRuid)
+			if not self:IsLoadGenerationCurrent(generation, hullEntity, frames, hullRuid) then return end
+			if sprite == nil or sprite.Width <= 0 or sprite.PixelPerUnit <= 0 then
+				log_warning("[GVShipDetailAnimation] failed to load frame metadata index=" .. tostring(i))
+				return
+			end
+			sprites[i] = sprite
+		end
+		if not self:IsLoadGenerationCurrent(generation, hullEntity, frames, hullRuid) then return end
+		self._T.hullSprite = hullSprite
+		self._T.frameSprites = sprites
+		if self._T.canvasPixels ~= nil then
+			self._T.frameScaleX = self.widthPixels * sprites[1].PixelPerUnit / (100 * sprites[1].Width)
+			self._T.frameScaleY = self.widthPixels * sprites[1].PixelPerUnit / (100 * sprites[1].Width)
+		else
+			self._T.frameScaleX = self.widthPixels * sprites[1].PixelPerUnit * self._T.canvasScaleX / (hullSprite.PixelPerUnit * sprites[1].Width)
+			self._T.frameScaleY = self.widthPixels * sprites[1].PixelPerUnit * self._T.canvasScaleY / (hullSprite.PixelPerUnit * sprites[1].Width)
+		end
+		self._T.frameScale = self._T.frameScaleX
+		self.ready = true
+		self._T.hullLost = false
+		local overlayRenderer = self.Entity.SpriteRendererComponent
+		if overlayRenderer ~= nil then overlayRenderer.Enable = true end
+		self:ApplyFrame(1)
+		self:SyncOverlayTransform()
+		log("[VRF] ship detail animation ready frameCount=4")
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsLoadGenerationCurrent(integer generation, Entity hullEntity, table frames, string hullRuid)
+		-- Check every value that may have changed while LoadSpriteAndWait yielded.
+		if not isvalid(self) or not isvalid(self.Entity) then return false end
+		if generation ~= self._T.generation or self.hullEntity ~= hullEntity or self._T.frames ~= frames then return false end
+		if not isvalid(hullEntity) then return false end
+		local renderer = hullEntity.SpriteRendererComponent
+		return renderer ~= nil and renderer.SpriteRUID == hullRuid
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- Advance the four-frame loop and track the hull transform without moving the hull itself.
+		if self.ready == false then return end
+		if not isvalid(self.hullEntity) then
+			if self._T.hullLost ~= true then
+				self._T.generation = (self._T.generation or 0) + 1
+				self._T.hullLost = true
+				self.ready = false
+				local renderer = self.Entity.SpriteRendererComponent
+				if renderer ~= nil then renderer.Enable = false end
+			end
+			return
+		end
+		self._T.rotationAngle = ((self._T.rotationAngle or 0) + (self._T.rotationSpeed or 0) * delta) % 360
+		self.frameElapsed = self.frameElapsed + delta
+		if self.frameElapsed >= self.frameSeconds then
+			local steps = math.floor(self.frameElapsed / self.frameSeconds)
+			self.frameElapsed = self.frameElapsed % self.frameSeconds
+			local nextIndex = (self.frameIndex - 1 + steps) % 4 + 1
+			self:ApplyFrame(nextIndex)
+		end
+		self:SyncOverlayTransform()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyFrame(integer index)
+		-- Change SpriteRUID only when the selected animation frame changes.
+		if index == self.frameIndex and self._T.frameApplied == true then return end
+		local renderer = self.Entity.SpriteRendererComponent
+		if renderer == nil or self._T.frames == nil then return end
+		self.frameIndex = index
+		renderer.SpriteRUID = self._T.frames[index]
+		self._T.frameApplied = true
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncOverlayTransform()
+		-- Place the overlay geometry center on the hull's pixel socket, compensating each sprite pivot.
+		if not isvalid(self.hullEntity) or self._T.hullSprite == nil or self._T.frameSprites == nil then return end
+		local hullTransform = self.hullEntity.TransformComponent
+		local overlayTransform = self.Entity.TransformComponent
+		local hullRenderer = self.hullEntity.SpriteRendererComponent
+		local overlayRenderer = self.Entity.SpriteRendererComponent
+		local socket = self._T.socket
+		local frame = self._T.frameSprites[self.frameIndex]
+		if hullTransform == nil or overlayTransform == nil or hullRenderer == nil or overlayRenderer == nil or socket == nil or frame == nil then return end
+		local hullSprite = self._T.hullSprite
+		local hullPivot = hullSprite.PivotPixel
+		local hullPpu = hullSprite.PixelPerUnit
+		if hullPpu <= 0 then return end
+		local socketX = socket.x
+		local socketOriginX = hullPivot.x
+		local socketOriginY = hullPivot.y
+		if self._T.canvasPixels ~= nil then
+			socketOriginX = self._T.canvasPixels.x * 0.5
+			socketOriginY = self._T.canvasPixels.y * 0.5
+		end
+		if self.mirrorWithHull and hullRenderer.FlipX then socketX = 2 * socketOriginX - socketX end
+		local socketLocal = nil
+		if self._T.canvasPixels ~= nil then
+			socketLocal = Vector3((socketX - socketOriginX) / 100, (socket.y - socketOriginY) / 100, 0)
+		else
+			local canvasScaleX = self._T.canvasScaleX or 1
+			local canvasScaleY = self._T.canvasScaleY or 1
+			socketLocal = Vector3((socketX - socketOriginX) / hullPpu * canvasScaleX, (socket.y - socketOriginY) / hullPpu * canvasScaleY, 0)
+		end
+		local socketWorld = hullTransform:ToWorldPoint(socketLocal)
+		local pivot = frame.PivotPixel
+		local framePpu = frame.PixelPerUnit
+		if framePpu <= 0 then return end
+		local frameScaleX = self._T.frameScaleX or self._T.frameScale
+		local frameScaleY = self._T.frameScaleY or self._T.frameScale
+		if frameScaleX == nil or frameScaleY == nil or frameScaleX <= 0 or frameScaleY <= 0 then return end
+		local flipSign = 1
+		if self.mirrorWithHull and hullRenderer.FlipX then flipSign = -1 end
+		local offsetX = (pivot.x - frame.Width * 0.5) / framePpu * frameScaleX * hullTransform.Scale.x * flipSign
+		local offsetY = (pivot.y - frame.Height * 0.5) / framePpu * frameScaleY * hullTransform.Scale.y
+		local spin = (self._T.rotationAngle or 0) * flipSign
+		local angle = math.rad(hullTransform.WorldZRotation + spin)
+		local rotatedOffset = Vector3(offsetX * math.cos(angle) - offsetY * math.sin(angle), offsetX * math.sin(angle) + offsetY * math.cos(angle), 0)
+		local centerAlignedPosition = socketWorld + rotatedOffset
+		overlayTransform.WorldPosition = centerAlignedPosition
+		overlayTransform.WorldRotation = hullTransform.WorldRotation + Vector3(0, 0, spin)
+		overlayTransform.Scale = Vector3(hullTransform.Scale.x * frameScaleX, hullTransform.Scale.y * frameScaleY, hullTransform.Scale.z)
+		overlayRenderer.FlipX = self.mirrorWithHull and hullRenderer.FlipX
+		overlayRenderer.FlipY = hullRenderer.FlipY
+		overlayRenderer.SortingLayer = hullRenderer.SortingLayer
+		overlayRenderer.OrderInLayer = hullRenderer.OrderInLayer + self.layerOffset
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- Invalidate pending preload callbacks and clear only this component's cached state.
+		self._T.generation = (self._T.generation or 0) + 1
+		local renderer = self.Entity.SpriteRendererComponent
+		if renderer ~= nil then renderer.Enable = false end
+		self.hullEntity = nil
+		self.ready = false
+		self.frameElapsed = 0
+		self._T.frames = nil
+		self._T.frameSprites = nil
+		self._T.hullSprite = nil
+		self._T.socket = nil
+	end
+end

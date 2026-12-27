@@ -1,0 +1,355 @@
+{
+  "method": "Read-only alpha128 anchors plus native registration. Engine outlet preserved; wood bottom tucked to860 mother raw so foreground shell occludes rear belly. Runtime acceptance required.",
+  "target": {
+    "size": [
+      1608,
+      978
+    ],
+    "leftDeck": 111,
+    "engineRight": 1311,
+    "engineCenterY": 691.5,
+    "floorBottom": 860,
+    "plateauY": [
+      675,
+      708
+    ]
+  },
+  "fits": {
+    "small_sampan": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 111,
+        "engineRight": 1311,
+        "engineCenterY": 691.5,
+        "floorBottom": 888,
+        "plateauY": [
+          675,
+          708
+        ]
+      },
+      "scale": [
+        1,
+        0.8575063613231553
+      ],
+      "offset": [
+        0,
+        -1.0961694687709767
+      ]
+    },
+    "forest": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 110,
+        "engineRight": 1312,
+        "engineCenterY": 691.5,
+        "floorBottom": 889,
+        "plateauY": [
+          672,
+          711
+        ]
+      },
+      "scale": [
+        0.9983361064891847,
+        0.8531645569620254
+      ],
+      "offset": [
+        -0.0017244890356867982,
+        -1.1295699308845233
+      ]
+    },
+    "red": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 111,
+        "engineRight": 1341,
+        "engineCenterY": 697.5,
+        "floorBottom": 897,
+        "plateauY": [
+          677,
+          718
+        ]
+      },
+      "scale": [
+        0.975609756097561,
+        0.8446115288220551
+      ],
+      "offset": [
+        -0.18836548962504573,
+        -1.1389898058028507
+      ]
+    },
+    "gear": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 110,
+        "engineRight": 1312,
+        "engineCenterY": 691.5,
+        "floorBottom": 890,
+        "plateauY": [
+          672,
+          711
+        ]
+      },
+      "scale": [
+        0.9983361064891847,
+        0.8488664987405542
+      ],
+      "offset": [
+        -0.0017244890356867982,
+        -1.1626338644125418
+      ]
+    },
+    "merchant": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 109,
+        "engineRight": 1309,
+        "engineCenterY": 691.5,
+        "floorBottom": 889,
+        "plateauY": [
+          672,
+          711
+        ]
+      },
+      "scale": [
+        1,
+        0.8531645569620254
+      ],
+      "offset": [
+        0.02228855721393035,
+        -1.1295699308845233
+      ]
+    },
+    "sky": {
+      "sourceAnchors": {
+        "size": [
+          1607,
+          979
+        ],
+        "leftDeck": 88,
+        "engineRight": 1447,
+        "engineCenterY": 695,
+        "floorBottom": 911,
+        "plateauY": [
+          671,
+          719
+        ]
+      },
+      "scale": [
+        0.8824530767794582,
+        0.780890233280315
+      ],
+      "offset": [
+        -0.6821626964515167,
+        -1.6613209119139591
+      ]
+    },
+    "maple": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 50,
+        "engineRight": 1501,
+        "engineCenterY": 646,
+        "floorBottom": 889,
+        "plateauY": [
+          625,
+          667
+        ]
+      },
+      "scale": [
+        0.8270158511371468,
+        0.6934156378600823
+      ],
+      "offset": [
+        -0.7737478013104702,
+        -2.7094704065574318
+      ]
+    },
+    "lith": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 117,
+        "engineRight": 1378,
+        "engineCenterY": 660.5,
+        "floorBottom": 866,
+        "plateauY": [
+          638,
+          683
+        ]
+      },
+      "scale": [
+        0.9516256938937351,
+        0.8199513381995134
+      ],
+      "offset": [
+        -0.43722513522790524,
+        -1.6678454962956337
+      ]
+    },
+    "ereve": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 111,
+        "engineRight": 1320,
+        "engineCenterY": 693.5,
+        "floorBottom": 888,
+        "plateauY": [
+          671,
+          716
+        ]
+      },
+      "scale": [
+        0.9925558312655088,
+        0.8663239074550129
+      ],
+      "offset": [
+        -0.05749120402947904,
+        -1.0090629320632316
+      ]
+    },
+    "rien": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 86,
+        "engineRight": 1390,
+        "engineCenterY": 687,
+        "floorBottom": 896,
+        "plateauY": [
+          662,
+          712
+        ]
+      },
+      "scale": [
+        0.9202453987730062,
+        0.8062200956937801
+      ],
+      "offset": [
+        -0.35955681714128723,
+        -1.5310629054510223
+      ]
+    },
+    "leafre": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 80,
+        "engineRight": 1396,
+        "engineCenterY": 682.5,
+        "floorBottom": 897,
+        "plateauY": [
+          660,
+          705
+        ]
+      },
+      "scale": [
+        0.9118541033434651,
+        0.7855477855477856
+      ],
+      "offset": [
+        -0.36572880279453784,
+        -1.7283807399144826
+      ]
+    },
+    "edelstein": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 110,
+        "engineRight": 1326,
+        "engineCenterY": 692,
+        "floorBottom": 889,
+        "plateauY": [
+          671,
+          713
+        ]
+      },
+      "scale": [
+        0.9868421052631577,
+        0.8553299492385787
+      ],
+      "offset": [
+        -0.09062058130400766,
+        -1.1081544226796638
+      ]
+    },
+    "herbtown": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 107,
+        "engineRight": 1394,
+        "engineCenterY": 663.5,
+        "floorBottom": 876,
+        "plateauY": [
+          643,
+          684
+        ]
+      },
+      "scale": [
+        0.9324009324009325,
+        0.7929411764705884
+      ],
+      "offset": [
+        -0.4805028470700107,
+        -1.8398494887525565
+      ]
+    },
+    "aqua": {
+      "sourceAnchors": {
+        "size": [
+          1608,
+          978
+        ],
+        "leftDeck": 97,
+        "engineRight": 1362,
+        "engineCenterY": 681.5,
+        "floorBottom": 887,
+        "plateauY": [
+          660,
+          703
+        ]
+      },
+      "scale": [
+        0.9486166007905138,
+        0.8199513381995134
+      ],
+      "offset": [
+        -0.24883015751283144,
+        -1.4762887664880415
+      ]
+    }
+  }
+}

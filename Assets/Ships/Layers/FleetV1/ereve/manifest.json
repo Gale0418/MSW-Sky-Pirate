@@ -1,0 +1,82 @@
+{
+  "id": "ereve",
+  "status": "native_verified",
+  "approvedFrame0": true,
+  "files": [
+    {
+      "file": "rear-f1.png",
+      "prompt": "Use case: precise-object-edit. Exact input is approved rear-body animation FRAME0 of an ivory/cyan/gold left-facing airship. Output animation FRAME1 ONLY. Preserve FULL1608x978 transparent canvas, every rigid pixel location, small solid raised bow platform, perfectly straight far gunwale, wood deck, gold stern machinery blocks, engine nozzle and fins. NO front near hull, NO masts/sail/cannon/people. Change ONLY the blue-cyan engine exhaust to the next pulse phase: slightly compressed inner white core, bright small connected white fragments flow RIGHT away from fixed nozzle, cyan outer glow with tiny bright particles. Keep exhaust outer envelope and nozzle junction stable within a few pixels; no entire-tail swelling. No new structures. Exact same image alignment, don't crop/recenter/zoom. Truly transparent background. Ship body is absolutely frozen; only exhaust flows.",
+      "source": "generated_images/exec-864e4999-fea8-4426-96f0-8aabc635753a.png",
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "file": "mast-f1.png",
+      "prompt": "Use case: precise-object-edit. Exact input is approved isolated ivory/gold airship rigging animation FRAME0. Output FRAME1 ONLY, full1610x977 transparent canvas, identical camera/scale/all rigid positions. Keep both white vertical posts with gold caps, long lower shaft ends, main mast at its original pixel coordinates, every gold sail end knob and hem attachment and all ropes fixed. Change ONLY ivory sail cloth folds: a subtle wind billow toward viewer, shallow moving S fold progressing toward trailing RIGHT edge. Gold hem endpoints stay fixed; do not shift or grow sail or masts. No hull/engine/deck/cannon/people/text. Transparent gaps remain empty. No recenter/zoom/crop. This is a four-frame gentle sail cycle, almost identical rigid silhouette.",
+      "source": "generated_images/exec-afa06426-8b93-4caa-9cf1-3d3e614b8d65.png",
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "file": "rear-f2.png",
+      "prompt": "Use case: precise-object-edit. Approved isolated rear airship layer is exact registration FRAME0. Make gentle engine animation FRAME2. Full1608x978 transparent canvas; no crop, shift, recenter or zoom. Keep ALL rigid body pixel positions, straight rear rail, compact solid bow platform, empty open deck front, stern gold machinery, black/cyan nozzle and fins EXACTLY fixed. Change ONLY exhaust: white-hot broken core flows slightly farther RIGHT in two short connected bright packets, cyan blue outer glow and tiny particles move outward. Same tail envelope and fixed nozzle exit, subtle change, not explosive swelling. No near front-shell, mast, sail, cannon, person, text, extra hardware. All else frozen.",
+      "source": "generated_images/exec-b1a98354-f5e4-49cc-b494-f94e7a613635.png",
+      "width": 1607,
+      "height": 979
+    },
+    {
+      "file": "mast-f2.png",
+      "prompt": "Use case: precise-object-edit. Approved isolated rigging is exact registration FRAME0. Output sail animation FRAME2, full1610x977 transparent canvas at identical camera/scale/position. Both ivory/gold masts, pole ends, all gold tip knobs/attachment points, rigid hem endpoints and rigging ropes MUST stay fixed. Only ivory cloth folds softly flatten as wind ripple passes toward trailing right hem; small scallop between fixed knobs, no flag/pole translation. Keep overall sail size and all gaps transparent. No hull/deck/engine/cannon/people/text. Do not recenter, crop or enlarge.",
+      "source": "generated_images/exec-d6b5bf47-24b0-414c-94a9-eb914cb87821.png",
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "file": "rear-f3.png",
+      "prompt": "Use case: precise-object-edit. Exact approved rear-body FRAME0 input. Create FRAME3 of gentle four-frame engine cycle, full1608x978 genuinely transparent canvas. All rigid imagery (straight far rail, solid compact bow platform, wood floor, stern gold machinery, engine casing/nozzle, fins, structural base) stays absolutely same size/position. Only change blue-cyan exhaust: white-core packets have moved right, near-nozzle core begins next small pulse, tail trailing edge subtly narrows to return seamlessly to FRAME0, sparse tiny bright motes. Keep nozzle junction and outer tail envelope stable; no huge round puffs, no swelling, no entire ship movement. Rear layer remains open on near side; no front shell, masts/sail/rope/cannon/person/text. No crop/recenter/zoom.",
+      "source": "generated_images/exec-5626091b-f03b-48bd-a4ac-2154c6ced1d4.png",
+      "width": 1607,
+      "height": 979
+    },
+    {
+      "file": "mast-f3.png",
+      "prompt": "Use case: precise-object-edit. Approved isolated mast/sail layer is exact FRAME0 registration reference. Output gentle sail animation FRAME3, full1610x977 transparent canvas, all positions and scale preserved. Keep both white/gold posts, caps, collars, long lower shafts, rope endpoints, mast-to-mast ropes fixed exactly. Only sail cloth folds move: trailing ripple relaxing back toward FRAME0 with shallow diagonal fold, subtle cloth undulation, almost same outer size; mast rigging never sways. No deck/hull/engine/cannon/person/text. Preserve transparency and empty canvas, no crop/recenter/zoom. Four-frame seamless cycle style.",
+      "source": "generated_images/exec-fa9d8e8e-770e-4cfa-bd6e-5fcb0a8740bc.png",
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "prompt": "Use case: background-extraction. Clean the provided Ereve feather airship thumbnail. Remove EVERY red, gray, yellow and blue stray speckle or patch from the transparent background around the sail, rigging, under the hull, and around the exhaust. These are corrupt background artifacts, not decorations. True transparent alpha everywhere except the ship and deliberate cyan magical exhaust. Preserve exact ship geometry, colors, canvas, white feather sail, compact left raised platform, masts, stern engine and complete composition. No black/white background, no replacement scenery, no outline halo. Crisp clean antialiasing. Do not add anything.",
+      "path": "generated_images/exec-ffad08d2-8077-4b2d-a45f-4a140071bae0.png",
+      "id": "ereve",
+      "file": "thumbnail.png",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "file": "rear-f0.png",
+      "source": "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+      "ruid": "c8cf1548fc05448dbb24f1f5ac468204",
+      "prompt": "User approved assembled Ereve three-layer template; original image output reused unchanged.",
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "file": "mast-f0.png",
+      "source": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+      "ruid": "5fbd119b60784933ad91f1b393786940",
+      "prompt": "User approved assembled Ereve three-layer template; original image output reused unchanged.",
+      "width": 1610,
+      "height": 977
+    },
+    {
+      "file": "front.png",
+      "source": "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+      "ruid": "77027e2bf63c4f4ab609782fe0837654",
+      "prompt": "User approved assembled Ereve three-layer template; original image output reused unchanged.",
+      "width": 1572,
+      "height": 1001
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/ereve.png"
+}

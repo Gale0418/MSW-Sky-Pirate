@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "file": "Assets/Ships/Animations/engine-v2-1.png",
+      "name": "GV-pixelQA-engine-v2-1",
+      "size": 74599,
+      "ruid": "ac55175921384eea94f19e8ed2ab8622"
+    },
+    {
+      "file": "Assets/Ships/Animations/engine-v2-2.png",
+      "name": "GV-pixelQA-engine-v2-2",
+      "size": 81350,
+      "ruid": "48a43b8c6c824590ac4e66c729153fa2"
+    },
+    {
+      "file": "Assets/Ships/Animations/engine-v2-3.png",
+      "name": "GV-pixelQA-engine-v2-3",
+      "size": 84950,
+      "ruid": "313812596a09420798b300f51df4aff8"
+    },
+    {
+      "file": "Assets/Ships/Animations/engine-v2-4.png",
+      "name": "GV-pixelQA-engine-v2-4",
+      "size": 80471,
+      "ruid": "85cc3c0f52ac44b5939e20f1be27627f"
+    },
+    {
+      "file": "Assets/Ships/Animations/gear-v2-1.png",
+      "name": "GV-pixelQA-gear-v2-1",
+      "size": 210722,
+      "ruid": "d2f09e02f0404d8aaa66230f40512b8a"
+    }
+  ],
+  "gearRotationDegreesPerSecond": -36,
+  "source": "built-in image_gen",
+  "enginePrompt": "Preserve original blue engine exhaust; four equal-size steady cruising frames; fixed left source tip; total length/thickness within5percent, no straypixels, transparent.",
+  "gearPrompt": "Preserve original golden gear; red marker top/right/bottom/left across four frames, transparent. Four-frame result rejected for symmetry alias; centered first frame used with native continuous rotation."
+}

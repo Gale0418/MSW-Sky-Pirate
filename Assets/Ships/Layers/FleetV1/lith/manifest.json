@@ -1,0 +1,137 @@
+{
+  "shipId": "lith",
+  "shipName": "Lith Harbor / Victoria Harbor silk-sail vessel",
+  "status": "native_verified",
+  "outputDirectory": "Assets/Ships/Layers/FleetV1/lith",
+  "rawGenerationSource": "Builtin image_gen returned inline data:image/png;base64 results with no filesystem raw-output path. Final files were saved byte-for-byte from the returned PNG data URLs; no pixel processing.",
+  "references": [
+    "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "Assets/Ships/Layers/EreveReview/front-shell-v2.png",
+    "Assets/Ships/lith-unarmed-v2.png"
+  ],
+  "qaNotes": [
+    "Parent and independent QA cleared rear silhouette for frame expansion; front shell overlap still requires composite QA.",
+    "Image generator returned slightly varying PNG dimensions; recorded per file. No resizing or pixel-level edits were applied.",
+    "Thumbnail visually shows the forward short mast embedded in mid-deck, away from the raised bow platform."
+  ],
+  "assets": [
+    {
+      "file": "rear-f0.png",
+      "prompt": "Initial generation: new Lith Harbor rear/body only with approved rear/mast/front geometry, open deck, integrated solid raised left bow cannon platform, right gold mechanism and winged engine with blue-cyan segmented broken white-hot exhaust, navy-and-cream hull with restrained Victoria red/blue silk accents. Revision: remove broad near-side exterior hull shell, retaining open deck, aft plank wall/keel, integrated left platform and right engine; final visible rear still has the integrated hull bottom. Strictly no mast/sail/people/turret/text/background.",
+      "width": 1620,
+      "height": 971,
+      "bytes": 779844,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f1.png",
+      "prompt": "Edit f0 rear/body; preserve all ship structure, platform, deck, engine casing/nozzle/wings and trim. Change only blue-cyan wake to a slightly longer narrower pulse, white-hot core subtly right-shifted and small particles trailing right.",
+      "width": 1619,
+      "height": 971,
+      "bytes": 780750,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f2.png",
+      "prompt": "Edit f0 rear/body; preserve ship body, structure, position, engine and all details. Change only propulsion exhaust to a short bright flare with concentrated broken white-hot segments and a few sparks near nozzle.",
+      "width": 1619,
+      "height": 971,
+      "bytes": 749736,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "rear-f3.png",
+      "prompt": "Edit f0 rear/body; preserve boat body, deck, platform, trims, engine and silhouette. Change only exhaust to slightly shortened softer blue-cyan plume with broken white-hot core and few fading particles.",
+      "width": 1619,
+      "height": 971,
+      "bytes": 767759,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f0.png",
+      "prompt": "Generate independent two-mast Lith Harbor Victoria silk-sail layer on approved geometry: shorter left mast, taller right mast, full poles, fixed ropes and rigging, cream sails, restrained red/blue streamers; no hull, engine, character, weapon or text.",
+      "width": 1620,
+      "height": 971,
+      "bytes": 614745,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f1.png",
+      "prompt": "Edit mast f0; keep poles, caps, fittings, ropes, knots, rigging and endpoints unchanged. Change only sails to very subtle rightward ripple and streamers shift slightly farther right.",
+      "width": 1619,
+      "height": 971,
+      "bytes": 617805,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f2.png",
+      "prompt": "Edit mast f0; keep all rigid mast and rigging structure fixed. Change only cream sail cloth to soft gust slightly right with subtle fold; attached ribbons trail right; same outline, seams and attachment points.",
+      "width": 1619,
+      "height": 971,
+      "bytes": 630140,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "mast-f3.png",
+      "prompt": "Edit mast f0; keep all rigid mast and rigging structure fixed. Change only cream sail to ease gust with slightly less inflation and shallow fold; streamers settle downward; same silhouette bounds and attachment points.",
+      "width": 1619,
+      "height": 971,
+      "bytes": 619881,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "thumbnail.png",
+      "prompt": "Use image tool to composite rear/body f0, mast/sail f0 and front shell into one complete static left-bow/right-engine airship thumbnail, preserving their visual identity and aligning masts on deck and near-side shell in front; transparent full landscape canvas, no people/turret/text/scenery.",
+      "width": 1619,
+      "height": 971,
+      "bytes": 1145268,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "inline:data:image/png;base64 (no local raw path returned by image_gen)"
+    },
+    {
+      "file": "front.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent MSW front hull layer. Sole image reference: Image 1. Match its complete hull outline, camera, scale and placement. Recolor only to Lith Victoria Harbor: ivory plank hull, royal navy band, gold trim, neat blue silk ribbon knots and rope. Exact canvas 1572x1001. Keep the entire boat within x=30..1085. The x=1090..1571 region is a large blank transparent reserved area and must contain absolutely no pixels or objects. Ship must not touch, cross or intrude into that region. Preserve reference scale; do not enlarge, crop, shift, recenter or stretch. Transparent pixels outside ship. Front shell only, no deck/mast/sail/rigging/engine/exhaust/cannon/person/text/shadow. No ribbons or ornaments beyond the reference silhouette.",
+      "width": 1572,
+      "height": 1001,
+      "bytes": 421132,
+      "status": "generated_pending_QA",
+      "rawGeneratedPath": "generated_images/exec-796aed7a-59af-49be-86f2-7aded2959171.png",
+      "workspaceCopyMethod": "byte-for-byte copy; no pixel edits",
+      "geometryReference": "Assets/Ships/Layers/EreveReview/front-shell-v2.png (sole image reference)",
+      "replaces": "front.png",
+      "previousAsset": {
+        "file": "front.png",
+        "prompt": "Generate independent Lith near-side front hull shell only with approved shell geometry: low curved side hull from left bow to right stern, navy/cream planks, red/blue silk swags, gold trim. Transparent above shell; no deck, mast, engine, character, weapon, background or text.",
+        "width": 1583,
+        "height": 994,
+        "bytes": 715296,
+        "status": "superseded_by_authorized_redraw",
+        "reason": "Overwide hull content risked covering the dedicated right-side engine region; original was replaced per parent authorization."
+      },
+      "qa": {
+        "alpha128BoundsX": [
+          29,
+          1083
+        ],
+        "alphaRightEdge": 0,
+        "nonzeroAlphaPixelsAtX1090Plus": 100,
+        "maxAlphaAtX1090Plus": 1,
+        "visualReview": "Clean isolated near-side hull shell; engine-side canvas kept visually empty. Very-low-alpha edge residue may occur beyond x=1090 and is recorded without pixel editing."
+      },
+      "sha256": "556740534b947bb21347e31ca437f6f1b65590623e3353e4679cd41c128ea8c2"
+    }
+  ],
+  "updatedAt": "2026-10-20",
+  "frontLayerStatus": "redrawn_generated_pending_QA",
+  "frontLayerRetirementNote": "Previous front.png replacement authorized by parent; pending re-upload of new front to update four-slot front reference. Previous front RUID is for parent cleanup.",
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/lith.png"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ereve",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "c8cf1548fc05448dbb24f1f5ac468204"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "5fbd119b60784933ad91f1b393786940"
+    },
+    {
+      "file": "front.png",
+      "ruid": "77027e2bf63c4f4ab609782fe0837654"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "774d278eac1e40f5b846332903e9470e"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "27c3c5e3b17c497fa4fbf9ed4b280be2"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "d87acb07bc53454f91678d36182adf8e"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "89abd943ba6347c9b58d3dec262155b3"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "2fd1d82002a2424680f889a82e10479f"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "c2c1d51244514543996680a6a1df4617"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "d9ef972a175e4ca096153b5de603a146"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

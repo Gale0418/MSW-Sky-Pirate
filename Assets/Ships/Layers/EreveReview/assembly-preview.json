@@ -1,0 +1,73 @@
+{
+  "status": "RUNTIME_PREVIEW_ACTIVE",
+  "map": "map_battle_test",
+  "ship": "ereve",
+  "scope": "current play session, local only; no production scripts changed",
+  "layers": [
+    {
+      "file": "rear-body-v4.png",
+      "ruid": "c8cf1548fc05448dbb24f1f5ac468204",
+      "order": 0,
+      "nominalCanvas": [
+        1792,
+        1088
+      ],
+      "offset": [
+        1.72,
+        -0.01
+      ]
+    },
+    {
+      "file": "mast-sail-v2.png",
+      "ruid": "5fbd119b60784933ad91f1b393786940",
+      "order": 1,
+      "nominalCanvas": [
+        1792,
+        1088
+      ],
+      "offset": [
+        1.72,
+        -0.01
+      ]
+    },
+    {
+      "file": "front-shell-v2.png",
+      "ruid": "77027e2bf63c4f4ab609782fe0837654",
+      "order": 10,
+      "nominalCanvas": [
+        1792,
+        1088
+      ],
+      "offset": [
+        1.72,
+        -0.1
+      ]
+    }
+  ],
+  "positionFormula": "offset + (spritePivot - spriteSize/2) * transformScale / PPU",
+  "walkingHeightChanged": false,
+  "oldViewsHidden": true,
+  "battlePaused": true,
+  "verification": {
+    "visibleLayers": 3,
+    "buildErrors": 0,
+    "runtimeErrors": 0
+  },
+  "screenshot": "MissionCenter/evidence/2026-10-20/three-layer-preview/assembled-v4-clear.png",
+  "cannon": {
+    "scaleFactor": 1.15,
+    "scale": [
+      0.138,
+      0.138,
+      1
+    ],
+    "position": [
+      -3.296,
+      -0.695,
+      999.9
+    ],
+    "footError": 0,
+    "barrelLengthScale": 0.8,
+    "scope": "current runtime preview"
+  }
+}

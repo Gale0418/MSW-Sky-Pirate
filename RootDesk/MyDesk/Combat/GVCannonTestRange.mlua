@@ -1,0 +1,538 @@
+@Component
+script GVCannonTestRange extends Component
+
+	property boolean active = false
+	property boolean movingTarget = false
+	property boolean belowTarget = false
+	property boolean autoFire = false
+	property boolean fireRequested = false
+	property number elapsed = 0
+	property number cooldown = 0
+	property integer shotsFired = 0
+	property integer hits = 0
+	property integer selectedShip = 1
+	property Entity shipView = nil
+	property Entity shipFrameView = nil
+	property Entity shipRearView = nil
+	property Entity foregroundView = nil
+	property string displayedShip = ""
+	property Entity cannon = nil
+	property Entity targetView = nil
+	property Entity statusView = nil
+	property Entity cameraView = nil
+	property any previousCamera = nil
+	property any keyHandler = nil
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 試射場只有本機展示與計數，不呼叫航程、傷害、賞金或存檔服務。
+		self._T.shots = {}
+		self._T.targetOffset = Vector2(0, 0)
+		log("[VRF] cannon range boot map=" .. self.Entity.Name)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncRangeCannonPosition()
+		-- Use the same deck contact and measured mount feet as the formal map visual.
+		local spec = self._T.shipSpec
+		local turret = isvalid(self.cannon) and self.cannon:GetComponent("script.GVCannonTurret") or nil
+		if spec == nil or spec.deckContactPx == nil or not isvalid(self.shipView) or not isvalid(self.cannon) then return end
+		local footLocal = turret ~= nil and turret.baseFootLocal or Vector3(0, -3.73, 0)
+		local localRoot = _GVCannonShipCatalog:GetTurretRootLocalPosition(spec, footLocal, false)
+		if localRoot == nil then return end
+		local hullTransform = self.shipView.TransformComponent
+		self.cannon.TransformComponent.Position = hullTransform:ToWorldPoint(localRoot)
+		local scale = hullTransform.Scale
+		local turretScale = spec.turretScale or 0.43
+		self.cannon.TransformComponent.Scale = Vector3(scale.x*turretScale, scale.y*turretScale, scale.z)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- 僅當本機玩家在本圖時運作；離圖即回收鏡頭、事件與視覺。
+		local player = _UserService.LocalPlayer
+		local present = isvalid(player) and player.CurrentMap == self.Entity
+		if not present then
+			if self.active then self:ReleaseRange() end
+			return
+		end
+		if not self.active then
+			self._T.retryCountdown = math.max(0, (self._T.retryCountdown or 0)-delta)
+			if self._T.retryCountdown <= 0 then self:StartRange() end
+			return
+		end
+		self.elapsed = self.elapsed+math.max(0, delta)
+		self.cooldown = math.max(0, self.cooldown-delta)
+		if not isvalid(self.cannon) or not isvalid(self.targetView) then self:ReleaseRange() return end
+		---@type GVCannonTurret
+		local turret = self.cannon:GetComponent("script.GVCannonTurret")
+		if turret == nil or self._T.shipLoading then return end
+		self:SyncLegacyShipDetails(self._T.shipSpec)
+		self:SyncRangeCannonPosition()
+		local center = self:GetTargetPosition(self.elapsed)
+		local offset = self._T.targetOffset or Vector2(0, 0)
+		self.targetView.TransformComponent.Position = Vector3(center.x-offset.x, center.y-offset.y, 0)
+		self._T.flash = math.max(0, (self._T.flash or 0)-delta)
+		self.targetView.SpriteRendererComponent.Color = self._T.flash > 0 and Color(1, 0.5, 0.3, 1) or Color(1, 1, 1, 1)
+		self:UpdateShots()
+		local aimPoint = center
+		if self.fireRequested or self.autoFire then
+			local muzzle = turret:GetMuzzlePosition()
+			local flightSeconds = _GreatVoyageEncounterData:GetProjectileFlightSeconds(muzzle.x,muzzle.y,center.x,center.y)
+			for _ = 1, 3 do
+				aimPoint = self:GetTargetPosition(self.elapsed+flightSeconds)
+				flightSeconds = _GreatVoyageEncounterData:GetProjectileFlightSeconds(muzzle.x,muzzle.y,aimPoint.x,aimPoint.y)
+			end
+		end
+		local aligned = turret:AimAt(aimPoint, delta, false)
+		if aligned and turret.recoilRemaining <= 0 and self.cooldown <= 0 and (self.fireRequested or self.autoFire) then self:Fire() end
+		self._T.statusCountdown = (self._T.statusCountdown or 0)-delta
+		if self._T.statusCountdown <= 0 then self:UpdateStatus() self._T.statusCountdown = 0.1 end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void StartRange()
+		-- 使用原生模型後掛腳本，避免新腳本尚未註冊時被模型反序列化略過。
+		self._T.retryCountdown = 2
+		local map = self.Entity
+		self.cannon = _SpawnService:SpawnByModelId("gvcannons", "RangeCannonS", Vector3(-3, 0.6, 0), map)
+		self.targetView = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeTarget", Vector3(3, 2, 0), map)
+		self.statusView = _SpawnService:SpawnByModelId("gvcannonrangelabel", "RangeStatus", Vector3(0, 4.1, 0), map)
+		self.cameraView = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeCamera", Vector3(0, 1.5, 0), map)
+		if not isvalid(self.cannon) or not isvalid(self.targetView) or not isvalid(self.statusView) or not isvalid(self.cameraView) then self:ReleaseRange() return end
+		self.cannon.TransformComponent.Scale = Vector3(0.16, 0.16, 1)
+		self.cannon:AddComponent("GVCannonTurret")
+		self.shipView = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeShipHull", Vector3(-2, 0.6, 0), map)
+		self.shipFrameView = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeShipHullFrames", Vector3(-2, 0.6, 0), map)
+		self.shipRearView = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeShipRear", Vector3(-2, 0.6, 0), map)
+		self.foregroundView = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeShipFront", Vector3(-2, 0.6, 0), map)
+		if not isvalid(self.shipView) or not isvalid(self.shipFrameView) or not isvalid(self.foregroundView) then self:ReleaseRange() return end
+		self.shipView:AttachChild(self.shipFrameView)
+		self.shipView:AttachChild(self.foregroundView)
+		if isvalid(self.shipRearView) then self.shipView:AttachChild(self.shipRearView) end
+		if self.shipFrameView.Parent ~= self.shipView or self.foregroundView.Parent ~= self.shipView or (isvalid(self.shipRearView) and self.shipRearView.Parent ~= self.shipView) then self:ReleaseRange() return end
+		self.shipView:AddComponent("GVShipHullAnimation")
+		self._T.hullAnimation = self.shipView:GetComponent("script.GVShipHullAnimation")
+		if self._T.hullAnimation == nil then self:ReleaseRange() return end
+		self.shipView.SpriteRendererComponent.Enable = false
+		self.shipFrameView.SpriteRendererComponent.Enable = false
+		if isvalid(self.shipRearView) and self.shipRearView.SpriteRendererComponent ~= nil then self.shipRearView.SpriteRendererComponent.Enable = false end
+		self:SelectShip(self.selectedShip)
+		self.targetView.SpriteRendererComponent.SpriteRUID = "6da58f8e04ed4b2abf7d82310efa89d7"
+		self.targetView.SpriteRendererComponent.SortingLayer = "MapLayer0"
+		self.targetView.SpriteRendererComponent.OrderInLayer = 20
+		self.targetView.TransformComponent.Scale = Vector3(1.5, 1.5, 1)
+		local text = self.statusView.TextGUIRendererComponent
+		if text == nil then self:ReleaseRange() return end
+		text.FontSize = 22
+		text.FontColor = Color(1, 1, 1, 1)
+		text.OutlineWidth = 0.15
+		text.OutlineColor = Color(0.08, 0.08, 0.12, 1)
+		self.cameraView.SpriteRendererComponent.Enable = false
+		self.cameraView:AddComponent("CameraComponent")
+		local camera = self.cameraView.CameraComponent
+		if camera == nil then self:ReleaseRange() return end
+		camera.ConfineCameraArea = false
+		camera.ScreenOffset = Vector2(0.5, 0.5)
+		camera.ZoomRatio = 90
+		camera.Damping = Vector2(0, 0)
+		self.previousCamera = _CameraService:GetCurrentCameraComponent()
+		_CameraService:SwitchCameraTo(camera)
+		self.active = true
+		local avatar = _UserService.LocalPlayer.AvatarRendererComponent
+		if avatar ~= nil then
+			self._T.savedAvatar = {renderer=avatar, layer=avatar.SortingLayer, order=avatar.OrderInLayer, ignore=avatar.IgnoreMapLayerCheck}
+			avatar.SortingLayer = "MapLayer0"
+			avatar.IgnoreMapLayerCheck = true
+			avatar.OrderInLayer = 4
+		end
+		self.keyHandler = _InputService:ConnectEvent(KeyDownEvent, function(event) self:HandleRangeKey(event) end)
+		self:ResetRange()
+		local targetAtLoad = self.targetView
+		_ResourceService:PreloadAsync({"6da58f8e04ed4b2abf7d82310efa89d7"}, function(results)
+			if not self.active or not isvalid(targetAtLoad) or self.targetView ~= targetAtLoad then return end
+			local clip = _ResourceService:LoadAnimationClipAndWait("6da58f8e04ed4b2abf7d82310efa89d7")
+			local x, y, count = 0, 0, 0
+			if clip ~= nil and clip.IsLoadComplete then
+				for _, frame in ipairs(clip.Frames:ToTable()) do
+					local sprite = frame.FrameSprite
+					if sprite ~= nil and sprite.IsLoadComplete and sprite.PixelPerUnit > 0 then
+						x = x+(sprite.Width*0.5-sprite.PivotPixel.x)/sprite.PixelPerUnit
+						y = y+(sprite.Height*0.5-sprite.PivotPixel.y)/sprite.PixelPerUnit
+						count = count+1
+					end
+				end
+			end
+			if count > 0 then self._T.targetOffset = Vector2(x/count*1.5, y/count*1.5) end
+		end)
+		log("[VRF] cannon range entered size=S economicWrites=0")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectShip(integer index)
+		-- 每次切船以序號隔離預載回呼；船身／砲台／前船舷分開排序。
+		self._T.shipLoadSerial = (self._T.shipLoadSerial or 0)+1
+		local serial = self._T.shipLoadSerial
+		self:ReleaseShipDetails()
+		self:ReleaseShipLayerViews()
+		local ids = _GVCannonShipCatalog:GetShipIds()
+		self.selectedShip = ((index-1)%#ids)+1
+		local spec = _GVCannonShipCatalog:Get(ids[self.selectedShip])
+		self._T.shipSpec = spec
+		if spec == nil or not isvalid(self.shipView) or not isvalid(self.foregroundView) or (spec.layers ~= nil and not isvalid(self.shipRearView)) then return end
+		self._T.layerViews = {}
+		if spec.layers ~= nil and spec.layers.items ~= nil then
+			for _, item in ipairs(spec.layers.items) do
+				local view = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeShipLayer_" .. tostring(item.role), self.shipView.TransformComponent.WorldPosition, self.Entity)
+				if not isvalid(view) or view.SpriteRendererComponent == nil then if isvalid(view) then view:Destroy() end self:ReleaseShipDetails() return end
+				view.SpriteRendererComponent.Enable = false
+				view.SpriteRendererComponent.SpriteRUID = item.ruid or (item.frames ~= nil and item.frames[1] or "")
+				self._T.layerViews[item.role] = view
+			end
+		end
+		self._T.shipLoading = true
+		self.displayedShip = spec.name .. "（載入中）"
+		self:ResetRange()
+		self.shipView.SpriteRendererComponent.Enable = false
+		self.foregroundView.SpriteRendererComponent.Enable = false
+		if isvalid(self.shipFrameView) and self.shipFrameView.SpriteRendererComponent ~= nil then self.shipFrameView.SpriteRendererComponent.Enable = false end
+		if isvalid(self.shipRearView) and self.shipRearView.SpriteRendererComponent ~= nil then self.shipRearView.SpriteRendererComponent.Enable = false end
+		if self._T.hullAnimation ~= nil then
+			self._T.hullAnimation:SetVisible(false)
+			self._T.hullAnimation:Configure(self.shipView, self.shipFrameView, {frames={}})
+			self._T.hullAnimation:SetVisible(false)
+		end
+		if isvalid(self.cannon) then self.cannon.Visible = false end
+		local metadataRuid = spec.hullRuid
+		local resources = {spec.hullRuid, spec.foregroundRuid}
+		if spec.layers ~= nil and spec.layers.items ~= nil then
+			metadataRuid = spec.layers.items[1].ruid or spec.layers.items[1].frames[1]
+			for _, item in ipairs(spec.layers.items) do if item.ruid ~= nil then table.insert(resources, item.ruid) else for _, ruid in ipairs(item.frames) do table.insert(resources, ruid) end end end
+		elseif spec.layers ~= nil then
+			metadataRuid = spec.layers.rear.frames[1]
+			for _, key in ipairs({"rear", "mast", "front"}) do for i=1,4 do table.insert(resources, spec.layers[key].frames[i]) end end
+		end
+		_ResourceService:PreloadAsync(resources, function(results)
+			if not isvalid(self) or not isvalid(self.Entity) or serial ~= self._T.shipLoadSerial then return end
+			local sprite = _ResourceService:LoadSpriteAndWait(metadataRuid)
+			if not isvalid(self) or not isvalid(self.Entity) or serial ~= self._T.shipLoadSerial or not isvalid(self.shipView) or (spec.layers ~= nil and not isvalid(self.shipRearView)) or not isvalid(self.foregroundView) or not isvalid(self.cannon) then return end
+			if sprite == nil or not sprite.IsLoadComplete or sprite.PixelPerUnit <= 0 then self.displayedShip = spec.name .. "（載入失敗）" return end
+			local hull = self.shipView
+			hull.TransformComponent.Scale = Vector3(0.4, 0.4, 1)
+			hull.SpriteRendererComponent.SpriteRUID = spec.hullRuid
+			hull.SpriteRendererComponent.SortingLayer = "MapLayer0"
+			hull.SpriteRendererComponent.OrderInLayer = 2
+			local front = self.foregroundView
+			front.TransformComponent.Scale = Vector3(1, 1, 1)
+			front.SpriteRendererComponent.SpriteRUID = spec.foregroundRuid
+			front.SpriteRendererComponent.SortingLayer = "MapLayer0"
+			front.SpriteRendererComponent.OrderInLayer = 10
+			self:ConfigureShipHullFrames(spec)
+			local socketOriginX = sprite.PivotPixel.x
+			local socketOriginY = sprite.PivotPixel.y
+			if spec.layers ~= nil then socketOriginX = spec.layers.canvasPixels.x*0.5 socketOriginY = spec.layers.canvasPixels.y*0.5 end
+			local socket = nil
+			if spec.layers ~= nil then
+				-- Layered sockets use canonical canvas pixels, independent of rear-frame metadata.
+				socket = Vector3((spec.socket.x-socketOriginX)/100, (spec.socket.y-socketOriginY)/100, 0)
+			else
+				socket = Vector3((spec.socket.x-socketOriginX)/sprite.PixelPerUnit, (spec.socket.y-socketOriginY)/sprite.PixelPerUnit, 0)
+			end
+			self.cannon.TransformComponent.Position = hull.TransformComponent:ToWorldPoint(socket)
+			self.cannon.TransformComponent.Scale = Vector3(0.4*spec.turretScale, 0.4*spec.turretScale, 1)
+			---@type GVCannonTurret
+			local turret = self.cannon:GetComponent("script.GVCannonTurret")
+			if turret ~= nil and isvalid(turret.baseView) and isvalid(turret.barrelView) then
+				if spec.layers ~= nil and spec.layers.items ~= nil then
+					turret.baseView.SpriteRendererComponent.OrderInLayer = 1
+					if isvalid(turret.rearBaseView) then turret.rearBaseView.SpriteRendererComponent.OrderInLayer = -1 end
+					turret.barrelView.SpriteRendererComponent.OrderInLayer = 0
+				else
+					turret.baseView.SpriteRendererComponent.OrderInLayer = 3
+					if isvalid(turret.rearBaseView) then turret.rearBaseView.SpriteRendererComponent.OrderInLayer = 1 end
+					turret.barrelView.SpriteRendererComponent.OrderInLayer = 2
+				end
+			end
+			hull.SpriteRendererComponent.Enable = true
+			front.SpriteRendererComponent.Enable = true
+			self:ApplyShipHullFrameVisibility(spec)
+			self.cannon.Visible = true
+			self._T.shipLoading = false
+			self.displayedShip = spec.name
+			self:SyncLegacyShipDetails(spec)
+			self:UpdateStatus()
+			log("[VRF] range ship=" .. spec.id .. " layers bow=5 avatar=4 mast=3 sail=2 frontMount=1 barrel=0 aftMount=-1 stern=-2 flame=-3 socket=" .. tostring(self.cannon.TransformComponent.Position))
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void HandleRangeKey(KeyDownEvent event)
+		-- G 下方靶驗證射角限制；其他輸入僅對本圖有效。
+		local player = _UserService.LocalPlayer
+		if not self.active or not isvalid(player) or player.CurrentMap ~= self.Entity then return end
+		if event.key == KeyboardKey.F then self.fireRequested = true
+		elseif event.key == KeyboardKey.B then self.autoFire = not self.autoFire
+		elseif event.key == KeyboardKey.T then self.movingTarget = not self.movingTarget self.belowTarget = false
+		elseif event.key == KeyboardKey.G then self.belowTarget = not self.belowTarget self.movingTarget = false
+		elseif event.key == KeyboardKey.Q then self:SelectShip(self.selectedShip-1)
+		elseif event.key == KeyboardKey.E then self:SelectShip(self.selectedShip+1)
+		elseif event.key == KeyboardKey.R then self:ResetRange() end
+	end
+
+	@ExecSpace("ClientOnly")
+	method Vector3 GetTargetPosition(number time)
+		-- 可重複的移動路線，發射時預算落點；出膛後不再追蹤。
+		if self.belowTarget then return Vector3(3, -0.6, 0) end
+		if not self.movingTarget then return Vector3(3, 2, 0) end
+		return Vector3(3+math.sin(time*0.7)*1.1, 2+math.sin(time*1.2)*1.1, 0)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Fire()
+		-- 試射只建立視覺投射物，採固定世界速度直線飛行，飛行時間由砲口至預瞄落點距離決定。
+		---@type GVCannonTurret
+		local turret = self.cannon:GetComponent("script.GVCannonTurret")
+		if turret == nil or not turret.ready then return end
+		local start = turret:GetMuzzlePosition()
+		local target = self:GetTargetPosition(self.elapsed)
+		local flightSeconds = 0
+		for _ = 1, 4 do
+			target = self:GetTargetPosition(self.elapsed+flightSeconds)
+			flightSeconds = _GreatVoyageEncounterData:GetProjectileFlightSeconds(start.x,start.y,target.x,target.y)
+		end
+		local view = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeShot" .. tostring(self.shotsFired+1), start, self.Entity)
+		if not isvalid(view) then return end
+		view.SpriteRendererComponent.SpriteRUID = "971a992dfd0a446bb4f0efb69fa591d7"
+		view.SpriteRendererComponent.SortingLayer = "MapLayer0"
+		view.SpriteRendererComponent.OrderInLayer = 30
+		view.TransformComponent.Scale = Vector3(0.8, 0.8, 1)
+		-- 彈道瞄準真正目標，不能沿用已被射角限制的砲管顯示角度。
+		local dx, dy = target.x-start.x, target.y-start.y
+		local heading = 0
+		if math.abs(dx) <= 0.000001 then heading = dy >= 0 and 90 or -90
+		elseif dx < 0 then heading = math.atan(dy/dx)*180/math.pi+180
+		else heading = math.atan(dy/dx)*180/math.pi end
+		heading = heading+180
+		view.TransformComponent.Rotation = Vector3(0, 0, heading)
+		self.shotsFired = self.shotsFired+1
+		table.insert(self._T.shots, {view=view, start=start, target=target, launchedAt=self.elapsed, flightSeconds=flightSeconds})
+		self.fireRequested = false
+		self.cooldown = 1
+		turret:Kick()
+		log("[VRF] range shot=" .. tostring(self.shotsFired) .. " muzzle=" .. tostring(start) .. " target=" .. tostring(target))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void UpdateShots()
+		-- 各發保存自己的起終點，絕不讓後一發覆蓋前一發。
+		for index = #(self._T.shots or {}), 1, -1 do
+			local shot = self._T.shots[index]
+			local flightSeconds = shot.flightSeconds or 0
+			local progress = flightSeconds <= 0 and 1 or math.min(1, math.max(0, (self.elapsed-shot.launchedAt)/flightSeconds))
+			if isvalid(shot.view) then
+				shot.view.TransformComponent.Position = Vector3(shot.start.x+(shot.target.x-shot.start.x)*progress, shot.start.y+(shot.target.y-shot.start.y)*progress, 0)
+			end
+			if progress >= 1 then
+				local center = self:GetTargetPosition(shot.launchedAt+flightSeconds)
+				local dx, dy = shot.target.x-center.x, shot.target.y-center.y
+				if dx*dx+dy*dy <= 0.25 then self.hits = self.hits+1 self._T.flash = 0.15 end
+				if isvalid(shot.view) then shot.view:Destroy() end
+				table.remove(self._T.shots, index)
+				log("[VRF] range impact hits=" .. tostring(self.hits) .. " shots=" .. tostring(self.shotsFired))
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ResetRange()
+		-- 清空所有在途彈與本機計數，不改玩家帳號或船況。
+		for _, shot in ipairs(self._T.shots or {}) do if isvalid(shot.view) then shot.view:Destroy() end end
+		self._T.shots = {}
+		self.elapsed = 0
+		self.cooldown = 0
+		self.shotsFired = 0
+		self.hits = 0
+		self.autoFire = false
+		self.fireRequested = false
+		self.movingTarget = false
+		self.belowTarget = false
+		self._T.flash = 0
+		self:UpdateStatus()
+		log("[VRF] cannon range reset")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void UpdateStatus()
+		-- 控制說明與統計留在試射場內，不新增正式遊戲選單。
+		if not isvalid(self.statusView) or self.statusView.TextGUIRendererComponent == nil then return end
+		local mode = self.movingTarget and "移動靶" or "固定靶"
+		if self.belowTarget then mode = "下方靶（砲管不俯射）" end
+		local firing = self.autoFire and "自動射擊" or "單發待命"
+		self.statusView.TextGUIRendererComponent.Text = "船艦換砲試射場｜" .. self.displayedShip .. "｜" .. mode .. "｜" .. firing .. "\nQ／E 換船　F 單發　B 連射　T 移動靶　G 下方靶　R 重置\n發射 " .. tostring(self.shotsFired) .. "　命中 " .. tostring(self.hits) .. "　不計賞金／船損"
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ReleaseRange()
+		self:ReleaseShipLayerViews()
+		-- 先切回原鏡頭，再銷毀測試場自己的本機實體。
+		if self.keyHandler ~= nil then _InputService:DisconnectEvent(KeyDownEvent, self.keyHandler) self.keyHandler = nil end
+		if self.active then
+			local previous = self.previousCamera
+			local player = _UserService.LocalPlayer
+			if not isvalid(previous) and isvalid(player) then previous = player.CameraComponent end
+			if isvalid(previous) then _CameraService:SwitchCameraTo(previous) end
+		end
+		for _, shot in ipairs(self._T.shots or {}) do if isvalid(shot.view) then shot.view:Destroy() end end
+		self._T.shipLoadSerial = (self._T.shipLoadSerial or 0)+1
+		self:ReleaseShipDetails()
+		local saved = self._T.savedAvatar
+		if saved ~= nil and isvalid(saved.renderer) then
+			saved.renderer.SortingLayer = saved.layer
+			saved.renderer.OrderInLayer = saved.order
+			saved.renderer.IgnoreMapLayerCheck = saved.ignore
+		end
+		self._T.savedAvatar = nil
+		if isvalid(self.shipFrameView) then self.shipFrameView:Destroy() end
+		if isvalid(self.shipRearView) then self.shipRearView:Destroy() end
+		if isvalid(self.foregroundView) then self.foregroundView:Destroy() end
+		if isvalid(self.shipView) then self.shipView:Destroy() end
+		self.shipView = nil
+		self.shipFrameView = nil
+		self.shipRearView = nil
+		self._T.hullAnimation = nil
+		self._T.shipSpec = nil
+		self.foregroundView = nil
+		if isvalid(self.cannon) then self.cannon:Destroy() end
+		if isvalid(self.targetView) then self.targetView:Destroy() end
+		if isvalid(self.statusView) then self.statusView:Destroy() end
+		if isvalid(self.cameraView) then self.cameraView:Destroy() end
+		self._T.shots = {}
+		self.cannon = nil
+		self.targetView = nil
+		self.statusView = nil
+		self.cameraView = nil
+		self.previousCamera = nil
+		self.active = false
+		log("[VRF] cannon range released")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ReleaseShipDetails()
+		for _, view in ipairs(self._T.detailViews or {}) do if isvalid(view) then view:Destroy() end end
+		for _, view in pairs(self._T.layerViews or {}) do if isvalid(view) then view:Destroy() end end
+		self._T.detailViews = {}
+		self._T.layerViews = {}
+		self._T.detailViewsInitialized = false
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ReleaseShipLayerViews()
+		for _, view in pairs(self._T.layerViews or {}) do if isvalid(view) then view:Destroy() end end
+		self._T.layerViews = {}
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean HasValidHullFrames(table spec)
+		-- Accept full-hull playback only when all four resource identifiers are present.
+		local frames = spec ~= nil and spec.hullFrames or nil
+		if frames == nil or #frames ~= 4 then return false end
+		for i = 1, 4 do if type(frames[i]) ~= "string" or frames[i] == "" then return false end end
+		return true
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ConfigureShipHullFrames(table spec)
+		local animation = self._T.hullAnimation
+		if animation == nil or not isvalid(self.shipView) or not isvalid(self.shipFrameView) then return end
+		if spec ~= nil and spec.layers ~= nil and spec.layers.items ~= nil then
+			animation:Configure(self.shipView, self.shipFrameView, {layers=spec.layers, layerEntities=self._T.layerViews or {}, rearEntity=self.shipRearView, frontEntity=self.foregroundView, frameSeconds=spec.layers.frameSeconds or 0.15})
+			animation:SetVisible(true)
+			log("[VRF] range layers configure ship=" .. tostring(spec.id) .. " namedLayers=" .. tostring(#spec.layers.items))
+			return
+		end
+		if spec ~= nil and spec.layers ~= nil and isvalid(self.shipRearView) and isvalid(self.foregroundView) then
+			animation:Configure(self.shipView, self.shipFrameView, {layers=spec.layers, rearEntity=self.shipRearView, frontEntity=self.foregroundView, frameSeconds=spec.layers.frameSeconds or 0.15, layerOrderBase=2, frontOrder=10})
+			animation:SetVisible(true)
+			log("[VRF] range legacy layers configure ship=" .. tostring(spec.id) .. " layers=3 frames=4")
+			return
+		end
+		local frames = {}
+		if self:HasValidHullFrames(spec) then frames = spec.hullFrames end
+		local frameOffset = spec ~= nil and spec.hullFrameOffset or Vector2(0, 0)
+		animation:Configure(self.shipView, self.shipFrameView, {frames=frames, frameScale=spec ~= nil and spec.hullFrameScale or 1, frameOffset=frameOffset, frameSeconds=spec ~= nil and spec.hullFrameSeconds or 0.15})
+		animation:SetVisible(true)
+		log("[VRF] range hull frames configure ship=" .. tostring(spec ~= nil and spec.id or "") .. " frames=" .. tostring(#frames))
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsFullHullAnimationReady(table spec)
+		-- Frame visibility is owned by the animation component, but requires a complete four-frame spec.
+		if spec ~= nil and spec.layers ~= nil then return self._T.hullAnimation ~= nil and self._T.hullAnimation._T ~= nil and self._T.hullAnimation._T.layerMode == true and self._T.hullAnimation.ready == true end
+		return self:HasValidHullFrames(spec) and self._T.hullAnimation ~= nil and self._T.hullAnimation.ready == true
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyShipHullFrameVisibility(table spec)
+		-- Keep the canonical renderer visible until the child-frame component reports readiness.
+		if self._T.hullAnimation ~= nil then
+			self._T.hullAnimation:SetVisible(true)
+		elseif isvalid(self.shipView) and self.shipView.SpriteRendererComponent ~= nil then
+			self.shipView.SpriteRendererComponent.Enable = true
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SyncLegacyShipDetails(table spec)
+		-- Retain legacy exhaust and gear overlays until every full-hull frame is ready.
+		self:ApplyShipHullFrameVisibility(spec)
+		if spec ~= nil and spec.layers ~= nil then
+			-- Layered rear art and its canonical thumbnail fallback already contain
+			-- the engine; do not overlay legacy exhaust or rotating-detail sprites.
+			self:ReleaseShipDetails()
+			return
+		end
+		if self:IsFullHullAnimationReady(spec) then
+			self:ReleaseShipDetails()
+			return
+		end
+		if self._T.detailViewsInitialized == true or spec == nil or spec.animations == nil then return end
+		self._T.detailViewsInitialized = true
+		self._T.detailViews = {}
+		local definitions = spec.animations
+		if spec.layers ~= nil and spec.layers.rear ~= nil then
+			local animatedRear = false
+			for i=2,#spec.layers.rear.frames do if spec.layers.rear.frames[i] ~= spec.layers.rear.frames[1] then animatedRear = true end end
+			if animatedRear and #definitions > 0 then
+				local filtered = {}
+				for i=2,#definitions do table.insert(filtered, definitions[i]) end
+				definitions = filtered
+			end
+		end
+		for index, definition in ipairs(definitions) do
+			local position = isvalid(self.shipView) and self.shipView.TransformComponent.WorldPosition or Vector3(-2, 0.6, 0)
+			local view = _SpawnService:SpawnByModelId("gvshipvisualoverlay", "RangeShipDetail" .. tostring(index), position, self.Entity)
+			if isvalid(view) then
+				view:AddComponent("GVShipDetailAnimation")
+				local animator = view:GetComponent("script.GVShipDetailAnimation")
+				if animator ~= nil then
+					table.insert(self._T.detailViews, view)
+					local configured = definition
+					if spec.layers ~= nil then
+						local scale = self._T.hullAnimation._T.layers.rear.frameScales[1]
+						configured = {frames=definition.frames, socket=definition.socket, widthPixels=definition.widthPixels, frameSeconds=definition.frameSeconds, order=definition.order, mirrorWithHull=definition.mirrorWithHull, rotationSpeed=definition.rotationSpeed, canvasPixels=spec.layers.canvasPixels, canvasScaleX=scale.x, canvasScaleY=scale.y}
+					end
+					animator:Configure(self.shipView, configured)
+				else view:Destroy() end
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 引擎卸載時攝影機可能已停用；正常離場才切回上一台。
+		self.active = false
+		-- 世界卸載由引擎銷毀當前鏡頭，避免對停用的相機重複 Destroy。
+		self.cameraView = nil
+		self:ReleaseRange()
+	end
+end

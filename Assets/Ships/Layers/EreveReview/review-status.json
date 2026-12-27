@@ -1,0 +1,33 @@
+{
+  "status": "review_not_integrated",
+  "method": "built-in image_gen only, original PNG bytes preserved",
+  "current": {
+    "rear": "rear-body-v3.png",
+    "mast": "mast-sail-v2.png",
+    "front": "front-shell-v2.png"
+  },
+  "requirements": {
+    "rearRail": "straight",
+    "platform": "solid raised foredeck merged into bow, no bench legs",
+    "frontShell": "separate foreground layer",
+    "walkingHeight": "unchanged"
+  },
+  "dimensions": {
+    "rear-body-v3.png": {
+      "width": 1608,
+      "height": 978,
+      "colorType": 6
+    },
+    "mast-sail-v2.png": {
+      "width": 1610,
+      "height": 977,
+      "colorType": 6
+    },
+    "front-shell-v2.png": {
+      "width": 1572,
+      "height": 1001,
+      "colorType": 6
+    }
+  },
+  "limitation": "Image generator returned differing canvas dimensions. These are art review assets; engine scale/pivot calibration and stacked visual verification remain before production use."
+}

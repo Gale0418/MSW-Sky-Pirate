@@ -1,0 +1,91 @@
+{
+  "id": "small_sampan",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "prompt": "Use case: precise-object-edit. Image1 approved open rear-body geometry, exact canvas and perspective; Image2 starter boat identity/material reference ONLY. Create starter small_sampan rear-body layer FRAME0. FULL1608x978 transparent canvas, preserve Image1 exact geometry: straight horizontal far gunwale, open viewer-facing deck with NO near front wall or rail, compact raised SOLID wooden bow cannon platform with closed support merging into hull, rear internal stepped brass engine housing and right cylindrical nozzle with spaceship blue/cyan broken-white-core exhaust. Style from Image2: humble rich warm brown wood, simple polished brass rings and rope details, plain wooden curved paddle-like rear fins (NOT ivory feather wings), no fancy white hull skin. This is T0 starter, charming but less ornate than royalty. Maintain nozzle and platform exact positions/scales ofImage1, all lower body structure and deck full. No masts, sails, upright front center posts, foreground near shell, cannon, people, text. Transparent empty upper canvas, no crop/recenter/zoom. Full engine including rear nozzle casing and fins visible.",
+      "source": "generated_images/exec-85b43a43-db51-4589-acc8-fc9c26144fae.png",
+      "width": 1608,
+      "height": 978,
+      "qa": "pending"
+    },
+    {
+      "file": "mast-f0.png",
+      "prompt": "Use case: precise-object-edit. Image1 is strict isolated two-mast layer geometry/registration. Image2 is starter small_sampan brown wood/cream sail style reference ONLY. Create isolated starter rigging FRAME0. Full1610x977 transparent canvas, exact Image1 positions of BOTH masts/long shaft bottoms/rope endpoint coordinates and cloth extent. Replace white ivory post shafts with warm BROWN WOOD simple brass collars/caps and twisted hemp ropes matching starter. Sail is plain cream canvas, simpler one broad triangular flowing sail with a modest trailing split; no symbols, no feather-wing ornament. Short front brown post goes deeply down into lower hull (plain shaft end, no visible base ring), main mast also extends down. Keep all canvas empty areas, no hull/deck/platform/engine/cannon/person/text. Two posts and ropes only, NOT standing on any floor. No crop/recenter/zoom. All rigid coordinates strictly match Image1.",
+      "source": "generated_images/exec-003453de-9874-452e-90ca-aaeac6b9c0f8.png",
+      "width": 1609,
+      "height": 977,
+      "qa": "pending"
+    },
+    {
+      "file": "front.png",
+      "prompt": "Use case: precise-object-edit. Image1 approved foreground hull layer gives exact silhouette/canvas registration. Image2 starter boat gives MATERIAL and decoration identity only. Output starter small_sampan foreground near-side hull shell ONLY on FULL same canvas as Image1, shape remains in LEFT two thirds, right third empty. Preserve Image1 bow at x30, shell ending x1090, lower belly around y850, gold upper curved near gunwale. Render rich warm BROWN WOOD planked hull instead of white/cyan, simple BRASS edge strips, one blue circular glass port and gold/brass circular fitting, hemp rope swag instead of white draped fabric, and hanging bow diamond with cyan crystal matching Image2. Humble T0 simple style, no royal feather motif. Remove all rear rail/deck/platform/masts/sail/engine/fins/exhaust/cannon/characters. No filled black inside upper hull; background and open area above near rim fully transparent. Don't enlarge to canvas width, don't crop/recenter. Exact Image1 shell geometry must overlap same approved rear body.",
+      "source": "generated_images/exec-41fbd65a-17ec-4b54-90ee-447f86639206.png",
+      "width": 1572,
+      "height": 1001,
+      "qa": "pending"
+    },
+    {
+      "file": "rear-f1.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated starter brown-wood rear-body FRAME0 reference. Make engine animation FRAME1 ONLY. Full1608x978 transparent canvas, same exact boat positions/size. Freeze all brown hull structure, flat rear gunwale, small solid bow platform, floor, stern gold machinery, wooden paddle fins and engine nozzle. Only blue-cyan exhaust/white hot broken core flows RIGHT in a slightly compressed pulse; tiny bright motes move outward, subtle stable tail envelope. No front near hull skin/rail, masts/sails/ropes, cannon/person/text. No crop/recenter/zoom. Same rigid body.",
+      "source": "generated_images/exec-b138fb76-7565-4e5e-a0f2-660fbb7063f7.png",
+      "width": 1608,
+      "height": 978,
+      "qa": "pending"
+    },
+    {
+      "id": "small_sampan",
+      "file": "mast-f1.png",
+      "sources": [
+        "Assets/Ships/Layers/FleetV1/small_sampan/mast-f0.png"
+      ],
+      "prompt": "Use case: precise-object-edit. This isolated starter brown two-post rigging is exact FRAME0 registration. Output sail FRAME1. Identical full canvas and all post/cap/collar/rope positions and lengths, same scale/camera. Move ONLY cream sail cloth folds gently toward right trailing hem, small billowing cloth ripple; maintain all rigid attachment endpoints. No ship hull/deck/engine/cannon/person/text or extra objects. Empty canvas and transparent gaps preserved, don't crop/recenter. Four-frame wind animation, only cloth moves.",
+      "path": "generated_images/exec-0e05eb24-0888-4fee-b852-ad7d651ce8c7.png",
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "id": "small_sampan",
+      "file": "rear-f2.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated starter rear ship layer FRAME2 of four-frame looping spaceship exhaust animation. Reference is exact FRAME0 registration. Keep identical full canvas, ALL rigid wood deck/planks/platform/brass casing/fins/nozzle geometry and coordinates. Only redraw cyan blue magic thrust flowing right, white-hot clustered core traveling a little farther right, plume slightly narrower than frame0; preserve anchored nozzle start and similar plume envelope. No masts/sails/near front wall/cannon/character/text. Transparent background and upper blank canvas preserved, no crop/recenter/scale.",
+      "path": "generated_images/exec-81f3f055-5f1a-4df4-adf8-737fab4a9443.png",
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "id": "small_sampan",
+      "file": "mast-f2.png",
+      "prompt": "Use case: precise-object-edit. Isolated starter brown two-post rigging exact FRAME0 registration. Output sail FRAME2 of four-frame loop. Identical canvas and all pole/cap/collar/rope endpoints, lengths and positions. Change ONLY cream cloth interior folds: gentle wind wave now at lower trailing hem, middle cloth relaxes slightly. Maintain gold sail attachment knobs at original coordinates. No hull/deck/engine/cannon/person/text, transparent empty areas. No crop/recenter/scale. Only cloth moves.",
+      "path": "generated_images/exec-49cba449-b266-4d27-b47b-155b207fc9d0.png",
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "id": "small_sampan",
+      "file": "rear-f3.png",
+      "prompt": "Use case: precise-object-edit. Exact isolated starter rear ship layer FRAME3 of four-frame looping spaceship exhaust animation. Reference FRAME0 registration. Keep identical canvas, all rigid wood deck/platform/planks, brass casing, paddle fins and nozzle fixed. Only redraw cyan blue magic thrust flowing right: clustered white core flows outward, plume gently returning toward frame0 silhouette after narrower frame2, keep similar envelope and anchored nozzle start. No mast/sail/near front wall/cannon/person/text. Transparent empty upper canvas, no crop/recenter/rescale. No stray background patches.",
+      "path": "generated_images/exec-952c7dee-0fe3-41b7-ab23-42b9f707e51f.png",
+      "width": 1608,
+      "height": 978
+    },
+    {
+      "id": "small_sampan",
+      "file": "mast-f3.png",
+      "prompt": "Use case: precise-object-edit. Make a nearly pixel-registered FRAME3 from this exact isolated brown mast FRAME0. Keep both wooden vertical mast shafts, all gold rings, gold spheres, rope centerlines, endpoints and silhouette at precisely the reference coordinates and size. DO NOT shift or widen the rigging at all. Change only a small interior crease on the cream sail so its fabric has a subtle fourth wind pose, almost identical to original. Full original transparent canvas preserved. No additional object or hull. No crop/zoom/recenter.",
+      "path": "generated_images/exec-4c76d610-7fcc-499d-8d65-9cc596c6be23.png",
+      "width": 1609,
+      "height": 977
+    },
+    {
+      "id": "small_sampan",
+      "file": "thumbnail.png",
+      "prompt": "Use case: precise-object-edit. Correct ONLY the bottom of the short front wooden mast in this assembled starter ship thumbnail. Current short mast stops on top of the raised bow platform. It must continue VERTICALLY DOWN behind that platform all the way to the LOW main deck, hidden by foreground near hull; draw a visible narrow shaft segment at platform's right/back edge down to main deck, no foot on platform top. Keep its upper sphere, ropes, tall mast, sail and entire ship exactly unchanged. Do not move or enlarge any ship part. Compact raised left wooden platform remains. True clean transparency, remove stray red edge speckles. No cannon/person/text.",
+      "path": "generated_images/exec-d20ad205-c761-4a7b-91a4-a5110e4eb562.png",
+      "qa": "短桿下段被平台前面遮住，native分層版使用獨立長桿插入低甲板；縮圖為可能深度歧義，待獨立QA。",
+      "width": 1608,
+      "height": 978
+    }
+  ],
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/small_sampan.png"
+}

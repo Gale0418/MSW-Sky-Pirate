@@ -1,0 +1,901 @@
+{
+  "schemaVersion": 1,
+  "review": "read-only visual QA and native registration guidance; no composite/runtime acceptance",
+  "coordinateSpace": "each stern PNG raw pixel coordinates; x increases right, y down",
+  "affineConvention": "x'=a*x+b, y'=c*y+d; for plain canvas normalization use a=sternW/layerW,b=0,c=sternH/layerH,d=0. Where no reliable landmarks exist, sail affine is intentionally null pending native overlay.",
+  "ships": [
+    {
+      "id": "aqua",
+      "dims": {
+        "stern": [
+          1607,
+          979
+        ],
+        "mast": [
+          1608,
+          978
+        ],
+        "sail0": [
+          1608,
+          978
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        320,
+        634
+      ],
+      "cannonContact": [
+        320,
+        634
+      ],
+      "engineExit": [
+        1300,
+        690
+      ],
+      "mastBottom": [
+        855,
+        850
+      ],
+      "mastTop": [
+        855,
+        150
+      ],
+      "sailAttachUpper": null,
+      "sailAttachLower": null,
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9994,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0223,
+        0,
+        0.978,
+        0
+      ]
+    },
+    {
+      "id": "edelstein",
+      "dims": {
+        "stern": [
+          1608,
+          978
+        ],
+        "mast": [
+          1609,
+          978
+        ],
+        "sail0": [
+          1607,
+          979
+        ],
+        "bow": [
+          1571,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        320,
+        612
+      ],
+      "cannonContact": [
+        320,
+        612
+      ],
+      "engineExit": [
+        1260,
+        690
+      ],
+      "mastBottom": [
+        855,
+        850
+      ],
+      "mastTop": [
+        855,
+        150
+      ],
+      "sailAttachUpper": null,
+      "sailAttachLower": null,
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9994,
+        0,
+        1,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0235,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "ereve",
+      "dims": {
+        "stern": [
+          1608,
+          978
+        ],
+        "mast": [
+          1609,
+          977
+        ],
+        "sail0": [
+          1619,
+          971
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        300,
+        616
+      ],
+      "cannonContact": [
+        300,
+        616
+      ],
+      "engineExit": [
+        1260,
+        590
+      ],
+      "mastBottom": [
+        860,
+        840
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        580,
+        190
+      ],
+      "sailAttachLower": [
+        580,
+        740
+      ],
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9994,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0229,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "forest",
+      "dims": {
+        "stern": [
+          1608,
+          978
+        ],
+        "mast": [
+          1608,
+          978
+        ],
+        "sail0": [
+          1609,
+          978
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        320,
+        634
+      ],
+      "cannonContact": [
+        320,
+        634
+      ],
+      "engineExit": [
+        1209,
+        634
+      ],
+      "mastBottom": [
+        856,
+        840
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        895,
+        232
+      ],
+      "sailAttachLower": [
+        900,
+        535
+      ],
+      "sailAffine": [
+        0.5,
+        575,
+        0.5,
+        160
+      ],
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0229,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "gear",
+      "dims": {
+        "stern": [
+          1608,
+          978
+        ],
+        "mast": [
+          1608,
+          978
+        ],
+        "sail0": [
+          1608,
+          978
+        ],
+        "bow": [
+          1571,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        310,
+        632
+      ],
+      "cannonContact": [
+        310,
+        632
+      ],
+      "engineExit": [
+        1300,
+        690
+      ],
+      "mastBottom": [
+        855,
+        850
+      ],
+      "mastTop": null,
+      "sailAttachUpper": null,
+      "sailAttachLower": null,
+      "sailAffine": null,
+      "gearFrames": {
+        "files": [
+          "mechanism-f0.png",
+          "mechanism-f1.png",
+          "mechanism-f2.png",
+          "mechanism-f3.png"
+        ],
+        "alphaBboxes": [
+          [
+            33,
+            183,
+            1133,
+            843
+          ],
+          [
+            49,
+            128,
+            1545,
+            841
+          ],
+          [
+            268,
+            221,
+            1547,
+            889
+          ],
+          [
+            894,
+            69,
+            1490,
+            792
+          ]
+        ],
+        "registration": "per frame: identify gear wheel center and rim diameter; affine-scale that diameter to one common target (recommend 100-130 px in stern coordinates), then translate wheel center to the fixed stern mechanism point. Do not use alpha-bbox center because frames include asymmetric hands/needles."
+      },
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0235,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "herbtown",
+      "dims": {
+        "stern": [
+          1609,
+          978
+        ],
+        "mast": [
+          1609,
+          977
+        ],
+        "sail0": [
+          1608,
+          978
+        ],
+        "bow": [
+          1571,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        320,
+        638
+      ],
+      "cannonContact": [
+        320,
+        638
+      ],
+      "engineExit": [
+        1290,
+        650
+      ],
+      "mastBottom": [
+        855,
+        850
+      ],
+      "mastTop": null,
+      "sailAttachUpper": null,
+      "sailAttachLower": null,
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        0.9994,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        1,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0242,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "leafre",
+      "dims": {
+        "stern": [
+          1607,
+          979
+        ],
+        "mast": [
+          1609,
+          978
+        ],
+        "sail0": [
+          1609,
+          978
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        320,
+        614
+      ],
+      "cannonContact": [
+        320,
+        614
+      ],
+      "engineExit": [
+        1280,
+        650
+      ],
+      "mastBottom": [
+        855,
+        850
+      ],
+      "mastTop": null,
+      "sailAttachUpper": null,
+      "sailAttachLower": null,
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1.0006,
+        0,
+        0.999,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9988,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0223,
+        0,
+        0.978,
+        0
+      ]
+    },
+    {
+      "id": "lith",
+      "dims": {
+        "stern": [
+          1619,
+          971
+        ],
+        "mast": [
+          1619,
+          971
+        ],
+        "sail0": [
+          1620,
+          971
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        400,
+        568
+      ],
+      "cannonContact": [
+        400,
+        568
+      ],
+      "engineExit": [
+        1500,
+        565
+      ],
+      "mastBottom": [
+        970,
+        860
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        760,
+        110
+      ],
+      "sailAttachLower": [
+        740,
+        655
+      ],
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0293,
+        0,
+        0.97,
+        0
+      ]
+    },
+    {
+      "id": "maple",
+      "dims": {
+        "stern": [
+          1606,
+          979
+        ],
+        "mast": [
+          1608,
+          978
+        ],
+        "sail0": [
+          1620,
+          971
+        ],
+        "bow": [
+          1570,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        320,
+        610
+      ],
+      "cannonContact": [
+        320,
+        610
+      ],
+      "engineExit": [
+        1440,
+        585
+      ],
+      "mastBottom": [
+        860,
+        830
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        870,
+        245
+      ],
+      "sailAttachLower": [
+        860,
+        530
+      ],
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1.0012,
+        0,
+        0.999,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9988,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0229,
+        0,
+        0.978,
+        0
+      ]
+    },
+    {
+      "id": "merchant",
+      "dims": {
+        "stern": [
+          1608,
+          978
+        ],
+        "mast": [
+          1610,
+          977
+        ],
+        "sail0": [
+          1609,
+          977
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        310,
+        639
+      ],
+      "cannonContact": [
+        310,
+        639
+      ],
+      "engineExit": [
+        1225,
+        634
+      ],
+      "mastBottom": [
+        852,
+        845
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        866,
+        220
+      ],
+      "sailAttachLower": [
+        865,
+        535
+      ],
+      "sailAffine": [
+        0.55,
+        550,
+        0.5,
+        160
+      ],
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9988,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0229,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "red",
+      "dims": {
+        "stern": [
+          1606,
+          979
+        ],
+        "mast": [
+          1609,
+          977
+        ],
+        "sail0": [
+          1610,
+          977
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        293,
+        520
+      ],
+      "cannonContact": [
+        293,
+        520
+      ],
+      "engineExit": [
+        1205,
+        635
+      ],
+      "mastBottom": [
+        855,
+        838
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        880,
+        230
+      ],
+      "sailAttachLower": [
+        890,
+        530
+      ],
+      "sailAffine": [
+        0.55,
+        530,
+        0.54,
+        150
+      ],
+      "notes": "2026-10-21 stern-v5 narrow deck; TOP contact measured at wooden upper front edge, runtime recheck hull-occlusion-correction.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9994,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0229,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "rien",
+      "dims": {
+        "stern": [
+          1608,
+          978
+        ],
+        "mast": [
+          1609,
+          977
+        ],
+        "sail0": [
+          1608,
+          978
+        ],
+        "bow": [
+          1572,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        330,
+        610
+      ],
+      "cannonContact": [
+        330,
+        610
+      ],
+      "engineExit": [
+        1490,
+        575
+      ],
+      "mastBottom": [
+        860,
+        860
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        815,
+        110
+      ],
+      "sailAttachLower": [
+        815,
+        520
+      ],
+      "sailAffine": null,
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9994,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0229,
+        0,
+        0.977,
+        0
+      ]
+    },
+    {
+      "id": "sky",
+      "dims": {
+        "stern": [
+          1608,
+          978
+        ],
+        "mast": [
+          1609,
+          977
+        ],
+        "sail0": [
+          1609,
+          977
+        ],
+        "bow": [
+          1571,
+          1001
+        ]
+      },
+      "platformTopCenter": [
+        330,
+        585
+      ],
+      "cannonContact": [
+        330,
+        585
+      ],
+      "engineExit": [
+        1195,
+        636
+      ],
+      "mastBottom": [
+        856,
+        840
+      ],
+      "mastTop": null,
+      "sailAttachUpper": [
+        875,
+        232
+      ],
+      "sailAttachLower": [
+        890,
+        535
+      ],
+      "sailAffine": [
+        0.53,
+        550,
+        0.5,
+        155
+      ],
+      "notes": "2026-10-21 source TOP-plane visual measurement; native after-capture verification pending.",
+      "sternAffine": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "mastAffineNormalize": [
+        0.9994,
+        0,
+        1.001,
+        0
+      ],
+      "bowAffineNormalize": [
+        1.0235,
+        0,
+        0.977,
+        0
+      ]
+    }
+  ],
+  "bowAssessment": "bows are V1 front/bow layers and visually stylized front-half shell; do canvas-center normalization first. They are not a duplicate full stern silhouette, so whole-outline affine coincidence is neither achievable nor the correct seam criterion. Check only outer rail/deck at the front/rear join in native assembly.",
+  "validationLimit": "單機 PC，四相位定格及左右短距離實際走位；不是全地形／多人／所有動畫中間時間的驗證。",
+  "provenance": "Coordinates copied from per-ship manifest anchorEstimates/landmarksApprox when present; for aqua, edelstein, gear, herbtown, leafre the numeric landmarks are visual rough estimates from the displayed PNG, not pixel-sampled ground truth. All coordinates require native overlay calibration. Affines for known manifests are approximate starting proposals, not verified placements.",
+  "status": "2026-10-21 native 56 frame + 28 walk captures, final repair review"
+}

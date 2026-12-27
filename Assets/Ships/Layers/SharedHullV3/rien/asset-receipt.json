@@ -1,0 +1,37 @@
+{
+  "tool": "built-in image_gen",
+  "outputMime": "image/png",
+  "canvas": {
+    "width": 1608,
+    "height": 978
+  },
+  "copyMethod": "Node fs.copyFile only; no crop/resize/pixel edits",
+  "validation": "visual inspection only; dimensions read from PNG header; pixel-level overlay/alignment not tested",
+  "resourceRegistration": {
+    "method": "mcp asset_create_account_resource_storage_item; subsequent updates via asset_update_resource_storage_data",
+    "metadataReadback": "asset_get_account_resource_metadata_bulk",
+    "category": "sprite",
+    "subcategory": "object"
+  },
+  "ship": "rien",
+  "file": "rear.png",
+  "generatedSource": "generated_images/exec-3b8f07b3-28e5-44d8-a75a-24563b13f9f8.png",
+  "styleReference": "Assets/Ships/Layers/FleetV2/rien/stern.png",
+  "bytes": 826012,
+  "sha256": "b026f6b6968a38cedeabec1aa3ba1fcc28454ec0d9ed6c335c072ae0cdd0c95e",
+  "ruid": "5c4e9832ab7841689fd25fce0cb21c32",
+  "visualIssues": [
+    "未做逐像素疊圖比對；木板明暗與紋理僅目視判斷，可能有細微生成差異。"
+  ],
+  "prompt": "Use case: precise-object-edit\nAsset type: MapleStory Worlds transparent PNG ship rear sprite\nPrimary request: Create the Rien ice-harbor color skin as a faithful edit of Image 1.\nInput images: Image 1 is the exact target canvas and geometry master; Image 2 supplies only the Rien ice-blue, snow-white, gold, crystal and snowflake style.\nSubject: same stern-only ship graphic, no assembly.\nStyle/medium: same polished painted game sprite quality as Image 1.\nConstraints: output must remain exactly 1608 pixels wide by 978 pixels high, with transparent background. Preserve Image 1's exact outer contour and pixel placement. Do not alter size, crop, expand, or shift the canvas. The broad entire brown wooden plank area below the rear wall down to the bottom curved edge remains the same wood color, wood texture, plank lines, shading and shape. Do not add lower hull details. Change only the existing inside face of the far/rear wall to icy blue with small snowflakes, the existing engine/coupling to ice blue and gold with small snowflake accents, and the two existing fins to translucent crystal blue with their original exact outlines. Existing gold frame edges remain where they are.\nAvoid: any new or moved geometry, front wall, near-side shell, lower hull trim/stripe, gold front rail, platform, box, cannon, mast, sail, rope, flame/exhaust, person, flag, scenery, text, watermark. Image 2's geometry must not be copied.",
+  "sourceMother": "Assets/Ships/Layers/SharedHullV3/rear-mother.png",
+  "outputPath": "Assets/Ships/Layers/SharedHullV3/rien/rear.png",
+  "registeredMetadataReadback": {
+    "ruid": "5c4e9832ab7841689fd25fce0cb21c32",
+    "resourceType": "sprite",
+    "displayName": "GreatVoyage_ShipRear_Rien",
+    "subCategory": "object",
+    "version": "6ad888e8a95658c80d221816",
+    "serverMd5": "cb0d560d0b0992403ad1126949594a58"
+  }
+}

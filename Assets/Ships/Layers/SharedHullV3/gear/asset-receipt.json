@@ -1,0 +1,42 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: MapleStory Worlds rear ship sprite skin\nInput images: Image 1 is the exact edit target and sole geometry master. Image 2 is only gear-ship palette/detail inspiration; never copy its hull or deck.\nPrimary request: Create the gear skin through a tightly localized surface edit of Image 1.\nAbsolute geometry invariant: preserve Image 1's composition and structural boundaries. The very large, continuous warm wood-plank expanse across the center and lower half, all the way to the curved bottom outline, is the mother DECK surface and must remain the same warm wood. Do not convert, cover, recolor or shrink any part of this broad deck. Do not create a near-side outer hull, shell, side wall, cladding, lower band or front wall. The complete lower curved area remains the original visible wooden deck.\nOnly allowed visual edits:\n1) change the narrow far-side vertical gunwale/wall strip behind the deck (the existing thin upper band running along the back edge) to dark bronze/charcoal with small flush brass bolts and restrained gear-tooth surface motifs; do not extend decoration below the deck plane;\n2) recolor the existing engine rings/casing to bronze, steel gray and gold, keeping the engine core's exact center, size, exposed area and joint unchanged;\n3) recolor the existing two tail fins to deep red and gold, with their exact existing outlines and engine attachments.\nStyle: polished MapleStory cartoon sprite, crisp dark ink contours, vivid controlled highlights, matching Image 2's industrial bronze/gold treatment.\nCanvas: preserve exactly the transparent 1608x978 canvas and source alignment, scale, orientation, perspective and margins.\nConstraints: change only surface finish on the far-side wall strip, current engine casing and current tail-fin surfaces. Keep the entire broad deck unchanged.\nAvoid: any dark or red color outside the narrow far-side wall, any wall/shell/side plating on the near/front side or bottom curve, reshaping deck or bottom outline, copying Image 2's boat or raised platform, adding a separate platform, bow, cannon, mast, sail, flame, exhaust, smoke, people, water, background, text, logo, watermark, stretch, crop or reposition.",
+  "revision": "geometry-corrected",
+  "image": {
+    "alphaBoundsExclusive": [
+      0,
+      37,
+      1538,
+      900
+    ],
+    "height": 978,
+    "bytes": 704516,
+    "width": 1608,
+    "sha256": "6C3ECF9E412931085AF50CA8D2A5BE7C4C608C47218B8C0B322B4B8A1743E821"
+  },
+  "superseded": {
+    "bytes": 745171,
+    "height": 978,
+    "note": "Initial variant rejected for adding near-side dark wall; replaced by this localized edit.",
+    "width": 1608,
+    "sha256": "AA20878E6D730E3DDEB52B78E7BEF080352C75F5A3D51887B7A482FDBAD92FC8"
+  },
+  "source": {
+    "image1Role": "Only geometry master and edit target",
+    "image2Role": "Style reference selected by absent currentStern fallback",
+    "image1": "Assets/Ships/Layers/SharedHullV3/rear-mother.png",
+    "image2": "Assets/Ships/Layers/FleetV2/gear/stern.png",
+    "generationPath": "generated_images/exec-c7e5d335-0523-4f51-b6ef-ea278fe9e9f3.png"
+  },
+  "review": "Visual inspection confirms the full continuous warm-wood center/lower deck and curved bottom remain unchanged; bronze gear decoration is confined to the far-side wall strip, with existing engine casing and fins recolored. Canvas matches mother at 1608x978. No near-side shell, platform, cannon, mast, sail, flame, exhaust, or people.",
+  "assetId": "gear",
+  "file": "Assets/Ships/Layers/SharedHullV3/gear/rear.png",
+  "resource": {
+    "subcategory": "object",
+    "md5": "b627cc245ffc8408de978d32663322fe",
+    "name": "Gear Ship Rear Skin",
+    "category": "sprite",
+    "ruid": "42e55f9125a24633a2f80b25bde150d0",
+    "metadataReadbackConfirmed": true,
+    "windowsModBytes": 704595
+  }
+}

@@ -27,6 +27,8 @@ def runtime():
         log=function(...) end
         log_warning=function(...) end
         _UtilLogic={ServerElapsedSeconds=0}
+        _GreatVoyageEncounterData={GetProjectileSpeed=function(self) return 12 end, GetProjectileFlightSeconds=function(self,sx,sy,ex,ey) local dx,dy=ex-sx,ey-sy; return math.sqrt(dx*dx+dy*dy)/12 end, GetBattleProjectionPosition=function(self,uid,elapsed) return Vector2(-5,0) end}
+        Vector2=function(x,y) return {x=x,y=y} end
         _UserService={GetUserEntityByUserId=function() return nil end}
         Data={_T={}}
         Voyage={_T={}}
@@ -42,7 +44,7 @@ def runtime():
             local state={status='sailing',originId='forest',money=1000,pendingBounty=0,bountyCredit=0,economyRevision=0,shipRevision=0,
                 ship={hull=hull,maxHull=hull,shield=0,maxShield=0,armor=0,maxArmor=0,stats={}}}
             local battle={id='fixture',phase='active',settled=false,enemies={},kills=0,bounty=0,screenLimit=limit,
-                playerDamage=damage,playerAttackIntervalSeconds=1,flightSeconds=0.6,nextPlayerAttackAt=1,playerShotSequence=0,enemyShotSequence=0}
+                playerDamage=damage,playerAttackIntervalSeconds=1,startedAt=0,nextPlayerAttackAt=1,playerShotSequence=0,enemyShotSequence=0}
             for i=1,count do table.insert(battle.enemies,{uid=i,id='species'..i,name='怪'..i,hp=12,maxHp=12,damage=2,interval=2,bounty=i*100,claimed=false,active=false}) end
             state.airBattle=battle
             Voyage:RefreshBattleRoster(battle,0)

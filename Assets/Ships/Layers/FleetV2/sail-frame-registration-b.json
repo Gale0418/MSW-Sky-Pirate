@@ -1,0 +1,504 @@
+{
+  "schema": "sail-frame-registration-b/1",
+  "purpose": "Read-only visual estimate for native transform calibration; no PNGs modified.",
+  "coordinateSystem": "Per-frame PNG pixels from top-left; dimensions recorded per frame. Estimated from individually viewed source PNGs, not pixel-snapped; use as starting values only.",
+  "method": "f0 is identity reference per ship. For each frame, the supplied main-sail upper-left/lower-left anchors are paired with f0 and affine coefficients are computed as x'=a*x+b and y'=c*y+d. Flag anchors are reported independently; a single whole-sprite affine may not also align animated flags exactly.",
+  "frames": {
+    "lith": {
+      "fitAnchors": [
+        "mainAttachmentEstimate.upperLeft",
+        "mainAttachmentEstimate.lowerLeft"
+      ],
+      "f0Transform": {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "d": 0
+      },
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "dimensions": {
+            "width": 1620,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              762,
+              112
+            ],
+            "lowerLeft": [
+              746,
+              661
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f1.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              762,
+              112
+            ],
+            "lowerLeft": [
+              720,
+              635
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 13,
+            "c": 1.04971,
+            "d": -5.57
+          }
+        },
+        {
+          "file": "sail-f2.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              762,
+              111
+            ],
+            "lowerLeft": [
+              711,
+              640
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 17.5,
+            "c": 1.03781,
+            "d": -3.2
+          }
+        },
+        {
+          "file": "sail-f3.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              762,
+              111
+            ],
+            "lowerLeft": [
+              742,
+              653
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 2,
+            "c": 1.01292,
+            "d": -0.43
+          }
+        }
+      ],
+      "visualNotes": "大型帆左上球扣位置穩；下左帆緣/金邊端點隨帆形漂移，f1/f2需較強水平補償，係數低信心。小三角副帆是獨立布面，不納入主帆 affine。"
+    },
+    "rien": {
+      "fitAnchors": [
+        "mainAttachmentEstimate.upperLeft",
+        "mainAttachmentEstimate.lowerLeft"
+      ],
+      "f0Transform": {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "d": 0
+      },
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "dimensions": {
+            "width": 1608,
+            "height": 978
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              650,
+              198
+            ],
+            "lowerLeft": [
+              643,
+              766
+            ]
+          },
+          "flagAttachmentEstimate": {
+            "root": [
+              742,
+              95
+            ]
+          },
+          "transformToF0": {
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f1.png",
+          "dimensions": {
+            "width": 1608,
+            "height": 978
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              650,
+              195
+            ],
+            "lowerLeft": [
+              642,
+              757
+            ]
+          },
+          "flagAttachmentEstimate": {
+            "root": [
+              738,
+              91
+            ]
+          },
+          "transformToF0": {
+            "a": 1,
+            "b": 0.5,
+            "c": 1.01068,
+            "d": 0.92
+          }
+        },
+        {
+          "file": "sail-f2.png",
+          "dimensions": {
+            "width": 1608,
+            "height": 978
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              650,
+              195
+            ],
+            "lowerLeft": [
+              642,
+              765
+            ]
+          },
+          "flagAttachmentEstimate": {
+            "root": [
+              739,
+              90
+            ]
+          },
+          "transformToF0": {
+            "a": 1,
+            "b": 0.5,
+            "c": 0.99649,
+            "d": 3.68
+          }
+        },
+        {
+          "file": "sail-f3.png",
+          "dimensions": {
+            "width": 1608,
+            "height": 978
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              650,
+              190
+            ],
+            "lowerLeft": [
+              642,
+              765
+            ]
+          },
+          "flagAttachmentEstimate": {
+            "root": [
+              738,
+              77
+            ]
+          },
+          "transformToF0": {
+            "a": 1,
+            "b": 0.5,
+            "c": 0.98783,
+            "d": 10.31
+          }
+        }
+      ],
+      "visualNotes": "以主帆左上毛邊/金扣與左下角對齊；雪花旗為同 PNG 內獨立飄布，flagAttachment 是旗布左側根部中心估值。主帆 affine 不會同時消除旗布自身相對位移；應依原生 mast 旗桿再確認旗布根部。"
+    },
+    "ereve": {
+      "fitAnchors": [
+        "mainAttachmentEstimate.upperLeft",
+        "mainAttachmentEstimate.lowerLeft"
+      ],
+      "f0Transform": {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "d": 0
+      },
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              579,
+              191
+            ],
+            "lowerLeft": [
+              578,
+              744
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f1.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              579,
+              191
+            ],
+            "lowerLeft": [
+              578,
+              744
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f2.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              579,
+              191
+            ],
+            "lowerLeft": [
+              578,
+              744
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f3.png",
+          "dimensions": {
+            "width": 1620,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperLeft": [
+              579,
+              191
+            ],
+            "lowerLeft": [
+              578,
+              744
+            ]
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        }
+      ],
+      "visualNotes": "無旗布；白羽大帆上下左金扣基本同座標，肉眼估值四幀一致。a係數因兩個x錨點只差1px而病態，固定採a=1、b=0，避免放大估點誤差；y可identity。"
+    },
+    "maple": {
+      "fitAnchors": [
+        "mapleLeafSail.upperSleeveLoopCenter",
+        "mapleLeafSail.lowerSleeveLoopCenter"
+      ],
+      "f0Transform": {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "d": 0
+      },
+      "frames": [
+        {
+          "file": "sail-f0.png",
+          "dimensions": {
+            "width": 1620,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperSleeveLoopCenter": {
+              "x": 402,
+              "y": 217
+            },
+            "lowerSleeveLoopCenter": {
+              "x": 402,
+              "y": 735
+            }
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f1.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperSleeveLoopCenter": {
+              "x": 402,
+              "y": 217
+            },
+            "lowerSleeveLoopCenter": {
+              "x": 402,
+              "y": 735
+            }
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1.000618,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f2.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperSleeveLoopCenter": {
+              "x": 402,
+              "y": 217
+            },
+            "lowerSleeveLoopCenter": {
+              "x": 402,
+              "y": 735
+            }
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1.000618,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        },
+        {
+          "file": "sail-f3.png",
+          "dimensions": {
+            "width": 1619,
+            "height": 971
+          },
+          "mainAttachmentEstimate": {
+            "upperSleeveLoopCenter": {
+              "x": 402,
+              "y": 217
+            },
+            "lowerSleeveLoopCenter": {
+              "x": 402,
+              "y": 735
+            }
+          },
+          "flagAttachmentEstimate": null,
+          "transformToF0": {
+            "a": 1.000618,
+            "b": 0,
+            "c": 1,
+            "d": 0
+          }
+        }
+      ],
+      "visualNotes": "Redesigned four frames are now one standalone five-lobed leaf sail, no flags; sleeve-loop coordinates are visually estimated on the full PNG canvas, +/-5 px. f0 is identity; f1-f3 loops are aligned by intent and differ only by 1 px canvas width. Previous flag coordinates are retired."
+    }
+  },
+  "nativeAssemblyQA": {
+    "screenshotDir": "%USERPROFILE%/AppData/LocalLow/nexon/MapleStory Worlds/McpScreenshots/",
+    "screenshotFiles": {
+      "maple": "maker_play_20261020_131821_916.png",
+      "lith": "maker_play_20261020_131826_477.png",
+      "ereve": "maker_play_20261020_131830_030.png",
+      "rien": "maker_play_20261020_131834_494.png"
+    },
+    "reviewStatus": "Visual screenshot review only; no edits and no runtime pass claim.",
+    "observations": {
+      "maple": [
+        "當前截圖桅杆/支架有多處穿過船底，請依 root 已排定調整縮短至甲板。",
+        "楓葉扇帆與右側蝸殼引擎重疊，主帆根點/葉柄落在引擎上方；引擎殼與船身接縫被帆和焰尾遮住，需隱藏帆再確認。",
+        "大旗與兩面小旗在 sail PNG 內獨立飄動，截圖未見可核對的旗桿固定點，需逐旗檢查原生對位。"
+      ],
+      "lith": [
+        "主帆左上金扣在原生圖約比主桅中心向左 90–100 螢幕像素，主帆下緣也橫跨桅杆；請把 mast 頂掛點和帆左上扣對上。",
+        "桅杆支腳仍穿過下船殼，root 已列入修正。",
+        "帆布遮住船尾噴口/機殼接縫大半；藍焰可見但接縫 QA 需暫時隱藏 sail。"
+      ],
+      "ereve": [
+        "主帆左上扣約位於畫面 x≈300，直桅中心約 x≈433，差約 130 螢幕像素；若此扣應接主桅，需右移/重新對掛點，若接前支索則需確認索線端點。",
+        "桅杆底支撐有穿過船底的部分；root 已統一修短。",
+        "羽翼引擎與船尾接縫被帆下緣局部遮住，焰尾靠近出口但需遮帆檢查噴口中心。"
+      ],
+      "rien": [
+        "主帆左上毛邊約 x≈334，主桅中心約 x≈433，向左偏約 100 螢幕像素；請核對左上扣應接前支索或主桅。",
+        "雪花旗布從桅頂附近向左伸出，旗布根點與固定旗桿短臂需核對；旗布本身已在 sail 幀內。",
+        "冰翼引擎/船尾接縫被主帆及焰尾遮住局部；焰尾可見，噴口高低可再按根部中心校正。"
+      ]
+    }
+  }
+}

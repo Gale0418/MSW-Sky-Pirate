@@ -1,0 +1,161 @@
+{
+  "schema": "fleet-v2-static-dynamic",
+  "shipId": "herbtown",
+  "status": "awaiting-native-registration-and-runtime-QA",
+  "imageProcessing": "Original imagegen bytes copied without pixel editing; bow reused byte-for-byte",
+  "files": [
+    {
+      "file": "bow.png",
+      "width": 1571,
+      "height": 1001,
+      "sha256": "837fb3c9165daf37463544f737227501adfafaa186c02a2edf09117261e620da",
+      "source": "FleetV1/herbtown/front.png"
+    },
+    {
+      "file": "mast.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "98fa2b31758e8aebe96a6a3282ad489754e0a9d7fff17c1c9d06ad9f842fd478",
+      "source": "generated_images/exec-289993e9-5a2b-45f5-af8a-4ff6df1617ef.png"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "246c2fec1ec7a6d811ede7e7468e8aa5137cca55b48f40fc6d44cce6dd27b980",
+      "source": "generated_images/exec-67228b09-49ae-4f93-a85d-7ee824f257ed.png"
+    },
+    {
+      "file": "stern.png",
+      "width": 1609,
+      "height": 978,
+      "sha256": "7ff788909b8e7e9a3905c9236c5867d9fc91b091b03456c44da32e9c20c25b0b",
+      "source": "generated_images/exec-cdc73086-8b79-471c-b74b-388ea52475e4.png"
+    }
+  ],
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1571,
+      "height": 1001,
+      "sha256": "837fb3c9165daf37463544f737227501adfafaa186c02a2edf09117261e620da"
+    },
+    {
+      "file": "mast.png",
+      "width": 1609,
+      "height": 977,
+      "sha256": "98fa2b31758e8aebe96a6a3282ad489754e0a9d7fff17c1c9d06ad9f842fd478"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "246c2fec1ec7a6d811ede7e7468e8aa5137cca55b48f40fc6d44cce6dd27b980"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "fd0d19db5cd322d0f7162f72f3c0ac38fc22a8a1bef761101770c2205183d29f"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "94fb48a6995d493674571e06b385f2f97bc80b62b17a6dc8662806d7c505ccb9"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "6693f9b3a1ef693b3ab31d44483b6981e87a5745cab527f1a64cfa0d0a08c095"
+    },
+    {
+      "file": "thumbnail.png",
+      "width": 1610,
+      "height": 977,
+      "sha256": "18329ebf0a7f58c7a11d03fda522c2d3a17d41cc02684cf72c583afc48e2d87c"
+    },
+    {
+      "file": "../../SharedHullV3/herbtown/rear.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "90efa1d3dfa63f9448cb9dc56c913657e0f22dc72136d44eccb419e7715be73c"
+    }
+  ],
+  "currentMast": {
+    "file": "mast.png",
+    "ruid": "ec5f2147d4144c8a94fbd1b3765d19d6",
+    "width": 1609,
+    "height": 977,
+    "sha256": "98fa2b31758e8aebe96a6a3282ad489754e0a9d7fff17c1c9d06ad9f842fd478",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only"
+  },
+  "currentSails": [
+    {
+      "file": "sail-f0.png",
+      "ruid": "89f4729e814d4237bcb265282a59bafd",
+      "width": 1608,
+      "height": 978,
+      "sha256": "246c2fec1ec7a6d811ede7e7468e8aa5137cca55b48f40fc6d44cce6dd27b980",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f1.png",
+      "ruid": "7bccdae206d84053be0866b1cb5078a6",
+      "width": 1608,
+      "height": 978,
+      "sha256": "fd0d19db5cd322d0f7162f72f3c0ac38fc22a8a1bef761101770c2205183d29f",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f2.png",
+      "ruid": "615fcec452de4fa393c1743d9db6994e",
+      "width": 1608,
+      "height": 978,
+      "sha256": "94fb48a6995d493674571e06b385f2f97bc80b62b17a6dc8662806d7c505ccb9",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f3.png",
+      "ruid": "e666598bce77455c8621109847e68fef",
+      "width": 1608,
+      "height": 978,
+      "sha256": "6693f9b3a1ef693b3ab31d44483b6981e87a5745cab527f1a64cfa0d0a08c095",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 0.65,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 31.558
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "currentStern": {
+    "file": "../../SharedHullV3/herbtown/rear.png",
+    "ruid": "209a9085e65e4bc19b1bdcda4fd1f74a",
+    "width": 1608,
+    "height": 978,
+    "sha256": "90efa1d3dfa63f9448cb9dc56c913657e0f22dc72136d44eccb419e7715be73c",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  }
+}

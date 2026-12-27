@@ -1,0 +1,278 @@
+{
+  "id": "forest",
+  "version": "FleetV2",
+  "sourceFiles": {
+    "stern": "FleetV1/forest/rear-f0.png",
+    "mast": "FleetV1/forest/mast-f0.png",
+    "bow": "FleetV1/forest/front.png"
+  },
+  "assets": {
+    "stern": {
+      "file": "stern.png",
+      "source": "FleetV1/forest/rear-f0.png",
+      "dimensions": [
+        1608,
+        978
+      ],
+      "prompt": "固定 forest 後殼層：保留森林船後艙、蘑菇葉片引擎外殼、木甲板與藤葉；移除藍色焰尾；緊湊實心延伸船殼並保留透視弧線；只在左前甲板保留平整小平台；不畫近前殼、桅杆或帆。保留原畫布與構圖。",
+      "qa": "焰尾已移除；引擎外殼及平台保留；艉側弧線連續；輸出1608x978，與rear源同尺寸。"
+    },
+    "mast": {
+      "file": "mast.png",
+      "source": "FleetV1/forest/mast-f0.png",
+      "dimensions": [
+        1608,
+        978
+      ],
+      "prompt": "在原mast完整畫布上移除帆布，只保留兩根木桅杆、金色帽與套環、藤葉細節、全部索具和固定件；帆區及邊框完全透明，不裁切/縮放/置中。第一版有灰色帆影，第二次針對該影像清除後採用。",
+      "qa": "桅杆/索具目視完整，帆區無灰影；輸出比來源寬少1px（來源1609x978，輸出1608x978），可用transform正規化。"
+    },
+    "bow": {
+      "file": "bow.png",
+      "source": "FleetV1/forest/front.png",
+      "dimensions": [
+        1572,
+        1001
+      ],
+      "method": "原始位元組複製，未改動。"
+    },
+    "sailFrames": [
+      {
+        "file": "sail-f0.png",
+        "source": "FleetV1/forest/mast-f0.png",
+        "dimensions": [
+          1609,
+          978
+        ],
+        "prompt": "從原帆桅圖層精確分離現有象牙色帆布與綠色藤葉圖案，保留原帆形、方向與完整畫布位置；移除桅杆、帽飾、金屬件、繩索及索具；帆外透明。生成結果仍需native transform scale約0.5、translate約(+575,+160)才可把其放大輪廓對齊原帆錨點；不要宣稱已原位配準。",
+        "qa": "帆形與三個波瓣剪影一致；各幀僅有細微布料變形；output silhouette較原帆約大一倍並偏左上，需native affine normalize。frame0另有一個孤立綠色像素，邊緣有少量亮色抗鋸齒雜點，需pixel QA決定是否可接受。"
+      },
+      {
+        "file": "sail-f1.png",
+        "source": "sail-f0.png",
+        "dimensions": [
+          1608,
+          978
+        ],
+        "prompt": "保持frame0同一畫布、帆界、尺寸、藤葉圖樣與帆角，僅將中央布面向外鼓起並加入兩道淺風褶，尾緣微微下垂；帆外透明。",
+        "qa": "帆形與三個波瓣剪影一致；各幀僅有細微布料變形；output silhouette較原帆約大一倍並偏左上，需native affine normalize。frame0另有一個孤立綠色像素，邊緣有少量亮色抗鋸齒雜點，需pixel QA決定是否可接受。"
+      },
+      {
+        "file": "sail-f2.png",
+        "source": "sail-f0.png",
+        "dimensions": [
+          1608,
+          978
+        ],
+        "prompt": "保持frame0同一畫布、帆界、尺寸、藤葉圖樣與帆角，讓布面微微內收，兩個尾部波瓣上揚並帶淺弧褶；帆外透明。",
+        "qa": "帆形與三個波瓣剪影一致；各幀僅有細微布料變形；output silhouette較原帆約大一倍並偏左上，需native affine normalize。frame0另有一個孤立綠色像素，邊緣有少量亮色抗鋸齒雜點，需pixel QA決定是否可接受。"
+      },
+      {
+        "file": "sail-f3.png",
+        "source": "sail-f0.png",
+        "dimensions": [
+          1608,
+          978
+        ],
+        "prompt": "保持frame0同一畫布、帆界、尺寸、藤葉圖樣與帆角，讓布面被一陣風拉緊，上部尾角微微翻起、下部有一道柔和斜褶；帆外透明。",
+        "qa": "帆形與三個波瓣剪影一致；各幀僅有細微布料變形；output silhouette較原帆約大一倍並偏左上，需native affine normalize。frame0另有一個孤立綠色像素，邊緣有少量亮色抗鋸齒雜點，需pixel QA決定是否可接受。"
+      }
+    ]
+  },
+  "landmarksApprox": {
+    "coordinateSpace": "source rear/mast canvas 1608x978",
+    "platformTopCenter": [
+      330,
+      605
+    ],
+    "engineExitCenter": [
+      1209,
+      634
+    ],
+    "mastBottom": [
+      856,
+      840
+    ],
+    "sailAttachments": {
+      "upperLeft": [
+        895,
+        232
+      ],
+      "lowerLeft": [
+        900,
+        535
+      ],
+      "trailingUpper": [
+        1070,
+        300
+      ],
+      "trailingMid": [
+        1260,
+        390
+      ],
+      "trailingLower": [
+        1350,
+        460
+      ]
+    }
+  },
+  "registration": {
+    "stern": "same width/height as rear source",
+    "mast": "output width 1608 vs source 1609; normalize with transform",
+    "sail": "output silhouette far larger than original in source canvas; transform approx scale 0.5 and translation +575,+160 maps its bounding box to source sail area, but native affine registration of anchor landmarks is not verified; shape difference remains for parent pixel QA"
+  },
+  "rejectedAttempts": [
+    {
+      "source": "FleetV1/forest/rear-f0.png",
+      "reason": "initial stern generation is superseded by final saved copy; one accidental generation was not used."
+    },
+    {
+      "source": "FleetV1/forest/mast-f0.png",
+      "reason": "first mast extraction left gray translucent sail ghost; superseded by targeted cleanup."
+    },
+    {
+      "source": "FleetV1/forest/mast-f0.png",
+      "reason": "first sail generation did not follow sail anchor placement and was discarded."
+    }
+  ],
+  "thumbnailPrompt": "Create a complete, polished game asset thumbnail of the assembled Forest-region sampan ship, using the references by role: the FleetV1 thumbnail is only the composition/canvas and overall visual scale guide; FleetV2 forest stern is the rear hull and deck silhouette; FleetV2 forest bow is the near/front shell layer; FleetV2 forest mast is the static mast; FleetV2 forest sail-f0 is its regional sail cloth. Reconstruct a single coherent ship that clearly uses the new FleetV2 smoothly curved stern hull, solid compact flat deck platform and forest-specific sail silhouette. Keep the tiny aft engine flame in the same location and scale as the V1 thumbnail. Forest port identity: leafy treehouse craft, mushroom-cap details, vine lashings, friendly slime-like translucent green material accents, mossy wood and carved leaf motifs. Preserve the V1 thumbnail's full transparent canvas, ship placement, orientation, proportions and sprite-art style; do not crop, resize, move the ship, or add a background. Render only the complete ship, no people, no cannons or gun turrets, no text, no extra frame. Keep the flame small and attached to the stern engine outlet. Integrate all layers naturally and avoid doubling the sail or mast.",
+  "thumbnailSourceFilename": "generated_images/exec-d5e3d211-72d8-44b0-a9bb-c6652aeabdf7.png",
+  "thumbnailDimensions": {
+    "width": 1608,
+    "height": 978
+  },
+  "thumbnailTransparencyEditPrompt": "Edit this existing ship thumbnail only to make the background truly transparent. Preserve the entire forest sampan artwork, its colors, details, linework, ship position, orientation, proportions, engine glow, and complete full canvas as faithfully as possible. The gray checkerboard is a fake opaque background and must be entirely removed to alpha transparency; do not leave any checker pattern, white halo, matte, or background. Keep the ship and blue engine flame fully opaque with clean antialiased edges. Do not crop or redesign anything, do not add any objects, text, people, weapons, or frame. Output a PNG with real transparency.",
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1572,
+      "height": 1001,
+      "sha256": "f437db85f6d2507e505a8c9db18c8883aecedfbd71bd2fff1acccf20a91fed3e"
+    },
+    {
+      "file": "mast.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "d6bfb081225381d99442a78b6a661042e2405232ef4ff590d1b11a01a859437c"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1609,
+      "height": 978,
+      "sha256": "b432b2a118b473b17e4caaf653e32f9bb0a7c335a5089468215c034b1d92547d"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "e306a5c6145a3e6932eb1c94e29191f08a7024bb04a052b8ed042073de959dcc"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "ebb78d7db5c75ae323866acaed092deb087f6183f02c69323f9da9fa7d0a50eb"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "d57cfd5335e4c3f49020fb0d2d38d03f7fb08c0c5421b243b39abf998a5025cf"
+    },
+    {
+      "file": "thumbnail.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "2159ac5f5cfa6e4527432e71fddb66ad2c6fb6bb531fd790e05812baec778e07"
+    },
+    {
+      "file": "../../SharedHullV3/forest/rear.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "c8ef47ea0b60b38a111dc57a6cc443cfdb4a9e58805e7e76f33867197a2226bd"
+    }
+  ],
+  "currentStern": {
+    "file": "../../SharedHullV3/forest/rear.png",
+    "ruid": "8b0de93c3dee459d93a61713375348d3",
+    "width": 1608,
+    "height": 978,
+    "sha256": "c8ef47ea0b60b38a111dc57a6cc443cfdb4a9e58805e7e76f33867197a2226bd",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  },
+  "currentMast": {
+    "file": "mast-v3.png",
+    "ruid": "561f700b96c3414691cc69bd4799337f",
+    "width": 1608,
+    "height": 978,
+    "sha256": "840ee5b4dd69ebc90aad2fe32e0fdcfffb72027378a2ce5b05287dc493582dbc",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only",
+    "provenance": "generated-a.json"
+  },
+  "currentSails": [
+    {
+      "file": "sail-v3-f0.png",
+      "ruid": "ebceac1a69eb402cba1a142172b7c75f",
+      "width": 1608,
+      "height": 978,
+      "sha256": "86f5fdd62c35e1822e488bce36bf7ab5d1ca8453d4c2d2f696012d71ff7f8301",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f1.png",
+      "ruid": "6748eefdae724af2a6ba883ce355d277",
+      "width": 1608,
+      "height": 978,
+      "sha256": "8899c776bb3cbb917d19cef65046548fa1ba8d42ecd48af7b8d62f92ad976c17",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f2.png",
+      "ruid": "eecf71b8c53b44c9ad2310ed47496577",
+      "width": 1608,
+      "height": 978,
+      "sha256": "b8bcc8294823e3ee6c3bcb1ddb3f195c91f6657af7990d93e28fea046f3e33d6",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-v3-f3.png",
+      "ruid": "4c48edef127b4c5686a96c0d2f3bd253",
+      "width": 1608,
+      "height": 978,
+      "sha256": "af3e9355a8625a1606b40822f13e05c9aa6c7da80e27da884087dc5c379a9f74",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 0.72,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 25.823
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "files": {
+    "stern": {
+      "path": "../../SharedHullV3/forest/rear.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    }
+  }
+}

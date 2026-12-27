@@ -1,0 +1,11 @@
+{
+  "file": "rear-body-v4.png",
+  "ruid": "c8cf1548fc05448dbb24f1f5ac468204",
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Image1 is edit target: rear-body layer of the airship. Image2 is original assembled design reference ONLY for the small gold stern engine housing on interior deck near x960,y590. Make ONLY TWO local corrections to Image1 while preserving exact 1608x978 transparent canvas, boat framing, all silhouette coordinates, straight horizontal back gunwale, open front side, wooden deck/base, existing right engine nozzle/fins and cyan-white flame. (1) Reduce oversized raised foredeck stage. Its left edge remains merged into bow at x170; current right/back corner x560 must move LEFT to x460. Its top back edge remains around y575, top front edge y645; right/front corner moves from x500 to x410. Closed wooden support continues down to main deck y715. Thus it is a compact solid raised bow cannon platform, about 290px wide instead of400, not a bench, no open legs or gap under it. Fill newly exposed right-hand area with flat matching main deck planks. (2) Restore the missing small stern machinery housing that Image2 shows immediately inside the aft/right gunwale in front of the engine: a compact stepped gold/brass mechanical casing with squared gold top blocks at approximately x945..1020, y560..630, integrated into the inside rear deck and linked to the existing outside engine. Keep it low and behind future foreground hull; use original simple gold block design, not extra large machinery, no added smokestack or huge gears. Preserve the existing complete external black/cyan nozzle, gold engine mounting bracket, wing-like fins and blue glowing white-core exhaust in Image1 EXACTLY, including positions and lengths. Do not remove engine or exhaust. Keep no masts, no sail, no ropes, no foreground near-side wall/rim, no cannon, no people. No text, no guides, no black marks, genuine alpha background. Maintain exact full-canvas registration with Image1; all unrelated parts unchanged.",
+  "size": {
+    "width": 1608,
+    "height": 978
+  },
+  "change": "縮短前平台，恢復船尾甲板內的金色機構"
+}

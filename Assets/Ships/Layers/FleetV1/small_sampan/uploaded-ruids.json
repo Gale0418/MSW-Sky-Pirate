@@ -1,0 +1,47 @@
+{
+  "id": "small_sampan",
+  "status": "native_verified",
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "ruid": "da075213be51409a88b2958df59bf6ea"
+    },
+    {
+      "file": "rear-f1.png",
+      "ruid": "70c50fc16b7e4da7a777b78273a9ea72"
+    },
+    {
+      "file": "rear-f2.png",
+      "ruid": "021d4399c64d44b296bdff714508ff74"
+    },
+    {
+      "file": "rear-f3.png",
+      "ruid": "2d5f76a5cc6e48ad96f4fac753a90624"
+    },
+    {
+      "file": "mast-f0.png",
+      "ruid": "102043c6851d448ca7b55f72443e6524"
+    },
+    {
+      "file": "mast-f1.png",
+      "ruid": "5cf23c6104c64041a853e6b7af5eaf29"
+    },
+    {
+      "file": "mast-f2.png",
+      "ruid": "9f567dc436a2447f800c6ddcaf8bb4c7"
+    },
+    {
+      "file": "mast-f3.png",
+      "ruid": "ee7cdbba0b2d486fa8ec7c4c10ff72bd"
+    },
+    {
+      "file": "front.png",
+      "ruid": "44d4f40668ce477b995564f5aefe7563"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "4ea9f6f9785c495d9e1a69e67535c378"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

@@ -1,0 +1,250 @@
+{
+  "shipId": "gear",
+  "status": "native_verified",
+  "generationTool": "built-in image_gen",
+  "referenceTemplates": {
+    "rear": "Assets/Ships/Layers/EreveReview/rear-body-v4.png",
+    "mast": "Assets/Ships/Layers/EreveReview/mast-sail-v2.png",
+    "front": "Assets/Ships/Layers/EreveReview/front-shell-v2.png"
+  },
+  "assets": {
+    "rear-f0.png": {
+      "source": "generated_images/exec-9f891024-39e8-4fba-b2c9-8e5a638277c0.png",
+      "prompt": "Use case: precise-object-edit. Repaint this EXACT open rear ship layer in place as clockwork gear 齒輪號. Same full1608x978 canvas and geometry. Change only material accents: warm wood/brass with red-painted stern fins. Replace small stepped interior gold machinery at stern x930..1010,y550..620 with a small clearly visible golden mechanical cog and ONE red indicator hand pointing UP (12 o'clock), same fixed center x980,y590. This cog sits INSIDE deck near stern above floor. ABSOLUTELY NO foreground near side wall/rail: viewer-facing deck edge stays fully open, just like input, no raised rail or red panel along bottom. Compact left SOLID platform remains, far rail perfectly horizontal, nozzle/engine/spaceship cyan exhaust preserved. No mast/sail/cannon/person/text. All empty upper canvas transparent. No crop/recenter/scale. This is rear FRAME0.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    "mast-f0.png": {
+      "source": "generated_images/exec-ff543ad7-b484-41e0-9702-1d8035b3f745.png",
+      "size": [
+        1609,
+        978
+      ],
+      "prompt": "Chronos-style Gear T1 ship, toy clockwork/brass cog motifs, warm wood. Use approved mast-sail-v2.png exact geometry and registration, bow left, one right engine, raised left platform and open deck; no characters/guns/text. Transparent background."
+    },
+    "front.png": {
+      "source": "generated_images/exec-093df0b1-d9bd-4234-889b-687e5ab185a4.png",
+      "prompt": "Use case: precise-object-edit. Repaint THIS EXACT isolated foreground shell in place for clockwork 齒輪號. Full1572x1001 canvas. CRITICAL retain exact contour/rail: ship shell occupies ONLY x30..1085, all right x1090..1572 is empty transparent. No enlarge/recenter/crop. Change white/cyan to warm brown brass/red clockwork panels. Small brass cog relief on left bow diamond area, red panel accents below rail and two small toy-clock cog emblems within hull silhouette. Preserve left/right ends, same silhouette and gold rail shape. NO engine/fins/exhaust/mast/sail/deck/platform/people/cannon. Clean transparent background.",
+      "size": [
+        1571,
+        1001
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    "rear-f1.png": {
+      "source": "generated_images/exec-afe4aa75-e58c-4c83-a8aa-a86b6f1cd4e3.png",
+      "prompt": "Use case: precise-object-edit. Exact gear open rear body FRAME0. Create FRAME1 with all body/platform/rails/nozzle/fins/cog center fixed. On the SMALL stern cog centered around x980 y605, ROTATE ONLY its RED ARROW HAND clockwise 90 degrees: point HORIZONTALLY RIGHT at 3 o'clock. Remove old upward hand, exactly one red hand remains. Cog outer teeth rotate same90 but no size change. Change only cyan exhaust white clusters flowing right. No foreground near wall, no mast/sail/person/cannon. Exact original transparent canvas and registration. No crop/recenter/scale.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    "rear-f2.png": {
+      "source": "generated_images/exec-c24ff2a4-c1dd-492d-872a-68deaafbd968.png",
+      "prompt": "Use case: precise-object-edit. Exact gear open rear FRAME0, output FRAME2. Freeze every rigid pixel, deck/platform/rails/casing/fins and SMALL stern cog center. Rotate its ONE RED indicator arrow clockwise 180 degrees relative input: point VERTICALLY DOWN at 6 o'clock. Remove old upward hand, only one red arrow remains. Cog outer ring samecenter/size. Cyan exhaust white packets flow farther right. Exact same transparent canvas, no near-facing wall or rail, no mast/sail/person/cannon. No crop/zoom/recenter or extraobjects.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    "rear-f3.png": {
+      "source": "generated_images/exec-f243c599-8907-4f56-9789-1b81e184f29a.png",
+      "prompt": "Use case: precise-object-edit. Exact gear open rear FRAME0, create FRAME3. Keep every hull/deck/platform/rail/engine/fin pixel and stern cog center frozen. Rotate only red arrow on small stern gear 270 degrees clockwise: ONE RED ARROW POINTS HORIZONTALLY LEFT at9o'clock. Erase prior up arrow. Teeth samecenter/size. Cyan exhaust new white packets near-nozzle beginning next pulse, same outer envelope. No foreground nearwall/rail, mast/sail/cannon/people/text. Identical full transparent canvas, no crop/zoom/recenter/scale.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    "mast-f1.png": {
+      "source": "generated_images/exec-5e4a7129-fb76-423a-900f-0d59a6406bae.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Clean conservative animation of isolated mast only. Keep poles, ropes, spars, fittings, registration fixed; red/ivory/brass cog emblem preserved; slight smooth cloth wind-billow and shallow trailing-edge ripple, continuous opaque fabric. Transparent; no hull/person/gun/text/crop."
+    },
+    "mast-f2.png": {
+      "source": "generated_images/exec-ce6d58ba-1412-40bd-babc-480770367403.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Strict isolated mast edit of mast-f0; preserve exact pair of poles, ropes, fittings, scale and canvas registration. Only tiny smooth sail-cloth ripple, keep cloth opaque and attached. Transparent, no hull/engine/person/gun/text/crop."
+    },
+    "mast-f3.png": {
+      "source": "generated_images/exec-a6777370-6da9-47a1-a383-12a193109339.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Strict isolated mast edit of mast-f0; preserve exact two poles, ropes, fittings, emblem and registration. Only slight smooth fabric ripple with gently bowed red/ivory cloth and lower edge flutter, fully opaque. Transparent, no hull/engine/person/gun/text/crop."
+    },
+    "thumbnail.png": {
+      "source": "generated_images/exec-2c5faad8-464b-41fa-9775-4bd0de2b16c9.png",
+      "prompt": "Use case: compositing. Assemble complete clockwork 齒輪號 shop thumbnail from these registered THREE layers: rear open deck+engine, mast/cream red cog sail, foreground near hull. Keep exact same theme and no new equipment. Bow LEFT, nozzle/exhaust RIGHT, all parts visible. Near hull in front masking lower poles; short mast extends to LOW central deck immediately right of raised compact solid platform, not atop it. Straight horizontal far rail. Visible small stern gold cog with upward red indicator, red metal fins, brown wood/brass rivets, cream/red cog sail, cyan spaceship exhaust. No character/cannon/text/background. Clean transparent alpha no stray patches, complete assembled ship.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    }
+  },
+  "lastUpdated": "2026-10-19T19:14:03.449Z",
+  "thumbnailQA": "root image assembly rear open deck and small stern clock matches current; no confirmed blocker",
+  "animationNote": "stern gear red indicator visible at 12/3/6/9 clock positions; rigid hull frozen; no independent helper",
+  "rootRearRevision": {
+    "status": "generated_pending_QA",
+    "files": [
+      {
+        "id": "gear",
+        "file": "rear-f0.png",
+        "prompt": "Use case: precise-object-edit. Repaint this EXACT open rear ship layer in place as clockwork gear 齒輪號. Same full1608x978 canvas and geometry. Change only material accents: warm wood/brass with red-painted stern fins. Replace small stepped interior gold machinery at stern x930..1010,y550..620 with a small clearly visible golden mechanical cog and ONE red indicator hand pointing UP (12 o'clock), same fixed center x980,y590. This cog sits INSIDE deck near stern above floor. ABSOLUTELY NO foreground near side wall/rail: viewer-facing deck edge stays fully open, just like input, no raised rail or red panel along bottom. Compact left SOLID platform remains, far rail perfectly horizontal, nozzle/engine/spaceship cyan exhaust preserved. No mast/sail/cannon/person/text. All empty upper canvas transparent. No crop/recenter/scale. This is rear FRAME0.",
+        "sources": [
+          "Assets/Ships/Layers/EreveReview/rear-body-v4.png"
+        ],
+        "path": "generated_images/exec-9f891024-39e8-4fba-b2c9-8e5a638277c0.png",
+        "width": 1608,
+        "height": 978
+      },
+      {
+        "id": "gear",
+        "file": "rear-f1.png",
+        "prompt": "Use case: precise-object-edit. Exact gear open rear body FRAME0. Create FRAME1 with all body/platform/rails/nozzle/fins/cog center fixed. On the SMALL stern cog centered around x980 y605, ROTATE ONLY its RED ARROW HAND clockwise 90 degrees: point HORIZONTALLY RIGHT at 3 o'clock. Remove old upward hand, exactly one red hand remains. Cog outer teeth rotate same90 but no size change. Change only cyan exhaust white clusters flowing right. No foreground near wall, no mast/sail/person/cannon. Exact original transparent canvas and registration. No crop/recenter/scale.",
+        "path": "generated_images/exec-afe4aa75-e58c-4c83-a8aa-a86b6f1cd4e3.png",
+        "width": 1608,
+        "height": 978
+      },
+      {
+        "id": "gear",
+        "file": "rear-f2.png",
+        "prompt": "Use case: precise-object-edit. Exact gear open rear FRAME0, output FRAME2. Freeze every rigid pixel, deck/platform/rails/casing/fins and SMALL stern cog center. Rotate its ONE RED indicator arrow clockwise 180 degrees relative input: point VERTICALLY DOWN at 6 o'clock. Remove old upward hand, only one red arrow remains. Cog outer ring samecenter/size. Cyan exhaust white packets flow farther right. Exact same transparent canvas, no near-facing wall or rail, no mast/sail/person/cannon. No crop/zoom/recenter or extraobjects.",
+        "path": "generated_images/exec-c24ff2a4-c1dd-492d-872a-68deaafbd968.png",
+        "width": 1608,
+        "height": 978
+      },
+      {
+        "id": "gear",
+        "file": "rear-f3.png",
+        "prompt": "Use case: precise-object-edit. Exact gear open rear FRAME0, create FRAME3. Keep every hull/deck/platform/rail/engine/fin pixel and stern cog center frozen. Rotate only red arrow on small stern gear 270 degrees clockwise: ONE RED ARROW POINTS HORIZONTALLY LEFT at9o'clock. Erase prior up arrow. Teeth samecenter/size. Cyan exhaust new white packets near-nozzle beginning next pulse, same outer envelope. No foreground nearwall/rail, mast/sail/cannon/people/text. Identical full transparent canvas, no crop/zoom/recenter/scale.",
+        "path": "generated_images/exec-f243c599-8907-4f56-9789-1b81e184f29a.png",
+        "width": 1608,
+        "height": 978
+      },
+      {
+        "id": "gear",
+        "file": "front.png",
+        "prompt": "Use case: precise-object-edit. Repaint THIS EXACT isolated foreground shell in place for clockwork 齒輪號. Full1572x1001 canvas. CRITICAL retain exact contour/rail: ship shell occupies ONLY x30..1085, all right x1090..1572 is empty transparent. No enlarge/recenter/crop. Change white/cyan to warm brown brass/red clockwork panels. Small brass cog relief on left bow diamond area, red panel accents below rail and two small toy-clock cog emblems within hull silhouette. Preserve left/right ends, same silhouette and gold rail shape. NO engine/fins/exhaust/mast/sail/deck/platform/people/cannon. Clean transparent background.",
+        "path": "generated_images/exec-093df0b1-d9bd-4234-889b-687e5ab185a4.png",
+        "width": 1571,
+        "height": 1001
+      }
+    ],
+    "reason": "Remove near wall; clock pointer follows up/right/down/left."
+  },
+  "files": [
+    {
+      "file": "rear-f0.png",
+      "source": "generated_images/exec-9f891024-39e8-4fba-b2c9-8e5a638277c0.png",
+      "prompt": "Use case: precise-object-edit. Repaint this EXACT open rear ship layer in place as clockwork gear 齒輪號. Same full1608x978 canvas and geometry. Change only material accents: warm wood/brass with red-painted stern fins. Replace small stepped interior gold machinery at stern x930..1010,y550..620 with a small clearly visible golden mechanical cog and ONE red indicator hand pointing UP (12 o'clock), same fixed center x980,y590. This cog sits INSIDE deck near stern above floor. ABSOLUTELY NO foreground near side wall/rail: viewer-facing deck edge stays fully open, just like input, no raised rail or red panel along bottom. Compact left SOLID platform remains, far rail perfectly horizontal, nozzle/engine/spaceship cyan exhaust preserved. No mast/sail/cannon/person/text. All empty upper canvas transparent. No crop/recenter/scale. This is rear FRAME0.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    {
+      "file": "mast-f0.png",
+      "source": "generated_images/exec-ff543ad7-b484-41e0-9702-1d8035b3f745.png",
+      "size": [
+        1609,
+        978
+      ],
+      "prompt": "Chronos-style Gear T1 ship, toy clockwork/brass cog motifs, warm wood. Use approved mast-sail-v2.png exact geometry and registration, bow left, one right engine, raised left platform and open deck; no characters/guns/text. Transparent background."
+    },
+    {
+      "file": "front.png",
+      "source": "generated_images/exec-093df0b1-d9bd-4234-889b-687e5ab185a4.png",
+      "prompt": "Use case: precise-object-edit. Repaint THIS EXACT isolated foreground shell in place for clockwork 齒輪號. Full1572x1001 canvas. CRITICAL retain exact contour/rail: ship shell occupies ONLY x30..1085, all right x1090..1572 is empty transparent. No enlarge/recenter/crop. Change white/cyan to warm brown brass/red clockwork panels. Small brass cog relief on left bow diamond area, red panel accents below rail and two small toy-clock cog emblems within hull silhouette. Preserve left/right ends, same silhouette and gold rail shape. NO engine/fins/exhaust/mast/sail/deck/platform/people/cannon. Clean transparent background.",
+      "size": [
+        1571,
+        1001
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    {
+      "file": "rear-f1.png",
+      "source": "generated_images/exec-afe4aa75-e58c-4c83-a8aa-a86b6f1cd4e3.png",
+      "prompt": "Use case: precise-object-edit. Exact gear open rear body FRAME0. Create FRAME1 with all body/platform/rails/nozzle/fins/cog center fixed. On the SMALL stern cog centered around x980 y605, ROTATE ONLY its RED ARROW HAND clockwise 90 degrees: point HORIZONTALLY RIGHT at 3 o'clock. Remove old upward hand, exactly one red hand remains. Cog outer teeth rotate same90 but no size change. Change only cyan exhaust white clusters flowing right. No foreground near wall, no mast/sail/person/cannon. Exact original transparent canvas and registration. No crop/recenter/scale.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    {
+      "file": "rear-f2.png",
+      "source": "generated_images/exec-c24ff2a4-c1dd-492d-872a-68deaafbd968.png",
+      "prompt": "Use case: precise-object-edit. Exact gear open rear FRAME0, output FRAME2. Freeze every rigid pixel, deck/platform/rails/casing/fins and SMALL stern cog center. Rotate its ONE RED indicator arrow clockwise 180 degrees relative input: point VERTICALLY DOWN at 6 o'clock. Remove old upward hand, only one red arrow remains. Cog outer ring samecenter/size. Cyan exhaust white packets flow farther right. Exact same transparent canvas, no near-facing wall or rail, no mast/sail/person/cannon. No crop/zoom/recenter or extraobjects.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    {
+      "file": "rear-f3.png",
+      "source": "generated_images/exec-f243c599-8907-4f56-9789-1b81e184f29a.png",
+      "prompt": "Use case: precise-object-edit. Exact gear open rear FRAME0, create FRAME3. Keep every hull/deck/platform/rail/engine/fin pixel and stern cog center frozen. Rotate only red arrow on small stern gear 270 degrees clockwise: ONE RED ARROW POINTS HORIZONTALLY LEFT at9o'clock. Erase prior up arrow. Teeth samecenter/size. Cyan exhaust new white packets near-nozzle beginning next pulse, same outer envelope. No foreground nearwall/rail, mast/sail/cannon/people/text. Identical full transparent canvas, no crop/zoom/recenter/scale.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    },
+    {
+      "file": "mast-f1.png",
+      "source": "generated_images/exec-5e4a7129-fb76-423a-900f-0d59a6406bae.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Clean conservative animation of isolated mast only. Keep poles, ropes, spars, fittings, registration fixed; red/ivory/brass cog emblem preserved; slight smooth cloth wind-billow and shallow trailing-edge ripple, continuous opaque fabric. Transparent; no hull/person/gun/text/crop."
+    },
+    {
+      "file": "mast-f2.png",
+      "source": "generated_images/exec-ce6d58ba-1412-40bd-babc-480770367403.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Strict isolated mast edit of mast-f0; preserve exact pair of poles, ropes, fittings, scale and canvas registration. Only tiny smooth sail-cloth ripple, keep cloth opaque and attached. Transparent, no hull/engine/person/gun/text/crop."
+    },
+    {
+      "file": "mast-f3.png",
+      "source": "generated_images/exec-a6777370-6da9-47a1-a383-12a193109339.png",
+      "size": [
+        1608,
+        978
+      ],
+      "prompt": "Strict isolated mast edit of mast-f0; preserve exact two poles, ropes, fittings, emblem and registration. Only slight smooth fabric ripple with gently bowed red/ivory cloth and lower edge flutter, fully opaque. Transparent, no hull/engine/person/gun/text/crop."
+    },
+    {
+      "file": "thumbnail.png",
+      "source": "generated_images/exec-2c5faad8-464b-41fa-9775-4bd0de2b16c9.png",
+      "prompt": "Use case: compositing. Assemble complete clockwork 齒輪號 shop thumbnail from these registered THREE layers: rear open deck+engine, mast/cream red cog sail, foreground near hull. Keep exact same theme and no new equipment. Bow LEFT, nozzle/exhaust RIGHT, all parts visible. Near hull in front masking lower poles; short mast extends to LOW central deck immediately right of raised compact solid platform, not atop it. Straight horizontal far rail. Visible small stern gold cog with upward red indicator, red metal fins, brown wood/brass rivets, cream/red cog sail, cyan spaceship exhaust. No character/cannon/text/background. Clean transparent alpha no stray patches, complete assembled ship.",
+      "size": [
+        1608,
+        978
+      ],
+      "revision": "root-open-deck-v2"
+    }
+  ],
+  "id": "gear",
+  "nativeEvidence": "MissionCenter/evidence/2026-10-20/fleet-v1/native-gallery/gear.png"
+}

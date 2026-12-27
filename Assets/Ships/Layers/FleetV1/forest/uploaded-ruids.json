@@ -1,0 +1,77 @@
+{
+  "id": "forest",
+  "status": "native_verified",
+  "files": [
+    {
+      "id": "forest",
+      "file": "rear-f0.png",
+      "ruid": "bb49d1f524c24fe79c41e9d016270894"
+    },
+    {
+      "id": "forest",
+      "file": "rear-f1.png",
+      "ruid": "0a1449e04561475ba2fcb81e365904ef"
+    },
+    {
+      "id": "forest",
+      "file": "rear-f2.png",
+      "ruid": "6d7a6cbcaad54b79aa037ffb141192b4"
+    },
+    {
+      "id": "forest",
+      "file": "rear-f3.png",
+      "ruid": "a69e99a15c8a459ab0676e357048ebc0"
+    },
+    {
+      "id": "forest",
+      "file": "mast-f0.png",
+      "ruid": "9001f3b524404a56938cb480d74ddd68"
+    },
+    {
+      "id": "forest",
+      "file": "mast-f1.png",
+      "ruid": "cfc8aab0e4f541f9b55871ea4fcc75df"
+    },
+    {
+      "id": "forest",
+      "file": "mast-f2.png",
+      "ruid": "5ae0709a0b034f7f88ed45c6f1c046af"
+    },
+    {
+      "id": "forest",
+      "file": "mast-f3.png",
+      "ruid": "369c6df3c53049c3b670cf3a50bfc637"
+    },
+    {
+      "id": "forest",
+      "file": "front.png",
+      "ruid": "975d79ce3eca41b681c58e2591390b00",
+      "sha256": "f437db85f6d2507e505a8c9db18c8883aecedfbd71bd2fff1acccf20a91fed3e",
+      "bytes": 480120
+    },
+    {
+      "id": "forest",
+      "file": "thumbnail.png",
+      "ruid": "570892a396bb4380ae4db1f00d0571f1",
+      "sha256": "9137e4c7ec978bc8525e571dbfaa279892b2c1d5d896deea4581bb8cc5e11cfb",
+      "bytes": 1057565
+    }
+  ],
+  "retiredFiles": [
+    {
+      "file": "front.png",
+      "ruid": "dea6019aa3734617910affa2a945ef8b",
+      "sha256": "f437db85f6d2507e505a8c9db18c8883aecedfbd71bd2fff1acccf20a91fed3e",
+      "bytes": 480120,
+      "reason": "replaced by root-approved template-geometry final front"
+    },
+    {
+      "file": "thumbnail.png",
+      "ruid": "a6cb23ef1e454db6a85b4eadb5b671e8",
+      "sha256": null,
+      "bytes": null,
+      "reason": "replaced by root-reviewed composite using final front; prior PNG was overwritten before byte hash capture"
+    }
+  ],
+  "verifiedAt": "2026-10-20T05:13:58+08:00"
+}

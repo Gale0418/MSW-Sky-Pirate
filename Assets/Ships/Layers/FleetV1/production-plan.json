@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "approvedTemplate": "EreveReview rear-body-v4/mast-sail-v2/front-shell-v2, cannon115%",
+  "frameSeconds": 0.15,
+  "layers": {
+    "rear": 4,
+    "mast": 4,
+    "front": 1
+  },
+  "ships": [
+    {
+      "id": "small_sampan",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "forest",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "red",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "gear",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "merchant",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "sky",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "maple",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "lith",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "ereve",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "rien",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "leafre",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "edelstein",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "herbtown",
+      "status": "native_verified",
+      "finalPngCount": 10
+    },
+    {
+      "id": "aqua",
+      "status": "native_verified",
+      "finalPngCount": 10
+    }
+  ],
+  "requirements": [
+    "all PNG images generated individually by image tool",
+    "no programmatic production PNG edits",
+    "frame clock shared across rear/mast/front",
+    "local culture and normal monster themes preserved",
+    "cleanup retired assets after reference audit and native validation",
+    "independent visual QA"
+  ],
+  "verification": {
+    "nativeNumeric": "14/14 passed",
+    "nativeVisual": "14 static assemblies independently rechecked; source rear/mast frames reviewed separately",
+    "tests": "205 passed, 21 subtests passed after cleanup",
+    "route": "99 samples, 0 ship overlaps in frozen active private battle",
+    "range": "lith layers ready, 1 shot / 1 hit",
+    "cleanup": {
+      "pngDeleted": 75,
+      "resourceDeleted": 88,
+      "activeOldRuidReferences": 0
+    },
+    "evidence": "MissionCenter/evidence/2026-10-20/fleet-v1/"
+  },
+  "updatedAt": "2026-10-20T05:13:58+08:00"
+}

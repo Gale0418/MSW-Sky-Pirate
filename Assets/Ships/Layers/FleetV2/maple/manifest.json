@@ -1,0 +1,325 @@
+{
+  "ship": "maple",
+  "version": "FleetV2",
+  "sources": {
+    "stern": "Assets/Ships/Layers/FleetV1/maple/rear-f0.png",
+    "mast": "Assets/Ships/Layers/FleetV1/maple/mast-f0.png",
+    "sails": "Assets/Ships/Layers/FleetV1/maple/mast-f0.png",
+    "bow": "byte-for-byte copy of Assets/Ships/Layers/FleetV1/maple/front.png"
+  },
+  "generation": {
+    "tool": "built-in image_gen",
+    "stern": "Removed exhaust, near/front overlay, masts, sail and flags; retained hull, wood deck, spiral shell engine fins and maple details, flat platform/supports and curved far rail.",
+    "mast": "Kept fixed masts, banner pole and rigging ropes; removed main sail, large red flag and two small maple pennants.",
+    "sail_f0": "Created large five-lobed cream/gold maple-leaf sail with leaf veins plus one large red maple banner and two small red maple pennants.",
+    "sail_f1": "Leaf sail tips curl in a gust; all three red flags stream right.",
+    "sail_f2": "Main leaf folds inward into deep lobes; banner and pennants curl.",
+    "sail_f3": "Leaf lobes spread into a broad fan; banner rises and pennants compact-curl."
+  },
+  "flags": {
+    "sourceFlagClothPresent": true,
+    "handling": "All three maple flag cloths (mast-top banner and two rigging pennants) are removed from mast.png and included in each sail-f0..3 frame; only their fixed pole/rigging remains in mast.png."
+  },
+  "png": {
+    "stern.png": {
+      "width": 1606,
+      "height": 979,
+      "bytes": 879431
+    },
+    "mast.png": {
+      "width": 1608,
+      "height": 978,
+      "bytes": 301558
+    },
+    "sail-f0.png": {
+      "width": 1620,
+      "height": 971,
+      "bytes": 971133
+    },
+    "sail-f1.png": {
+      "width": 1619,
+      "height": 971,
+      "bytes": 944386
+    },
+    "sail-f2.png": {
+      "width": 1619,
+      "height": 971,
+      "bytes": 937229
+    },
+    "sail-f3.png": {
+      "width": 1619,
+      "height": 971,
+      "bytes": 921378
+    },
+    "bow.png": {
+      "width": 1570,
+      "height": 1001,
+      "bytes": 462939
+    },
+    "thumbnail.png": {
+      "width": 1606,
+      "height": 979,
+      "bytes": 1494440
+    }
+  },
+  "anchorEstimates": {
+    "coordinateSpace": "Approximate pixels within each named output PNG; compare against V1 and recalibrate after native normalization.",
+    "stern": {
+      "platformSurfaceCenter": [
+        330,
+        585
+      ],
+      "engineExit": [
+        1440,
+        585
+      ]
+    },
+    "mast": {
+      "mainMastBottom": [
+        860,
+        830
+      ]
+    },
+    "sail": {
+      "leafUpperLeftAttachment": [
+        870,
+        245
+      ],
+      "leafLowerLeftAttachment": [
+        860,
+        530
+      ],
+      "topBannerPoleMount": [
+        900,
+        125
+      ],
+      "smallPennantMounts": [
+        [
+          540,
+          445
+        ],
+        [
+          660,
+          335
+        ]
+      ]
+    }
+  },
+  "visualQA": {
+    "status": "Visual review only; no runtime/Maker validation.",
+    "passed": [
+      "exhaust removed",
+      "spiral shell engine fins and regional maple trim retained",
+      "flat raised platform has solid supports",
+      "far rail visibly arched",
+      "mast contains fixed masts/ropes/pole without any cloth flags",
+      "large sail silhouette reads as a maple leaf rather than a triangle",
+      "all three source flags included as animated cloth in every sail frame",
+      "four frames vary leaf contour and flag wave shapes",
+      "bow copied from V1 front"
+    ],
+    "calibration": [
+      "Imagegen outputs vary around 1606..1620×971..979; source rear/mast dimensions must be verified and normalized natively.",
+      "Check generated sail/flag attachment points against the exact mast rope nodes; estimates are documented above.",
+      "Check overlap between sail leaf, main mast and flagpole before final RUID use.",
+      "RUID assignment remains with main agent."
+    ]
+  },
+  "thumbnail": {
+    "sourceReferences": [
+      "mast.png",
+      "sail-f0.png",
+      "stern.png",
+      "bow.png",
+      "../small_sampan/flame-f0.png"
+    ],
+    "prompt": "Create a complete assembled side-view thumbnail of one maple-village fantasy ship using the provided component sprites as visual references. Compose them into one coherent vessel, not a catalog/collage: bow/hull at left, stern at right, full deck and near/far hull rails aligned, the complete spiral snail-shell engine attached to the stern with its blue flame emerging directly from the engine nozzle. Place the fixed two-wood-mast rig above the deck. Attach the single five-lobed ivory-and-gold maple-leaf sail by its two vertical-left gold sleeve loops to the main wooden mast; keep the leaf's left edge beside the mast and its leaf body over the ship's deck, not over the engine nozzle. Show the entire ship from bow to engine centered on a transparent background. Remove/omit all flags, banners, pennants, people, characters, cannon, weapons, text, scenery, and background, including any decorative cloth on the bow. Preserve the distinctive spiral shell engine and maple-leaf sail design. Crisp illustrated game asset.",
+    "generatedSource": "generated_images/exec-4c877abc-2057-43ea-9039-30b97d51f71a.png",
+    "currentRUID": "8b8cafe25cfa4f0889f5992cb2ae68d9",
+    "retiredRUID": "87238afb80a74a80a2fa1bf06fd4cb43",
+    "visualQA": {
+      "status": "Image review only; no Maker/runtime validation.",
+      "passed": [
+        "complete assembled side-view ship from bow through engine",
+        "five-lobed leaf sail left sleeve loops visibly attach at main mast",
+        "full spiral shell engine and flame visible at stern",
+        "no flags, banners, people, cannon, or scenery"
+      ],
+      "calibration": [
+        "Thumbnail is an illustrative composition from component references; compare with native Maker assembly before claiming runtime alignment."
+      ]
+    }
+  },
+  "mapleRedesign": {
+    "status": "Generated and visually reviewed; native/runtime assembly not revalidated.",
+    "date": "2026-10-20",
+    "prompts": {
+      "mast": "Cleanly isolate and preserve only the two wooden ship masts and the two connecting ropes in this exact sprite. Keep their positions, proportions, carved wood, gold caps, and rope shapes unchanged on the same transparent canvas. Delete the separate thin vertical gold flag staff at the upper-right of the tall mast, including its attachments. The region where that staff was must be completely empty alpha transparency. Remove all gray/red/colored haze, shadows, ghosting, or residue outside the two wooden masts and connecting ropes. Do not add a sail, flag, banner, background, glow, or shadow. The final image contains only two wood masts plus their ropes.",
+      "sailF0": "Redraw this as one independent Maple village main sail on a transparent canvas, using only its warm ivory/gold MapleStory-style illustration finish as visual guidance. Discard every existing flag, pennant, mast, pole, rope, hull, engine, and background. The single sail is a broad cloth shaped like one five-lobed maple leaf: a clean vertical left edge (the mast-facing luff), a gently curved top and bottom, and a right silhouette with exactly five clear maple-leaf lobes/tips. Place two small sturdy gold-rimmed cloth sleeve loops on the vertical left edge, one near the upper quarter and one near the lower quarter; these are the ONLY attachment hardware and must be at fixed positions. The leaf root and visual weight stay beside this left edge near the main mast, never down at the right-side engine. Keep the shape centered and fully visible with generous transparent margins on the SAME full transparent canvas proportions as the reference. No flag, no banner, no separate leaves, no mast, no ropes, no extra objects, no text.",
+      "sailF1": "Create animation sail frame 1 by editing the reference sail. Preserve the exact full transparent canvas, exact overall scale and position, the identical five-lobed maple-leaf outline, identical straight vertical left edge, and the two gold sleeve loops at the identical pixel positions. Only change the cloth surface with a very subtle gentle-breeze ripple and small soft folds; the five points and both attachment loops stay fixed. It is still one independent ivory-and-gold maple-leaf sail only. No flag, banner, mast, rope, hull, engine, extra object, text, or background.",
+      "sailF2": "Create animation sail frame 2 from this reference sail. Preserve the exact full transparent canvas, identical overall scale/placement, identical five-lobed maple-leaf outline, identical straight vertical left edge, and both gold sleeve loops at exactly the same pixel positions. This is a second gentle-breeze pose: add a distinct soft diagonal cloth billow/fold from upper-left toward the central leaf veins, with subtle changes to inner fabric shading only; keep every outer tip and attachment loop fixed. One independent ivory-and-gold maple-leaf sail only. No flag, banner, mast, rope, hull, engine, extra object, text, or background.",
+      "sailF3": "Create animation sail frame 3 from this reference sail. Preserve the exact full transparent canvas, identical overall scale/placement, identical five-lobed maple-leaf outline, identical straight vertical left edge, and both gold sleeve loops at exactly the same pixel positions. This is a third distinct gentle-breeze pose: a soft shallow wave across the lower cloth and a slightly fuller upper billow, changing only internal fabric folds/shading; keep all five outer tips and both attachment loops fixed. One independent ivory-and-gold maple-leaf sail only. No flag, banner, mast, rope, hull, engine, extra object, text, or background."
+    },
+    "generatedSources": {
+      "mast.png": "generated_images/exec-aed3dcbc-b01a-42f4-920c-67ea7423e1c1.png",
+      "sail-f0.png": "generated_images/exec-0fe1d03c-f35c-4f39-a2b7-5a6f9eae94c7.png",
+      "sail-f1.png": "generated_images/exec-70b16a91-fa26-4c0b-b0c8-fb60e7020e03.png",
+      "sail-f2.png": "generated_images/exec-44a48e09-b17d-4608-addc-ceaa406c4acb.png",
+      "sail-f3.png": "generated_images/exec-8c657ec2-c62a-4443-aff5-652ee88db5a2.png"
+    },
+    "retiredRUIDs": {
+      "maple/mast.png": "fe83dd41d77f41c4b0632dea8504765f",
+      "maple/sail-f0.png": "923a50af047e4ff89f8ac3737c6812da",
+      "maple/sail-f1.png": "7a7e67a3f077436198b410581e49505b",
+      "maple/sail-f2.png": "1a90affb58e646b284bb34d57518096e",
+      "maple/sail-f3.png": "f42fbc95414f4035a14cfd3a952af52c",
+      "maple/thumbnail.png": "87238afb80a74a80a2fa1bf06fd4cb43"
+    },
+    "visualQA": {
+      "passed": [
+        "single maple-leaf sail only; no flag cloth or pole appears in sail frames",
+        "five-lobed leaf outline consistent across four frames",
+        "two vertical-left sleeve loops visually remain in consistent positions",
+        "mast sprite contains two wooden poles and connecting ropes; separate thin flag staff removed"
+      ],
+      "calibration": [
+        "Imagegen output canvas width varies by 1 px across sail frames (f0 1620; f1-f3 1619), height 971; native transform normalization may be needed.",
+        "Edited mast object placement/scale differs slightly from source despite preserved full canvas size; calibrate by native Transform against hull/mast reference.",
+        "No thumbnail regeneration requested; existing preview still shows previous sail and mast and is stale until regenerated by parent."
+      ]
+    }
+  },
+  "finalStatus": "2026-10-21-shared-geometry-unique-regional-mast",
+  "finalVerification": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json",
+  "finalFiles": [
+    {
+      "file": "bow.png",
+      "width": 1570,
+      "height": 1001,
+      "sha256": "b8443c9c45a1617abbc2028be2d03907d3114c108beff640f1b60d68631d431c"
+    },
+    {
+      "file": "mast.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "1aca6c1ce6466ac055fa52ce333db57091b2cce01c82479b6d4279d896e40da4"
+    },
+    {
+      "file": "sail-f0.png",
+      "width": 1620,
+      "height": 971,
+      "sha256": "6d76a36bd367987c352a2aff8311fb0bb9a5bd6755ec541cb56f6f93ecd9abfe"
+    },
+    {
+      "file": "sail-f1.png",
+      "width": 1619,
+      "height": 971,
+      "sha256": "6d2d615c7193ea16826ab7a34c926aa7bc52ff828b4a344940908d942c0c55d1"
+    },
+    {
+      "file": "sail-f2.png",
+      "width": 1619,
+      "height": 971,
+      "sha256": "83204f50e9f5db35714002e5dcd882978a3bf170ee5cfe9aeef97d2275fbbe90"
+    },
+    {
+      "file": "sail-f3.png",
+      "width": 1619,
+      "height": 971,
+      "sha256": "a2b8b29de102d5941084d7362d7288ea2892826fda1d32320de1771412f2e273"
+    },
+    {
+      "file": "thumbnail.png",
+      "width": 1606,
+      "height": 979,
+      "sha256": "7426d688ff81ae77b069ef1a8ad5d813ac2c8a070bfa311bf41aaf5efb4f7e8c"
+    },
+    {
+      "file": "../../SharedHullV3/maple/rear.png",
+      "width": 1608,
+      "height": 978,
+      "sha256": "971122ebbfe27a91607a88b54af708f79c3472d3409dbaed4be6a8401da2ad0a"
+    }
+  ],
+  "currentStern": {
+    "file": "../../SharedHullV3/maple/rear.png",
+    "ruid": "13088ed2f4a949a383b509c49cfcdeff",
+    "width": 1608,
+    "height": 978,
+    "sha256": "971122ebbfe27a91607a88b54af708f79c3472d3409dbaed4be6a8401da2ad0a",
+    "method": "image_gen exact bytes; native Transform registration only",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/"
+  },
+  "currentMast": {
+    "file": "mast-v3.png",
+    "ruid": "9cbb5b90059f4bdb8f6b06ff3a2e14be",
+    "width": 1608,
+    "height": 978,
+    "sha256": "02dde603aa4454897f7b1c11e2fa19df66b63df260a713ffd08c3f2d2a8528fb",
+    "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+    "method": "built-in image_gen exact-byte copy; native Transform registration only",
+    "provenance": "generated-b.json"
+  },
+  "currentSails": [
+    {
+      "file": "sail-f0.png",
+      "ruid": "d655cfc5ba0d46b29ca706a2282340f5",
+      "width": 1620,
+      "height": 971,
+      "sha256": "6d76a36bd367987c352a2aff8311fb0bb9a5bd6755ec541cb56f6f93ecd9abfe",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f1.png",
+      "ruid": "84fd9732ad0f43eeb4927b894e8e0774",
+      "width": 1619,
+      "height": 971,
+      "sha256": "6d2d615c7193ea16826ab7a34c926aa7bc52ff828b4a344940908d942c0c55d1",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f2.png",
+      "ruid": "d634bcd2ed13407a884a22c85e33762d",
+      "width": 1619,
+      "height": 971,
+      "sha256": "83204f50e9f5db35714002e5dcd882978a3bf170ee5cfe9aeef97d2275fbbe90",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    },
+    {
+      "file": "sail-f3.png",
+      "ruid": "5937bd2e2221407eb9f51004ade881f2",
+      "width": 1619,
+      "height": 971,
+      "sha256": "a2b8b29de102d5941084d7362d7288ea2892826fda1d32320de1771412f2e273",
+      "review": "MissionCenter/evidence/2026-10-21/mast-sail-audit/",
+      "method": "built-in image_gen exact-byte copy; native Transform registration only"
+    }
+  ],
+  "rigContract": {
+    "mastFrameCount": 1,
+    "sailFrameCount": 4,
+    "finials": "Drawn directly into the applicable sail frames; no standalone finial entity.",
+    "walkingHeight": "unchanged",
+    "uniformRigScale": 1,
+    "deckCenterReview": "MissionCenter/evidence/2026-10-21/deck-center-correction/",
+    "sourceOffsetPixels": {
+      "x": 0,
+      "y": 42.38
+    },
+    "deckBasis": "木甲板後牆底接地線與前船殼內緣之間；不採欄頂或僅同基線。",
+    "frontHullOcclusionReview": "MissionCenter/evidence/2026-10-21/hull-occlusion-correction/",
+    "sharedGeometry": "Same two mast shaft positions/foot baseline/main height; each harbor keeps unique static mast PNG",
+    "review": "MissionCenter/evidence/2026-10-21/shared-hull-rebuild/geometry-verification.json"
+  },
+  "retiredAssetArchive": "Archive/ShipLayers-before-SharedHullV3-20261021.zip",
+  "files": {
+    "stern": {
+      "path": "../../SharedHullV3/maple/rear.png",
+      "generator": "built-in image_gen",
+      "pixelProcessing": "none"
+    }
+  }
+}
